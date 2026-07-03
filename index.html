@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -235,8 +235,8 @@ h3 .ed-btn{vertical-align:middle;margin-left:6px}
   </div>
 </div>
 <div class="status-strip">
-  <div class="status-chip"><span class="dot" style="background:#5DD68E;"></span> 新产品 · 需求探索中</div>
-  <div class="status-chip"><span class="dot" style="background:var(--bh-y);"></span> 当前阶段：需求收集</div>
+  <div class="status-chip"><span class="dot" style="background:#5DD68E;"></span> <span id="statusPhase">需求收集</span></div>
+  <div class="status-chip"><span class="dot" style="background:var(--bh-y);"></span> <span id="statusHint">听到什么</span></div>
   <div class="status-chip"><span class="dot" style="background:var(--bh-b);"></span> v5.0 · 全模块可编辑</div>
 </div>
 <div class="stage-bar">
@@ -449,15 +449,15 @@ h3 .ed-btn{vertical-align:middle;margin-left:6px}
     <h3><span class="hdr-block hdr-y"></span> 评审前自检</h3>
   </div>
   <div class="card full ay">
-    <h3><span class="hdr-block hdr-y"></span> 定价/身份模拟 <span class="ed-btn ed-btn-static" onclick="openEditor('reviewPricing')">✎</span></h3>
+    <h3><span class="hdr-block hdr-y"></span> 状态模拟 <span class="ed-btn ed-btn-static" onclick="openEditor('reviewState')">✎</span></h3>
     <div class="qa" style="margin-bottom:8px;">
-      <button class="qb" data-user="free" onclick="setUser('free')">免费</button>
-      <button class="qb" data-user="member" onclick="setUser('member')">会员</button>
+      <button class="qb" data-userState="new" onclick="setUserState('new',this)">新用户</button>
+      <button class="qb" data-userState="active" onclick="setUserState('active',this)">活跃用户</button>
     </div>
     <div class="qa" style="margin-bottom:8px;">
-      <button class="qb" data-credits="3" onclick="setCredits(3)">3次</button>
-      <button class="qb" data-credits="0" onclick="setCredits(0)">0次</button>
-      <button class="qb" data-credits="-1" onclick="setCredits(-1)">无限</button>
+      <button class="qb" data-quota="3" onclick="setQuota(3)">3次</button>
+      <button class="qb" data-quota="0" onclick="setQuota(0)">0次</button>
+      <button class="qb" data-quota="-1" onclick="setQuota(-1)">无限</button>
     </div>
     <table class="tbl"><tr><th>项目</th><th>状态</th><th style="width:40px;"></th></tr>
       <tbody id="pricingBody"></tbody>
@@ -508,13 +508,8 @@ h3 .ed-btn{vertical-align:middle;margin-left:6px}
   </div>
   <div class="card full" style="margin-top:10px;">
     <h3><span class="hdr-block hdr-k"></span> Prompt自检清单</h3>
-    <table class="tbl"><tr><th>问题</th><th>自检</th></tr>
-      <tr><td>这个prompt会让AI编造我不知道的东西吗？</td><td>□</td></tr>
-      <tr><td>有没有明确告诉AI"不知道就说不知道"？</td><td>□</td></tr>
-      <tr><td>输出范围是否精确控制了？</td><td>□</td></tr>
-      <tr><td>是否要求AI标注信息来源确定性？</td><td>□</td></tr>
-      <tr><td>10分钟AI vs 1分钟手动，哪个更值？</td><td>□</td></tr>
-    </table>
+    <div id="promptChecklist" style="display:grid;grid-template-columns:1fr;gap:4px;"></div>
+    <button class="mf-add-btn" onclick="addPromptCheckItem()" style="margin-top:8px;">+ 添加检查项</button>
   </div>
 </div>
 
@@ -674,7 +669,7 @@ function getDefaults(){
     backlog: {p0:[], p1:[], p2:[], p3:[]},
     riskNote: '识别当前项目中的进度风险和资源瓶颈。',
     tasks: [],
-    products: [{name:'产品A',desc:'待定义'},{name:'产品B',desc:'待定义'},{name:'产品C',desc:'待定义'},{name:'其他',desc:'待定义'}],
+    products: [{name:'产品A',desc:'待定义',status:'运行中',owner:'-',updated:'-'},{name:'产品B',desc:'待定义',status:'维护中',owner:'-',updated:'-'},{name:'产品C',desc:'待定义',status:'规划中',owner:'-',updated:'-'},{name:'其他',desc:'待定义',status:'-',owner:'-',updated:'-'}],
     roadmap: [
       {label:'V1 · 近期', desc:'待定', color:'r'},
       {label:'V2 · 中期', desc:'待定', color:'y'},
@@ -719,6 +714,14 @@ function getDefaults(){
       {id:8, text:'加载态：处理中', checked:false}
     ],
     reviewChecklistNextId: 9,
+    promptChecklist: [
+      {id:1, text:'这个prompt会让AI编造我不知道的东西吗？', checked:false},
+      {id:2, text:'有没有明确告诉AI"不知道就说不知道"？', checked:false},
+      {id:3, text:'输出范围是否精确控制了？', checked:false},
+      {id:4, text:'是否要求AI标注信息来源确定性？', checked:false},
+      {id:5, text:'10分钟AI vs 1分钟手动，哪个更值？', checked:false}
+    ],
+    promptChecklistNextId: 6,
     protoChecklist: [
       {id:1, text:'所有按钮/链接的点击目标区域是否足够大（≥44px）', checked:false},
       {id:2, text:'新用户能否在10秒内理解页面是做什么的', checked:false},
@@ -770,7 +773,7 @@ function getDefaults(){
 }
 
 function loadData(){
-  try{var s=localStorage.getItem(STORE_KEY);if(s){appData=JSON.parse(s);var d=getDefaults();for(var k in d){if(!(k in appData))appData[k]=d[k]}}else{appData=getDefaults()}}catch(e){try{var ab=JSON.parse(localStorage.getItem('pm_autobackup'));if(ab&&ab.pm_app_data){appData=ab.pm_app_data;if(ab.pm_todo_done)saveDoneIds(ab.pm_todo_done);if(ab.pm_landing_done)saveLandingDoneIds(ab.pm_landing_done)}}catch(e2){appData=getDefaults()}}
+  try{var s=localStorage.getItem(STORE_KEY);if(s){appData=JSON.parse(s);var d=getDefaults();for(var k in d){if(!(k in appData))appData[k]=d[k]}}else{appData=getDefaults()}}catch(e){try{var ab=JSON.parse(localStorage.getItem('pm_autobackup'));if(ab&&ab.pm_app_data){appData=ab.pm_app_data;if(ab.pm_todo_done)saveDoneIds(ab.pm_todo_done);if(ab.pm_landing_done)saveLandingDoneIds(ab.pm_landing_done);if(ab.pm_prompt_done)savePromptDoneIds(ab.pm_prompt_done)}}catch(e2){appData=getDefaults()}}
 }
 function saveData(){try{localStorage.setItem(STORE_KEY,JSON.stringify(appData));appDirty=false}catch(e){}}
 
@@ -779,6 +782,7 @@ function renderAll(){
   renderStandup(); renderFocus(); renderTodos(); renderBacklog(); renderRiskNote();
   renderTasks(); renderProducts(); renderPrompts();
   renderReviewPricing(); renderReviewChecklist(); renderProtoChecklist(); renderProtoReviewPoints(); renderRoadmap();
+  renderPromptChecklist();
   renderOnboardOverview(); renderStakeholders(); renderGlossary(); renderDecisions(); renderLandingChecklist(); renderTechDebt();
   renderCompetitors(); renderCompMatrix(); renderVoice(); renderOKRs(); renderMeetings();
   renderDocs();
@@ -786,9 +790,10 @@ function renderAll(){
 
 function renderStandup(){
   var d=appData.standup;
-  var e=document.querySelector('.d-yesterday');if(e)e.textContent=d.yesterday;
-  e=document.querySelector('.d-today');if(e)e.textContent=d.today;
-  e=document.querySelector('.d-blocker');if(e)e.textContent=d.blocker;
+  var e=document.querySelector('.d-done');if(e)e.textContent=d.done||'-';
+  e=document.querySelector('.d-ongoing');if(e)e.textContent=d.ongoing||'-';
+  e=document.querySelector('.d-waiting');if(e)e.textContent=d.waiting||'-';
+  e=document.querySelector('.d-risk');if(e)e.textContent=d.risk||'-';
 }
 function renderFocus(){
   var f=appData.focus;
@@ -902,7 +907,7 @@ function renderProducts(){
   var ps=appData.products||[]; g.innerHTML=''; var colors=['ar','ab','','ay']; var dots=['var(--bh-r)','var(--bh-b)','var(--bh-g)','var(--bh-y)'];
   for(var i=0;i<ps.length;i++){
     var p=ps[i];
-    g.innerHTML+='<div class="card '+colors[i%4]+'"><div class="pc" style="border:none;padding:0;position:relative;"><b style="color:'+dots[i%4]+';">■</b><div class="pd"><b>'+escHtml(p.name)+'</b><span>'+escHtml(p.desc)+'</span></div><button class="mf-row-btn" onclick="delProd('+i+')" style="position:absolute;top:0;right:0;">✕</button></div></div>';
+    g.innerHTML+='<div class="card '+colors[i%4]+'"><div class="pc" style="border:none;padding:0;position:relative;"><b style="color:'+dots[i%4]+';">■</b><div class="pd"><b>'+escHtml(p.name)+'</b><span>'+escHtml(p.desc)+'</span><span style="font-size:8px;opacity:.4;">'+(p.status||'-')+' · '+(p.owner||'-')+' · '+(p.updated||'-')+'</span></div><button class="mf-row-btn" onclick="delProd('+i+')" style="position:absolute;top:0;right:0;">✕</button></div></div>';
   }
 }
 function delProd(idx){
@@ -1048,7 +1053,7 @@ var EDITORS={
     othInputs.forEach(function(inp){var v=inp.value.trim();if(v)oth.push(v)});
     appData.prds.cur=cur;appData.prds.oth=oth;
   }},
-  reviewPricing:{title:'编辑定价模拟表',build:function(){
+  reviewState:{title:'编辑状态模拟',build:function(){
     var rows=appData.reviewPricing||[];var h='';
     for(var i=0;i<rows.length;i++){
       h+='<div class="mf-row"><input class="mf-input ef-rpl" value="'+escHtml(rows[i].label)+'" placeholder="项目名" style="flex:1.5;"><input class="mf-input ef-rpv" value="'+escHtml(rows[i].value)+'" placeholder="状态值" style="flex:1.5;"><button class="mf-row-btn" onclick="this.parentElement.remove()">✕</button></div>';
@@ -1154,28 +1159,29 @@ function delPRD(type,idx){
   appDirty=true;saveData();renderPRDLists();
 }
 
-/* ===== Review Pricing & Checklist ===== */
-var pricing={member:false,credits:3};
-function setUser(t){pricing.member=(t==='member');
-  document.querySelectorAll('[data-user]').forEach(function(b){b.classList.toggle('active',b.dataset.user===t)});refreshPricing();}
-function setCredits(n){pricing.credits=n;if(n===-1)pricing.member=true;
-  document.querySelectorAll('[data-credits]').forEach(function(b){b.classList.toggle('active',parseInt(b.dataset.credits)===n)});refreshPricing();}
-function refreshPricing(){
-  var userVal=pricing.member?'会员':'免费用户';
-  var creditsVal=pricing.member?'无限':pricing.credits+'次';
+/* ===== Review State Sim & Checklist ===== */
+var simState={userState:'new',quota:3};
+function setUserState(t,btn){
+  simState.userState=t;
+  document.querySelectorAll('[data-userState]').forEach(function(b){b.classList.toggle('active',b.dataset.userState===t)});
+  refreshSim();
+}
+function setQuota(n){simState.quota=n;
+  document.querySelectorAll('[data-quota]').forEach(function(b){b.classList.toggle('active',parseInt(b.dataset.quota)===n)});refreshSim();}
+function refreshSim(){
   var rows=appData.reviewPricing||[];
   for(var i=0;i<rows.length;i++){
-    if(rows[i].label==='用户身份')rows[i].value=userVal;
-    if(rows[i].label==='导出次数')rows[i].value=creditsVal;
+    if(rows[i].label==='用户状态')rows[i].value=simState.userState==='new'?'新用户':'活跃用户';
+    if(rows[i].label==='配额'||rows[i].label==='剩余次数')rows[i].value=simState.quota===-1?'无限':simState.quota+'次';
   }
   appDirty=true;saveData();renderReviewPricing();
 }
 function resetReview(){
-  pricing.member=false;pricing.credits=3;
+  simState.userState='new';simState.quota=3;
   document.querySelectorAll('.qb').forEach(function(b){b.classList.remove('active')});
-  var e1=document.querySelector('[data-user="free"]');if(e1)e1.classList.add('active');
-  var e2=document.querySelector('[data-credits="3"]');if(e2)e2.classList.add('active');
-  refreshPricing();
+  var e1=document.querySelector('[data-userState="new"]');if(e1)e1.classList.add('active');
+  var e2=document.querySelector('[data-quota="3"]');if(e2)e2.classList.add('active');
+  refreshSim();
 }
 function renderReviewPricing(){
   var tb=document.getElementById('pricingBody');if(!tb)return;
@@ -1217,6 +1223,35 @@ function toggleCheckItem(id,cb){
   var items=appData.reviewChecklist||[];
   for(var i=0;i<items.length;i++){if(items[i].id===id){items[i].checked=cb.checked;break}}
   appData.reviewChecklist=items;appDirty=true;saveData();
+}
+
+/* ===== Prompt Checklist ===== */
+var promptCheckDoneIds;
+function getPromptDoneIds(){try{if(!promptCheckDoneIds)promptCheckDoneIds=JSON.parse(localStorage.getItem('pm_prompt_done'))||[];return promptCheckDoneIds}catch(e){return[]}}
+function savePromptDoneIds(ids){promptCheckDoneIds=ids;localStorage.setItem('pm_prompt_done',JSON.stringify(ids))}
+function renderPromptChecklist(){
+  var el=document.getElementById('promptChecklist');if(!el)return;
+  var items=appData.promptChecklist||[];
+  el.innerHTML='';
+  if(!items.length)return;
+  var done=getPromptDoneIds();
+  for(var i=0;i<items.length;i++){
+    var item=items[i];var isDone=done.indexOf(item.id)>=0;
+    el.innerHTML+='<label class="chk-item"><input type="checkbox" '+(isDone?'checked':'')+' onchange="togglePromptCheck('+item.id+',this)"> '+escHtml(item.text)+'</label>';
+  }
+}
+function togglePromptCheck(id,cb){
+  var d=getPromptDoneIds();
+  if(cb.checked){if(d.indexOf(id)<0)d.push(id)}else{var i=d.indexOf(id);if(i>=0)d.splice(i,1)}
+  savePromptDoneIds(d);
+}
+function addPromptCheckItem(){
+  var text=prompt('输入检查项：');if(!text||!text.trim())return;
+  var items=appData.promptChecklist||[];
+  var nextId=appData.promptChecklistNextId||1;
+  items.push({id:nextId,text:text.trim(),checked:false});
+  appData.promptChecklistNextId=nextId+1;appData.promptChecklist=items;
+  appDirty=true;saveData();renderPromptChecklist();showToast('已添加');
 }
 
 /* ===== Proto Checklist ===== */
@@ -1653,7 +1688,7 @@ function doSearch(q){
 
 /* ===== Stage Bar ===== */
 var stageMap={'1':['voice'],'2':['backlog'],'3':['think'],'4':['think'],'5':['think'],'6':['review'],'7':['tasks'],'8':['review'],'9':['okr']};
-var stageHint={'1':'用户说了什么？','2':'哪些值得做？','3':'>参考规范模板','4':'设计对了吗？','5':'用户懂吗？','6':'有遗漏吗？','7':'进度稳吗？','8':'全部就绪？','9':'目标达成了？'};
+var stageHint={'1':'听到什么','2':'哪些值得做','3':'>参考规范模板','4':'设计对了吗','5':'用户懂吗','6':'有遗漏吗','7':'进度稳吗','8':'全部就绪','9':'目标达成了'};
 
 /* ===== Skin ===== */
 function applySkin(n){
@@ -1680,11 +1715,11 @@ function exportData(){
   var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pm_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();showToast('导出完成');
 }
 function autoBackup(){
-  try{var d={};d.pm_app_data=appData;d.pm_todo_done=getDoneIds();d.pm_landing_done=getLandingDoneIds();d.auto_at=new Date().toISOString();localStorage.setItem('pm_autobackup',JSON.stringify(d));saveData()}catch(e){}
+  try{var d={};d.pm_app_data=appData;d.pm_todo_done=getDoneIds();d.pm_landing_done=getLandingDoneIds();d.pm_prompt_done=getPromptDoneIds();d.auto_at=new Date().toISOString();localStorage.setItem('pm_autobackup',JSON.stringify(d));saveData()}catch(e){}
 }
 function clearAllData(){
   if(!confirm('确认清空所有数据？'))return;
-  localStorage.removeItem(STORE_KEY);localStorage.removeItem('pm_todo_done_v5');localStorage.removeItem('pm_landing_done_v5');localStorage.removeItem('pm_autobackup');
+  localStorage.removeItem(STORE_KEY);localStorage.removeItem('pm_todo_done_v5');localStorage.removeItem('pm_landing_done_v5');localStorage.removeItem('pm_autobackup');localStorage.removeItem('pm_prompt_done');
   appData=getDefaults();saveData();renderAll();renderPRDLists();buildFilter();showToast('已清空');
 }
 
@@ -1695,7 +1730,7 @@ loadData();renderAll();renderPRDLists();buildFilter();searchIndex=buildSearchInd
 applySkin('bauhaus');
 
 // Init pricing defaults
-(function(){var e1=document.querySelector('[data-user="free"]');if(e1)e1.classList.add('active');var e2=document.querySelector('[data-credits="3"]');if(e2)e2.classList.add('active');refreshPricing();})();
+(function(){var e1=document.querySelector('[data-userState="new"]');if(e1)e1.classList.add('active');var e2=document.querySelector('[data-quota="3"]');if(e2)e2.classList.add('active');refreshSim();})();
 
 // Event bindings
 document.querySelectorAll('.skin-opt').forEach(function(b){b.addEventListener('click',function(){applySkin(b.dataset.skin)})});
@@ -1705,6 +1740,10 @@ document.querySelectorAll('.sub-tab').forEach(function(t){t.addEventListener('cl
 document.querySelectorAll('.stage-item').forEach(function(s){s.addEventListener('click',function(){
   document.querySelectorAll('.stage-item').forEach(function(x){x.classList.remove('active')});this.classList.add('active');
   var tabs=stageMap[this.dataset.stage]||['today'];switchTab(tabs[0]);showToast(stageHint[this.dataset.stage]);
+  var ph=document.getElementById('statusPhase');var sh=document.getElementById('statusHint');var st=this.dataset.stage;
+  var phases=['需求收集','需求评估','PRD撰写','设计对齐','原型搭建','评审验收','研发跟进','上线交付','复盘闭环'];
+  if(ph)ph.textContent=phases[parseInt(st)-1]||'需求收集';
+  if(sh)sh.textContent=stageHint[st]||'';
 })});
 document.getElementById('searchInput').addEventListener('input',function(){doSearch(this.value)});
 document.getElementById('searchInput').addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('searchDropdown').classList.remove('show');this.blur()}});
@@ -1718,6 +1757,7 @@ document.getElementById('importInput').addEventListener('change',function(){
       if(dt.pm_app_data){appData=dt.pm_app_data;saveData();loadData()}
       if(dt.pm_todo_done){saveDoneIds(dt.pm_todo_done)}
       if(dt.pm_landing_done){saveLandingDoneIds(dt.pm_landing_done)}
+      if(dt.pm_prompt_done){savePromptDoneIds(dt.pm_prompt_done)}
       renderAll();renderPRDLists();buildFilter();self.value='';showToast('导入完成');
     }catch(err){showToast('导入失败')}
   };r.readAsText(file);

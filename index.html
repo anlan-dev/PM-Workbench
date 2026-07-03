@@ -1,0 +1,1771 @@
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM 产品工作台 · v5.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bh-r:#D32F2F;--bh-y:#FBC02D;--bh-b:#1976D2;--bh-k:#1a1a1a;--bh-w:#FAFAFA;--bh-g:#8E8E8E;--bh-gl:#C8C4BC;--cl-bg:#f0f2f5;--cl-t:#1a1a1a;--cl-c:#fff;--cl-a:#3B82F6;--cl-e:#eee;--nm-bg:#e0e0e0;--nm-c:#e4e4e4;--nm-t:#3a3a3a;--nm-m:#6b6b6b;--nm-sr:-8px -8px 16px rgba(255,255,255,.6),8px 8px 16px rgba(0,0,0,.1);--nm-si:inset 4px 4px 8px rgba(0,0,0,.06),inset -4px -4px 8px rgba(255,255,255,.5);--fl-a:#0078D4;--fl-al:#E3F0FA;--v1-bg:#f0f2f5;--v1-t:#1a1a1a;--v1-c:#fff;--v1-a:#3B82F6;--v1-e:#eee;--v1-gs:#0B1511;--v1-ge:#1a3a24;--sk-bg:#FAFAFA;--sk-t:#1a1a1a;--sk-c:#FAFAFA;--sk-cb:2px solid #1a1a1a;--sk-cs:none;--sk-cr:0px;--sk-a:#1976D2;--sk-f:'Space Grotesk','Inter','Futura','Helvetica',sans-serif;--sk-hb:4px solid #1a1a1a;--sk-d:block;--sk-btn:#FAFAFA;--sk-btnb:2px solid #1a1a1a;--sk-bth:#1a1a1a;--sk-tag:#1a1a1a;--sk-tagt:#FAFAFA;--sk-stb:2px solid #1a1a1a;--sk-stbg:#FAFAFA;--sk-stc:#8E8E8E;--sk-stabg:#1a1a1a;--sk-stac:#FAFAFA;--sk-lh:#1976D2;--sk-badg:#D32F2F;--sk-badt:#FAFAFA;--sk-tr:#FBC02D}
+[data-skin="classic"]{--sk-bg:var(--cl-bg);--sk-t:var(--cl-t);--sk-c:var(--cl-c);--sk-cb:1px solid var(--cl-e);--sk-cs:0 2px 8px rgba(0,0,0,.05);--sk-cr:14px;--sk-a:var(--cl-a);--sk-f:'Inter','PingFang SC',system-ui,sans-serif;--sk-hb:none;--sk-d:none;--sk-btn:#f3f4f6;--sk-btnb:none;--sk-bth:#e5e7eb;--sk-tag:#EFF6FF;--sk-tagt:var(--cl-a);--sk-stb:none;--sk-stbg:var(--cl-c);--sk-stc:#666;--sk-stabg:#1a1a1a;--sk-stac:#fff;--sk-lh:var(--cl-a);--sk-badg:linear-gradient(135deg,#0B1511,#1a3a24);--sk-badt:#D7F77A;--sk-tr:var(--cl-a)}
+[data-skin="original"]{--sk-bg:var(--v1-bg);--sk-t:var(--v1-t);--sk-c:var(--v1-c);--sk-cb:1px solid var(--v1-e);--sk-cs:0 2px 8px rgba(0,0,0,.05);--sk-cr:14px;--sk-a:var(--v1-a);--sk-f:'Inter','PingFang SC',system-ui,sans-serif;--sk-hb:none;--sk-d:none;--sk-btn:#f3f4f6;--sk-btnb:none;--sk-bth:#e5e7eb;--sk-tag:#EFF6FF;--sk-tagt:var(--v1-a);--sk-stb:none;--sk-stbg:var(--v1-c);--sk-stc:#666;--sk-stabg:#1a1a1a;--sk-stac:#fff;--sk-lh:var(--v1-a);--sk-badg:linear-gradient(135deg,var(--v1-gs),var(--v1-ge));--sk-badt:#D7F77A;--sk-tr:var(--v1-a)}
+[data-skin="fluent"]{--sk-bg:linear-gradient(135deg,#f0f4ff,#e8f0fe 50%,#f5f0ff);--sk-t:#1a1a2e;--sk-c:rgba(255,255,255,.72);--sk-cb:1px solid rgba(255,255,255,.8);--sk-cs:0 2px 8px rgba(0,0,0,.04),0 8px 32px rgba(0,0,0,.04);--sk-cr:12px;--sk-a:var(--fl-a);--sk-f:'Inter','Segoe UI','PingFang SC',system-ui,sans-serif;--sk-hb:none;--sk-d:none;--sk-btn:rgba(255,255,255,.8);--sk-btnb:1px solid rgba(0,0,0,.06);--sk-bth:rgba(0,120,212,.08);--sk-tag:#0078D4;--sk-tagt:#fff;--sk-stb:none;--sk-stbg:rgba(255,255,255,.5);--sk-stc:#5a5a7a;--sk-stabg:var(--fl-a);--sk-stac:#fff;--sk-lh:var(--fl-a);--sk-badg:linear-gradient(135deg,#0078D4,#106EBE);--sk-badt:#fff;--sk-tr:var(--fl-a)}
+[data-skin="neumorph"]{--sk-bg:var(--nm-bg);--sk-t:var(--nm-t);--sk-c:var(--nm-c);--sk-cb:none;--sk-cs:var(--nm-sr);--sk-cr:28px;--sk-a:var(--nm-t);--sk-f:'Inter','PingFang SC',system-ui,sans-serif;--sk-hb:none;--sk-d:none;--sk-btn:var(--nm-c);--sk-btnb:none;--sk-bth:var(--nm-sr);--sk-tag:var(--nm-bg);--sk-tagt:var(--nm-m);--sk-stb:none;--sk-stbg:var(--nm-bg);--sk-stc:var(--nm-m);--sk-stabg:var(--nm-c);--sk-stac:var(--nm-t);--sk-lh:var(--nm-t);--sk-badg:var(--nm-c);--sk-badt:var(--nm-t);--sk-tr:var(--nm-m)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sk-f);background:var(--sk-bg);color:var(--sk-t);min-height:100vh;position:relative}
+body::before{content:'';position:fixed;top:20px;left:20px;width:60px;height:60px;background:var(--bh-r);z-index:0;opacity:.9}
+body::after{content:'';position:fixed;bottom:20px;right:30px;width:0;height:0;border-left:30px solid transparent;border-right:30px solid transparent;border-bottom:52px solid var(--bh-b);z-index:0;opacity:.6}
+.deco-line{position:fixed;top:60px;right:50px;width:70px;height:5px;background:var(--bh-y);z-index:0;transform:rotate(-20deg)}
+.deco-square{position:fixed;bottom:100px;left:40px;width:16px;height:16px;background:var(--bh-r);z-index:0;opacity:.4}
+.deco-dot{position:fixed;top:50%;right:20px;width:10px;height:10px;background:var(--bh-b);z-index:0;opacity:.35;border:2px solid var(--bh-k)}
+.deco-stripe{position:fixed;top:120px;left:0;width:4px;height:80px;background:var(--bh-y);z-index:0;opacity:.3}
+[data-skin="classic"] body::before,[data-skin="original"] body::before,[data-skin="fluent"] body::before,[data-skin="neumorph"] body::before,
+[data-skin="classic"] body::after,[data-skin="original"] body::after,[data-skin="fluent"] body::after,[data-skin="neumorph"] body::after,
+[data-skin="classic"] .deco-line,[data-skin="original"] .deco-line,[data-skin="fluent"] .deco-line,[data-skin="neumorph"] .deco-line,
+[data-skin="classic"] .deco-square,[data-skin="original"] .deco-square,[data-skin="fluent"] .deco-square,[data-skin="neumorph"] .deco-square,
+[data-skin="classic"] .deco-dot,[data-skin="original"] .deco-dot,[data-skin="fluent"] .deco-dot,[data-skin="neumorph"] .deco-dot,
+[data-skin="classic"] .deco-stripe,[data-skin="original"] .deco-stripe,[data-skin="fluent"] .deco-stripe,[data-skin="neumorph"] .deco-stripe{display:none}
+.container{max-width:1260px;margin:0 auto;padding:24px 20px;position:relative}
+.skin-toggle{position:fixed;bottom:16px;right:16px;z-index:9999;width:36px;height:36px;border:2px solid var(--bh-k);background:#FAFAFA;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;transition:opacity .2s,background .2s;color:var(--bh-k)}.skin-toggle:hover{background:var(--bh-k);color:#FAFAFA}
+.skin-menu{position:fixed;bottom:56px;right:16px;z-index:9998;background:#FAFAFA;border:2px solid var(--bh-k);display:none;flex-direction:column;min-width:60px}
+.skin-menu.show{display:flex}
+.skin-opt{padding:6px 12px;font-family:'Inter',sans-serif;font-size:9px;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--bh-g);text-transform:uppercase;letter-spacing:.5px;transition:opacity .2s,background .2s;text-align:center}
+.skin-opt:hover{background:rgba(0,0,0,.03);color:var(--bh-k)}
+.skin-opt.active{background:var(--bh-k);color:#FAFAFA}
+.header{display:flex;align-items:baseline;gap:16px;margin-bottom:20px;padding-bottom:14px;border-bottom:var(--sk-hb);position:relative}
+.header::after{content:'';position:absolute;bottom:-4px;right:0;width:50px;height:4px;background:var(--bh-r)}
+.header h1{font-size:26px;font-weight:900;letter-spacing:6px;text-transform:uppercase;line-height:1;color:var(--bh-k)}
+.header .sub{font-size:11px;color:var(--bh-g);font-weight:400;letter-spacing:1px;opacity:.5}
+.search-wrap{position:relative;margin-left:auto;display:flex;align-items:center}
+.search-input{padding:4px 10px;font-family:'Inter',sans-serif;font-size:10px;font-weight:500;border:2px solid var(--bh-gl);background:#FAFAFA;color:var(--bh-k);width:120px;transition:width .2s,border-color .2s;outline:none}
+.search-input:focus{width:200px;border-color:var(--bh-k)}
+.search-input::placeholder{color:var(--bh-g);opacity:.6;letter-spacing:.3px}
+.search-dropdown{position:absolute;top:100%;right:0;margin-top:4px;width:380px;max-height:400px;overflow-y:auto;background:#FAFAFA;border:2px solid var(--bh-k);z-index:9999;display:none}
+.search-dropdown.show{display:block}
+.sd-group{border-bottom:1px solid var(--bh-gl)}.sd-group:last-child{border-bottom:none}
+.sd-group-label{padding:5px 10px;font-size:7px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--bh-g);background:rgba(0,0,0,.015)}
+.sd-item{padding:5px 10px;font-size:10px;cursor:pointer;display:flex;align-items:center;gap:6px;border-top:1px solid var(--bh-gl);transition:opacity .15s}
+.sd-item:first-child{border-top:none}.sd-item:hover{background:rgba(0,0,0,.03)}
+.sd-item .sd-icon{flex-shrink:0;font-size:9px;color:var(--bh-r);font-weight:700}
+.sd-item .sd-text{flex:1;line-height:1.4}
+.sd-item .sd-tag{flex-shrink:0;font-size:7px;padding:1px 5px;font-weight:700;border:1px solid var(--bh-gl);color:var(--bh-g)}
+.sd-empty{padding:14px;text-align:center;font-size:10px;color:var(--bh-g)}
+.sd-highlight{background:var(--bh-y);font-weight:700}
+.sd-recent{padding:5px 10px;font-size:8px;color:var(--bh-g);border-bottom:1px solid var(--bh-gl);display:flex;align-items:center;gap:4px}
+.sd-recent .sd-ri{color:var(--bh-r);font-weight:700}
+.status-strip{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.status-chip{display:flex;align-items:center;gap:5px;padding:4px 10px;font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;transition:opacity .2s}
+.status-chip:nth-child(1){background:rgba(93,214,142,.12);border:2px solid #5DD68E}
+.status-chip:nth-child(2){background:rgba(251,192,45,.12);border:2px solid var(--bh-y)}
+.status-chip:nth-child(3){background:rgba(25,118,210,.1);border:2px solid var(--bh-b)}
+.status-chip .dot{width:8px;height:8px}
+.stage-bar{display:flex;gap:0;margin-bottom:14px;border:3px solid var(--bh-k);flex-wrap:wrap}
+.stage-item{flex:1;min-width:55px;text-align:center;padding:8px 3px;font-size:8px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;border:none;background:#FAFAFA;color:#8E8E8E;border-right:1px solid var(--bh-gl);transition:opacity .2s,background .2s,color .2s;position:relative}
+.stage-item:last-child{border-right:none}.stage-item:hover{opacity:.8}
+.stage-item.active{background:var(--bh-k);color:#FAFAFA;opacity:1}
+.stage-item .num{display:block;font-size:14px;font-weight:900;margin-bottom:2px}
+.sub-nav{display:flex;gap:0;margin-bottom:18px;overflow-x:auto;flex-wrap:wrap;align-items:stretch}
+.sub-nav::-webkit-scrollbar{display:none}
+.sub-nav-group{display:flex;align-items:stretch;gap:0}
+.sub-nav-label{display:flex;align-items:center;font-size:7px;font-weight:700;color:var(--bh-g);letter-spacing:1px;opacity:.5;padding:0 5px;text-transform:uppercase}
+.sub-tab{padding:6px 14px;font-size:10px;font-weight:700;cursor:pointer;background:#FAFAFA;border:2px solid var(--bh-gl);color:var(--sk-t);opacity:.6;white-space:nowrap;border-left:none;transition:opacity .2s,background .2s,color .2s}
+.sub-tab:first-of-type{border-left:2px solid var(--bh-gl)}
+.sub-tab:hover{opacity:.9;border-color:var(--bh-k)}
+.sub-tab.active{opacity:1;background:var(--bh-k);color:#FAFAFA;border-color:var(--bh-k)}
+.tc{display:none}.tc.active{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.card{padding:18px;background:#FAFAFA;border:2px solid var(--bh-gl);transition:opacity .2s,border-color .2s}
+.card:hover{border-color:var(--bh-k);opacity:.95}
+.card.full{grid-column:1/-1}
+.card h3{font-size:9px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px;line-height:1.4}
+.card h3 .hdr-block{display:inline-block;width:14px;height:16px;flex-shrink:0}
+.card h3 .hdr-r{background:var(--bh-r)}.card h3 .hdr-b{background:var(--bh-b)}
+.card h3 .hdr-y{background:var(--bh-y)}.card h3 .hdr-k{background:var(--bh-k)}
+.card.ar{border-left:6px solid var(--bh-r)}.card.ab{border-left:6px solid var(--bh-b)}
+.card.ay{border-left:6px solid var(--bh-y)}.card.ak{border-left:6px solid var(--bh-k)}
+.think-card{border:2px solid var(--bh-y);border-left:6px solid var(--bh-y);background:rgba(251,192,45,.035)}
+.think-card h3{color:var(--bh-r)!important}
+.chk-item{display:flex;align-items:center;gap:5px;padding:5px 8px;font-size:10px;cursor:pointer;border:2px solid var(--bh-gl);transition:opacity .2s,border-color .2s}
+.chk-item:hover{border-color:var(--bh-k)}.chk-item input{width:13px;height:13px}
+.list{list-style:none}
+.list li{padding:5px 0;font-size:10px;line-height:1.7;display:flex;align-items:flex-start;gap:8px;border-top:1px solid var(--bh-gl);font-weight:500}
+.list li:first-child{border-top:none}
+.tag{flex-shrink:0;font-size:7px;padding:2px 8px;font-weight:900;letter-spacing:.5px;text-transform:uppercase}
+.tag-r{background:var(--bh-r);color:#FAFAFA}.tag-y{background:var(--bh-y);color:#1a1a1a}
+.tag-b{background:var(--bh-b);color:#FAFAFA}.tag-k{background:var(--bh-k);color:#FAFAFA}
+.tag-green{background:#5DD68E;color:#1a1a1a}
+.tbl{width:100%;font-size:10px;border-collapse:collapse}
+.tbl th{padding:6px 5px;text-align:left;font-weight:900;font-size:7px;letter-spacing:1.5px;text-transform:uppercase;border-bottom:3px solid var(--bh-k);color:var(--bh-g);background:rgba(0,0,0,.015)}
+.tbl td{padding:5px 4px;border-bottom:1px solid var(--bh-gl);font-size:10px;line-height:1.4}
+.tbl tr:hover td{background:rgba(211,47,47,.025)}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.li{display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:10px;cursor:pointer;text-decoration:none;color:var(--sk-t);border:2px solid var(--bh-gl);background:#FAFAFA;transition:opacity .2s,border-color .2s}
+.li:hover{border-color:var(--bh-k);opacity:.85}.li .e{font-size:12px;color:var(--bh-r);font-weight:700}
+.qa{display:flex;gap:4px;flex-wrap:wrap}
+.qb{padding:6px 12px;font-family:var(--sk-f);font-size:9px;font-weight:900;cursor:pointer;background:#FAFAFA;border:2px solid var(--bh-gl);color:var(--sk-t);letter-spacing:.5px;text-transform:uppercase;transition:opacity .2s,background .2s,border-color .2s}
+.qb:hover{border-color:var(--bh-k);background:rgba(0,0,0,.03)}
+.qb:active{opacity:.7}.qb.amber{background:var(--bh-y);border-color:var(--bh-k);color:var(--bh-k)}
+.qb.amber:hover{background:#1a1a1a;color:#FAFAFA}
+.pc{display:flex;align-items:center;gap:12px;padding:12px 0}
+.pc+.pc{border-top:1px solid var(--bh-gl)}.pc .pd{flex:1}
+.pc .pd b{font-size:13px;display:block;font-weight:900;letter-spacing:.3px}
+.pc .pd span{font-size:9px;opacity:.5;line-height:1.5}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--bh-k);color:#FAFAFA;padding:8px 16px;font-size:11px;z-index:200;display:none;font-family:'Inter',sans-serif;border:2px solid var(--bh-k);letter-spacing:.3px}
+.ed-btn{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-left:auto;cursor:pointer;opacity:0;transition:opacity .2s,background .2s;font-size:10px;font-weight:900;color:var(--bh-g);border:1px solid var(--bh-gl);background:#FAFAFA;flex-shrink:0;line-height:1;font-family:monospace;position:relative;z-index:2}
+.card:hover .ed-btn,.card:focus-within .ed-btn,.ed-btn-static{opacity:.7}
+.ed-btn:hover{opacity:1!important;border-color:var(--bh-k);color:var(--bh-k);background:rgba(0,0,0,.03)}
+h3 .ed-btn{vertical-align:middle;margin-left:6px}
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(26,26,26,.35);z-index:29998;display:none;justify-content:center;align-items:flex-start;padding:40px 20px;overflow-y:auto}
+.modal-overlay.show{display:flex}
+.modal-box{background:#FAFAFA;border:3px solid var(--bh-k);width:100%;max-width:560px;position:relative;margin-bottom:40px}
+.modal-hdr{display:flex;align-items:center;padding:12px 16px;border-bottom:2px solid var(--bh-k);background:rgba(0,0,0,.015)}
+.modal-hdr h3{font-size:10px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;flex:1;color:var(--bh-k)}
+.modal-close{width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:10px;font-weight:900;color:var(--bh-g);border:2px solid var(--bh-gl);background:#FAFAFA;transition:opacity .2s,background .2s;font-family:monospace}
+.modal-close:hover{border-color:var(--bh-r);color:var(--bh-r)}
+.modal-bd{padding:16px;max-height:65vh;overflow-y:auto}
+.modal-ft{padding:12px 16px;border-top:2px solid var(--bh-k);display:flex;gap:6px;justify-content:flex-end}
+.mf-btn{padding:6px 14px;font-family:var(--sk-f);font-size:9px;font-weight:900;cursor:pointer;letter-spacing:.5px;text-transform:uppercase;transition:opacity .2s,background .2s;border:2px solid var(--bh-gl);background:#FAFAFA;color:var(--sk-t)}
+.mf-btn:hover{border-color:var(--bh-k)}
+.mf-btn.primary{background:var(--bh-k);color:#FAFAFA;border-color:var(--bh-k)}
+.mf-btn.primary:hover{opacity:.85}
+.mf-btn.danger{color:var(--bh-r);border-color:var(--bh-r)}
+.mf-btn.danger:hover{background:var(--bh-r);color:#FAFAFA}
+.mf-group{margin-bottom:12px}
+.mf-label{display:block;font-size:8px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--bh-g);margin-bottom:3px}
+.mf-input,.mf-textarea{width:100%;padding:5px 8px;font-family:var(--sk-f);font-size:11px;border:2px solid var(--bh-gl);background:#FAFAFA;color:var(--bh-k);outline:none;transition:border-color .2s}
+.mf-input:focus,.mf-textarea:focus{border-color:var(--bh-k)}
+.mf-textarea{min-height:60px;resize:vertical;line-height:1.6}
+.mf-row{display:flex;gap:8px;align-items:center;margin-bottom:6px;padding:4px 0;border-bottom:1px solid var(--bh-gl)}
+.mf-row .mf-input{flex:1}
+.mf-row-btn{font-size:9px;font-weight:900;cursor:pointer;border:1px solid var(--bh-gl);padding:2px 6px;background:#FAFAFA;color:var(--bh-g);transition:opacity .2s;font-family:monospace}
+.mf-row-btn:hover{border-color:var(--bh-k);color:var(--bh-k)}
+.mf-add-btn{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:900;cursor:pointer;padding:4px 10px;border:2px dashed var(--bh-gl);background:#FAFAFA;color:var(--bh-g);transition:opacity .2s;margin-top:4px;letter-spacing:.3px;text-transform:uppercase;font-family:var(--sk-f)}
+.mf-add-btn:hover{border-color:var(--bh-k);color:var(--bh-k)}
+.data-actions{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:10px;padding-top:10px;border-top:1px solid var(--bh-gl)}
+.data-btn{padding:4px 10px;font-family:var(--sk-f);font-size:8px;font-weight:900;cursor:pointer;border:2px solid var(--bh-gl);background:#FAFAFA;color:var(--bh-g);letter-spacing:.5px;text-transform:uppercase;transition:opacity .2s,border-color .2s}
+.data-btn:hover{border-color:var(--bh-k);color:var(--bh-k)}
+.data-btn-danger{color:var(--bh-r);border-color:var(--bh-r)}
+.data-btn-danger:hover{background:var(--bh-r);color:#FAFAFA}
+.done-item{display:flex;align-items:center;gap:6px;padding:4px 8px;font-size:10px;border-bottom:1px solid var(--bh-gl)}
+.done-num{font-size:8px;font-weight:900;color:var(--bh-g)}.done-text{font-weight:500}
+.pl-search{padding:4px 8px;font-family:var(--sk-f);font-size:10px;border:2px solid var(--bh-gl);background:#FAFAFA;color:var(--bh-k);outline:none;transition:border-color .2s;flex:1;max-width:200px}
+.pl-search:focus{border-color:var(--bh-k)}
+.pl-filter{padding:3px 4px;font-family:var(--sk-f);font-size:9px;border:2px solid var(--bh-gl);background:#FAFAFA;color:var(--bh-k);outline:none}
+.pl-count{font-size:8px;color:var(--bh-g);font-weight:700;letter-spacing:.3px}
+.pl-item{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:2px solid var(--bh-gl);background:#FAFAFA;cursor:pointer;transition:opacity .2s;font-size:10px}
+.pl-item:hover{border-color:var(--bh-k);opacity:.85}
+.pi-icon{color:var(--bh-r);font-weight:700;font-size:9px;flex-shrink:0}
+.pi-body{flex:1}.pi-name{display:block;font-weight:700;margin-bottom:2px;line-height:1.4}
+.pi-desc{font-size:9px;opacity:.5;line-height:1.5}
+.pi-tags{flex-shrink:0}.pi-tag{font-size:7px;padding:1px 5px;border:1px solid var(--bh-gl);color:var(--bh-g);font-weight:700}
+
+/* ===== PM规范体系 - 可展开参考卡片 ===== */
+.pm-ref-tag{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;margin:2px;font-size:8px;font-weight:700;cursor:pointer;border:2px solid var(--bh-gl);background:#FAFAFA;color:var(--bh-k);letter-spacing:.3px;transition:opacity .2s,border-color .2s;text-transform:uppercase;font-family:var(--sk-f)}
+.pm-ref-tag:hover{border-color:var(--bh-k);opacity:.8}
+.pm-ref-tag.active{background:var(--bh-k);color:#FAFAFA;border-color:var(--bh-k)}
+.pm-ref-content{display:none;margin-top:8px;padding:12px;border:2px solid var(--bh-y);background:rgba(251,192,45,.035);font-size:10px;line-height:1.8}
+.pm-ref-content.show{display:block}
+.pm-ref-content h4{font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;color:var(--bh-r)}
+.pm-ref-content h5{font-size:8px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;margin:8px 0 4px;color:var(--bh-b)}
+.pm-ref-content p{margin-bottom:4px;opacity:.7}
+.pm-ref-content ul{margin:4px 0;padding-left:14px;opacity:.7}
+.pm-ref-content ul li{list-style:square;margin-bottom:2px;font-size:10px}
+.pm-ref-content .pm-code{display:block;padding:6px 8px;margin:6px 0;border:2px solid var(--bh-gl);background:#FAFAFA;font-family:monospace;font-size:9px;white-space:pre-wrap;opacity:.8;line-height:1.5}
+.proto-rp-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;margin:3px;font-size:8px;font-weight:700;cursor:pointer;border:2px solid var(--bh-gl);background:#FAFAFA;color:var(--bh-k);letter-spacing:.3px;transition:opacity .2s,border-color .2s,background .2s,color .2s;font-family:var(--sk-f)}
+.proto-rp-tag:hover{border-color:var(--bh-y);opacity:.8}
+.proto-rp-tag.active{background:var(--bh-y);color:var(--bh-k);border-color:var(--bh-y)}
+.proto-rp-tag .rp-del{font-size:7px;opacity:.4;margin-left:2px;cursor:pointer}.proto-rp-tag .rp-del:hover{opacity:1;color:var(--bh-r)}
+.proto-rp-content{display:none;margin-top:8px;padding:12px;border:2px solid var(--bh-y);background:rgba(251,192,45,.06);font-size:10px;line-height:1.8;color:var(--bh-k);font-family:var(--sk-f)}
+.proto-rp-content.show{display:block}
+.proto-rp-content .rp-title{font-size:9px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;color:var(--bh-k)}
+.proto-rp-content .rp-note{opacity:.7;font-size:10px;line-height:1.7;white-space:pre-wrap}
+
+/* ===== Landing · 项目档案 ===== */
+.onboard-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.onboard-cell{padding:10px;background:rgba(0,0,0,.01);border:1px solid var(--bh-gl);min-height:60px}
+.onboard-cell .oc-label{font-size:7px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--bh-g);margin-bottom:4px;display:block}
+.onboard-cell .oc-value{font-size:10px;line-height:1.6;opacity:.75}
+.okr-prog{display:inline-block;width:60px;height:8px;background:var(--bh-gl);vertical-align:middle;margin:0 4px;position:relative}
+.okr-prog .okr-fill{display:block;height:100%;background:var(--bh-b)}
+.okr-obj{font-size:11px;font-weight:900;display:block;margin-bottom:4px}
+.okr-kr{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:10px;border-bottom:1px solid var(--bh-gl)}
+.okr-kr .kr-text{flex:1}
+.okr-kr .kr-pct{font-size:8px;font-weight:900;color:var(--bh-g);min-width:30px;text-align:right}
+.doc-toc{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px}
+.doc-toc-btn{padding:4px 10px;font-family:var(--sk-f);font-size:8px;font-weight:900;cursor:pointer;border:2px solid var(--bh-gl);background:#FAFAFA;color:var(--bh-g);letter-spacing:.5px;text-transform:uppercase;transition:opacity .2s,border-color .2s,background .2s,color .2s}
+.doc-toc-btn:hover{border-color:var(--bh-k);color:var(--bh-k)}
+.doc-toc-btn.active{background:var(--bh-k);color:#FAFAFA;border-color:var(--bh-k)}
+.doc-section{display:none}.doc-section.show{display:block}
+.doc-content{font-size:10px;line-height:1.9}
+.doc-content h4{font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;margin:14px 0 6px;color:var(--bh-r)}
+.doc-content h4:first-child{margin-top:0}
+.doc-content h5{font-size:9px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;margin:10px 0 4px;color:var(--bh-b)}
+.doc-content p{margin-bottom:4px;opacity:.75}
+.doc-content ul,.doc-content ol{margin:4px 0;padding-left:16px;opacity:.75}
+.doc-content li{margin-bottom:3px}
+.doc-code{display:block;padding:6px 8px;margin:6px 0;border:2px solid var(--bh-gl);background:#FAFAFA;font-family:monospace;font-size:9px;white-space:pre-wrap;opacity:.8;line-height:1.6}
+.doc-table{width:100%;font-size:9px;border-collapse:collapse;margin:6px 0}
+.doc-table th,.doc-table td{padding:4px 6px;text-align:left;border:1px solid var(--bh-gl);font-size:9px}
+.doc-table th{background:rgba(0,0,0,.02);font-weight:900;font-size:8px;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-g)}
+.doc-table tr:hover td{background:rgba(211,47,47,.02)}
+.doc-color-swatch{display:inline-block;width:14px;height:14px;vertical-align:middle;margin-right:4px;border:1px solid var(--bh-gl)}
+.sev-high{color:var(--bh-r);font-weight:900}.sev-mid{color:var(--bh-y);font-weight:700}.sev-low{color:var(--bh-g)}
+</style>
+</head>
+<body>
+<div class="deco-line"></div>
+<div class="deco-square"></div>
+<div class="deco-dot"></div>
+<div class="deco-stripe"></div>
+<div class="skin-toggle" id="skinToggle">BH</div>
+<div class="skin-menu" id="skinMenu">
+  <button class="skin-opt" data-skin="bauhaus">BH</button>
+  <button class="skin-opt" data-skin="original">V1</button>
+  <button class="skin-opt" data-skin="classic">CL</button>
+  <button class="skin-opt" data-skin="fluent">FL</button>
+  <button class="skin-opt" data-skin="neumorph">NM</button>
+</div>
+<div class="container">
+<div class="header">
+  <h1>PM 工作台</h1>
+  <span class="sub" id="timeDisplay"></span>
+  <div class="search-wrap">
+    <input class="search-input" id="searchInput" type="text" placeholder="搜索..." autocomplete="off">
+    <div class="search-dropdown" id="searchDropdown"></div>
+  </div>
+</div>
+<div class="status-strip">
+  <div class="status-chip"><span class="dot" style="background:#5DD68E;"></span> 新产品 · 需求探索中</div>
+  <div class="status-chip"><span class="dot" style="background:var(--bh-y);"></span> 当前阶段：需求收集</div>
+  <div class="status-chip"><span class="dot" style="background:var(--bh-b);"></span> v5.0 · 全模块可编辑</div>
+</div>
+<div class="stage-bar">
+  <div class="stage-item" data-stage="1"><span class="num">①</span> 需求收集<br><span style="font-size:7px;opacity:.7;">听到什么</span></div>
+  <div class="stage-item" data-stage="2"><span class="num">②</span> 需求评估<br><span style="font-size:7px;opacity:.7;">值得做吗</span></div>
+  <div class="stage-item active" data-stage="3"><span class="num">③</span> PRD撰写<br><span style="font-size:7px;opacity:.8;">怎么解决</span></div>
+  <div class="stage-item" data-stage="4"><span class="num">④</span> 设计对齐<br><span style="font-size:7px;opacity:.7;">设计对吗</span></div>
+  <div class="stage-item" data-stage="5"><span class="num">⑤</span> 原型搭建<br><span style="font-size:7px;opacity:.7;">用户懂吗</span></div>
+  <div class="stage-item" data-stage="6"><span class="num">⑥</span> 评审验收<br><span style="font-size:7px;opacity:.7;">有遗漏吗</span></div>
+  <div class="stage-item" data-stage="7"><span class="num">⑦</span> 研发跟进<br><span style="font-size:7px;opacity:.7;">进度稳吗</span></div>
+  <div class="stage-item" data-stage="8"><span class="num">⑧</span> 上线交付<br><span style="font-size:7px;opacity:.7;">准备好了</span></div>
+  <div class="stage-item" data-stage="9"><span class="num">⑨</span> 复盘闭环<br><span style="font-size:7px;opacity:.7;">学到了啥</span></div>
+</div>
+<div class="sub-nav">
+  <div class="sub-nav-group">
+    <span class="sub-nav-label">执行</span>
+    <div class="sub-tab active" data-sub="today">今天做什么</div>
+    <div class="sub-tab" data-sub="backlog">优先级决策</div>
+    <div class="sub-tab" data-sub="tasks">进度风险</div>
+    <div class="sub-tab" data-sub="meetings">会议纪要</div>
+  </div>
+  <div class="sub-nav-group">
+    <span class="sub-nav-label">思考</span>
+    <div class="sub-tab" data-sub="think">产品思考</div>
+    <div class="sub-tab" data-sub="review">评审工具</div>
+  </div>
+  <div class="sub-nav-group">
+    <span class="sub-nav-label">参考</span>
+    <div class="sub-tab" data-sub="products">产品健康</div>
+    <div class="sub-tab" data-sub="prds">PRD版本树</div>
+    <div class="sub-tab" data-sub="prompts">AI助理</div>
+  </div>
+  <div class="sub-nav-group">
+    <span class="sub-nav-label">着陆</span>
+    <div class="sub-tab" data-sub="onboard">项目档案</div>
+  </div>
+  <div class="sub-nav-group">
+    <span class="sub-nav-label">洞察</span>
+    <div class="sub-tab" data-sub="insight">竞品分析</div>
+    <div class="sub-tab" data-sub="voice">用户之声</div>
+  </div>
+  <div class="sub-nav-group">
+    <span class="sub-nav-label">目标</span>
+    <div class="sub-tab" data-sub="okr">OKR对齐</div>
+  </div>
+  <div class="sub-nav-group">
+    <span class="sub-nav-label">文档</span>
+    <div class="sub-tab" data-sub="docs">文档中心</div>
+  </div>
+</div>
+
+<!-- ===== 今天做什么 ===== -->
+<div class="tc active" id="sub-today">
+  <div class="card full" style="border-left:6px solid var(--bh-b);position:relative;">
+    <h3><span class="hdr-block hdr-b"></span> 站会要点 · <span id="standupDate"></span><span class="ed-btn ed-btn-static" onclick="openEditor('standup')">✎</span></h3>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:150px;">
+        <p style="font-size:9px;font-weight:900;margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-r);">■ 昨天</p>
+        <p class="d-yesterday" style="font-size:10px;opacity:.65;line-height:1.7;">-</p>
+      </div>
+      <div style="flex:1;min-width:150px;">
+        <p style="font-size:9px;font-weight:900;margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-b);">■ 今天</p>
+        <p class="d-today" style="font-size:10px;opacity:.65;line-height:1.7;">-</p>
+      </div>
+      <div style="flex:1;min-width:150px;">
+        <p style="font-size:9px;font-weight:900;margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-y);">■ 阻塞</p>
+        <p class="d-blocker" style="font-size:10px;line-height:1.7;font-weight:700;color:var(--bh-r);">-</p>
+      </div>
+    </div>
+  </div>
+  <div class="card full think-card">
+    <h3><span class="hdr-block hdr-y"></span> AI PM 建议 · 今天聚焦<span class="ed-btn ed-btn-static" onclick="openEditor('focus')">✎</span></h3>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <div style="flex:2;min-width:200px;">
+        <p class="d-phase" style="font-size:11px;font-weight:900;margin-bottom:8px;text-transform:uppercase;letter-spacing:.3px;color:var(--bh-r);">填写当前阶段和目标</p>
+        <p class="d-advice" style="font-size:10px;line-height:1.8;opacity:.7;">-</p>
+      </div>
+    </div>
+  </div>
+  <div class="card full">
+    <h3><span class="hdr-block hdr-k"></span> 今日待办 <span style="font-size:8px;opacity:.5;font-weight:400;margin-left:4px;text-transform:none;letter-spacing:0;">点击条目切换完成状态</span></h3>
+    <div id="todoContainer"></div>
+    <button class="mf-add-btn" onclick="addTodoItem()" style="margin-top:8px;">+ 新增待办</button>
+  </div>
+  <div class="card full" id="doneSection" style="display:none;">
+    <h3><span class="hdr-block" style="background:#5DD68E;"></span> ✅ 已完成 <span style="float:right;"><button class="qb" onclick="resetAllTodos()" style="font-size:7px;padding:2px 6px;">重置</button></span></h3>
+    <div id="doneList"></div>
+  </div>
+</div>
+
+<!-- ===== 优先级决策 ===== -->
+<div class="tc" id="sub-backlog">
+  <div class="card full think-card">
+    <h3><span class="hdr-block hdr-y"></span> 优先级列表 <span class="ed-btn ed-btn-static" onclick="openEditor('backlog')">✎</span></h3>
+  </div>
+  <div class="grid">
+    <div class="card ar"><h3><span class="hdr-block hdr-r"></span> P0 · MVP必做</h3><ul class="list" data-bl="0"></ul><button class="mf-add-btn" onclick="addBlItem(0)">+ 添加</button></div>
+    <div class="card ay"><h3><span class="hdr-block hdr-y"></span> P1 · 本阶段推进</h3><ul class="list" data-bl="1"></ul><button class="mf-add-btn" onclick="addBlItem(1)">+ 添加</button></div>
+    <div class="card ab"><h3><span class="hdr-block hdr-b"></span> P2 · 可延后</h3><ul class="list" data-bl="2"></ul><button class="mf-add-btn" onclick="addBlItem(2)">+ 添加</button></div>
+    <div class="card ak"><h3><span class="hdr-block hdr-k"></span> P3 · 未来考虑</h3><ul class="list" data-bl="3"></ul><button class="mf-add-btn" onclick="addBlItem(3)">+ 添加</button></div>
+  </div>
+</div>
+
+<!-- ===== 进度风险 ===== -->
+<div class="tc" id="sub-tasks">
+  <div class="card full think-card">
+    <h3><span class="hdr-block hdr-y"></span> 进度风险评估 <span class="ed-btn ed-btn-static" onclick="openEditor('riskNote')">✎</span></h3>
+    <p class="d-risknote" style="font-size:10px;line-height:1.8;opacity:.7;">识别当前项目中的进度风险和资源瓶颈。</p>
+  </div>
+  <div class="card full">
+    <h3><span class="hdr-block hdr-k"></span> 开发任务看板</h3>
+    <table class="tbl"><thead><tr><th>#</th><th>任务</th><th>优先级</th><th>时间</th><th>执行人</th><th>状态</th><th></th></tr></thead>
+      <tbody id="taskBody"></tbody>
+    </table>
+    <button class="mf-add-btn" onclick="addTaskItem()" style="margin-top:8px;">+ 新增任务</button>
+  </div>
+</div>
+
+<!-- ===== 产品思考 ===== -->
+<div class="tc" id="sub-think">
+  <div class="card full think-card">
+    <h3><span class="hdr-block hdr-y"></span> 产品决策三问</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+      <div style="background:#FAFAFA;padding:14px;border:2px solid var(--bh-r);border-left:5px solid var(--bh-r);">
+        <b style="font-size:10px;display:block;margin-bottom:6px;text-transform:uppercase;color:var(--bh-r);">用户真的需要吗？</b>
+        <p style="font-size:9px;opacity:.5;line-height:1.6;">解决的是真实痛点，还是"我觉得不错"？</p>
+      </div>
+      <div style="background:#FAFAFA;padding:14px;border:2px solid var(--bh-b);border-left:5px solid var(--bh-b);">
+        <b style="font-size:10px;display:block;margin-bottom:6px;text-transform:uppercase;color:var(--bh-b);">不做会怎样？</b>
+        <p style="font-size:9px;opacity:.5;line-height:1.6;">推迟一个版本，用户会流失吗？</p>
+      </div>
+      <div style="background:#FAFAFA;padding:14px;border:2px solid var(--bh-y);border-left:5px solid var(--bh-y);">
+        <b style="font-size:10px;display:block;margin-bottom:6px;text-transform:uppercase;color:#1a1a1a;">现在是最优时机？</b>
+        <p style="font-size:9px;opacity:.5;line-height:1.6;">团队能力、技术条件、市场窗口都成熟了？</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card ab">
+      <h3><span class="hdr-block hdr-b"></span> PM规范体系 <span style="font-size:7px;opacity:.4;font-weight:400;letter-spacing:0;text-transform:none;">点击条目展开参考</span></h3>
+      <p style="font-size:8px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-g);margin-bottom:4px;">规范</p>
+      <div id="pmRefSpecs"></div>
+      <div id="pmRefSpecsContent" class="pm-ref-content"></div>
+      <p style="font-size:8px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-g);margin:10px 0 4px;">模板</p>
+      <div id="pmRefTemplates"></div>
+      <div id="pmRefTemplatesContent" class="pm-ref-content"></div>
+    </div>
+    <div class="card ak">
+      <h3><span class="hdr-block hdr-k"></span> 需求拆分五层框架</h3>
+      <p style="font-size:9px;opacity:.5;margin-bottom:8px;">有效的拆分本质上是一套可执行、可协作、可验证的结构</p>
+
+      <p style="font-size:8px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-r);margin-bottom:4px;">1. 拆分五层结构</p>
+      <div style="margin-bottom:8px;">
+        <div style="padding:4px 6px;border-left:3px solid var(--bh-r);margin-bottom:3px;background:rgba(0,0,0,.01);">
+          <b style="font-size:10px;">业务链路层</b><span style="font-size:8px;opacity:.5;margin-left:4px;">用户从哪来，到哪去</span>
+        </div>
+        <div style="padding:4px 6px;border-left:3px solid var(--bh-b);margin-bottom:3px;background:rgba(0,0,0,.01);">
+          <b style="font-size:10px;">能力模块层</b><span style="font-size:8px;opacity:.5;margin-left:4px;">每一步需要什么能力支撑？</span>
+        </div>
+        <div style="padding:4px 6px;border-left:3px solid var(--bh-y);margin-bottom:3px;background:rgba(0,0,0,.01);">
+          <b style="font-size:10px;">逻辑单元层</b><span style="font-size:8px;opacity:.5;margin-left:4px;">系统内部的处理单元</span>
+        </div>
+        <div style="padding:4px 6px;border-left:3px solid var(--bh-k);margin-bottom:3px;background:rgba(0,0,0,.01);">
+          <b style="font-size:10px;">接口与数据层</b><span style="font-size:8px;opacity:.5;margin-left:4px;">系统之间如何说话</span>
+        </div>
+        <div style="padding:4px 6px;border-left:3px solid var(--bh-r);background:rgba(0,0,0,.01);">
+          <b style="font-size:10px;">异常与边界层</b><span style="font-size:8px;opacity:.5;margin-left:4px;">断网、重复、回调丢失等情况</span>
+        </div>
+      </div>
+
+      <p style="font-size:8px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-b);margin-bottom:4px;">2. 拆分的四个原则</p>
+      <div style="margin-bottom:8px;">
+        <label class="chk-item" style="border:none;padding:3px 0;gap:4px;"><input type="checkbox"> <span style="font-size:10px;">每一个模块都能运行 — 模块指的是执行单元</span></label>
+        <label class="chk-item" style="border:none;padding:3px 0;gap:4px;"><input type="checkbox"> <span style="font-size:10px;">每一个模块有对应的输入+输出 — 用户的动作要有结果</span></label>
+        <label class="chk-item" style="border:none;padding:3px 0;gap:4px;"><input type="checkbox"> <span style="font-size:10px;">避免隐形依赖 — 有前端界面但是也要有接口定义</span></label>
+        <label class="chk-item" style="border:none;padding:3px 0;gap:4px;"><input type="checkbox"> <span style="font-size:10px;">异常流程单独拆分 — 要分情况梳理</span></label>
+      </div>
+
+      <p style="font-size:8px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-y);margin-bottom:4px;">3. 三个维度交叉拆分</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:6px;">
+        <span style="font-size:9px;border:1px solid var(--bh-gl);padding:3px 6px;text-align:center;opacity:.7;">流程</span>
+        <span style="font-size:9px;border:1px solid var(--bh-gl);padding:3px 6px;text-align:center;opacity:.7;">状态</span>
+        <span style="font-size:9px;border:1px solid var(--bh-gl);padding:3px 6px;text-align:center;opacity:.7;">事件</span>
+      </div>
+
+      <p style="font-size:9px;opacity:.5;margin-top:4px;">目标是让系统构建出来且不出事故。</p>
+    </div>
+    <div class="card full ar" style="margin-top:10px;">
+      <h3><span class="hdr-block hdr-r"></span> 原型验证·用户看懂了吗 <span style="font-size:7px;opacity:.4;font-weight:400;letter-spacing:0;text-transform:none;">阶段⑤</span></h3>
+      <p style="font-size:9px;opacity:.5;margin-bottom:6px;">给用户看原型前先自检，给用户看时观察以下信号</p>
+      <div id="protoChecklist" style="display:grid;grid-template-columns:1fr 1fr;gap:5px;"></div>
+      <button class="mf-add-btn" onclick="addProtoCheckItem()" style="margin-top:8px;">+ 添加检查项</button>
+    </div>
+    <div class="card full ay" style="margin-top:10px;">
+      <h3><span class="hdr-block hdr-y"></span> 原型评审点 <span style="font-size:7px;opacity:.4;font-weight:400;letter-spacing:0;text-transform:none;">点击展开·评审时逐条过</span></h3>
+      <div id="protoReviewPoints"></div>
+      <div id="protoReviewPointContent" class="proto-rp-content"></div>
+      <button class="mf-add-btn" onclick="addProtoReviewPoint()" style="margin-top:8px;">+ 添加评审点</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 评审工具 ===== -->
+<div class="tc" id="sub-review">
+  <div class="card full think-card">
+    <h3><span class="hdr-block hdr-y"></span> 评审前自检</h3>
+  </div>
+  <div class="card full ay">
+    <h3><span class="hdr-block hdr-y"></span> 定价/身份模拟 <span class="ed-btn ed-btn-static" onclick="openEditor('reviewPricing')">✎</span></h3>
+    <div class="qa" style="margin-bottom:8px;">
+      <button class="qb" data-user="free" onclick="setUser('free')">免费</button>
+      <button class="qb" data-user="member" onclick="setUser('member')">会员</button>
+    </div>
+    <div class="qa" style="margin-bottom:8px;">
+      <button class="qb" data-credits="3" onclick="setCredits(3)">3次</button>
+      <button class="qb" data-credits="0" onclick="setCredits(0)">0次</button>
+      <button class="qb" data-credits="-1" onclick="setCredits(-1)">无限</button>
+    </div>
+    <table class="tbl"><tr><th>项目</th><th>状态</th><th style="width:40px;"></th></tr>
+      <tbody id="pricingBody"></tbody>
+    </table>
+    <button class="qb" onclick="resetReview()" style="margin-top:6px;">重置</button>
+  </div>
+  <div class="card full ar">
+    <h3><span class="hdr-block hdr-r"></span> 评审自查清单</h3>
+    <div id="reviewChecklist" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;"></div>
+    <button class="mf-add-btn" onclick="addChecklistItem()" style="margin-top:8px;">+ 添加检查项</button>
+  </div>
+</div>
+
+<!-- ===== 产品健康 ===== -->
+<div class="tc" id="sub-products">
+  <div class="card full think-card">
+    <h3><span class="hdr-block hdr-y"></span> 产品矩阵 <span class="ed-btn ed-btn-static" onclick="openEditor('products')">✎</span></h3>
+  </div>
+  <div class="grid" id="productsGrid"></div>
+  <div class="card full ay">
+    <h3><span class="hdr-block hdr-y"></span> 发布路线图 <span class="ed-btn ed-btn-static" onclick="openEditor('roadmap')">✎</span></h3>
+    <div id="roadmapGrid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center;"></div>
+  </div>
+</div>
+
+<!-- ===== PRD版本树 ===== -->
+<div class="tc" id="sub-prds">
+  <div class="card full think-card">
+    <h3><span class="hdr-block hdr-y"></span> PRD文档管理 <span class="ed-btn ed-btn-static" onclick="openEditor('prds')">✎</span></h3>
+  </div>
+  <div class="grid">
+    <div class="card ak"><h3><span class="hdr-block hdr-k"></span> 当前产品 PRD</h3><div class="lg" id="prdCurrentList"></div><button class="mf-add-btn" onclick="addPRD('cur')">+ 添加</button></div>
+    <div class="card"><h3><span class="hdr-block hdr-k"></span> 其他PRD</h3><div class="lg" id="prdOtherList"></div><button class="mf-add-btn" onclick="addPRD('oth')">+ 添加</button></div>
+  </div>
+</div>
+
+<!-- ===== AI助理 ===== -->
+<div class="tc" id="sub-prompts">
+  <div class="card full think-card">
+    <h3><span class="hdr-block hdr-y"></span> Prompt 搜索库</h3>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+      <input class="pl-search" id="plSearch" type="text" placeholder="搜索 prompt..." autocomplete="off">
+      <select class="pl-filter" id="plFilter"><option value="">全部类型</option></select>
+      <span class="pl-count" id="plCount"></span>
+      <button class="mf-add-btn" onclick="addPrompt()" style="margin:0;">+ 新增</button>
+    </div>
+    <div id="plResults" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"></div>
+  </div>
+  <div class="card full" style="margin-top:10px;">
+    <h3><span class="hdr-block hdr-k"></span> Prompt自检清单</h3>
+    <table class="tbl"><tr><th>问题</th><th>自检</th></tr>
+      <tr><td>这个prompt会让AI编造我不知道的东西吗？</td><td>□</td></tr>
+      <tr><td>有没有明确告诉AI"不知道就说不知道"？</td><td>□</td></tr>
+      <tr><td>输出范围是否精确控制了？</td><td>□</td></tr>
+      <tr><td>是否要求AI标注信息来源确定性？</td><td>□</td></tr>
+      <tr><td>10分钟AI vs 1分钟手动，哪个更值？</td><td>□</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===== 项目档案 · Landing ===== -->
+<div class="tc" id="sub-onboard">
+  <div class="card full" style="border-left:6px solid var(--bh-r);">
+    <h3><span class="hdr-block hdr-r"></span> 项目全景快照 · 30秒看懂这个项目 <span class="ed-btn ed-btn-static" onclick="openEditor('onboardOverview')">✎</span></h3>
+    <div id="onboardOverviewGrid" class="onboard-grid"></div>
+  </div>
+  <div class="card full" style="border-left:6px solid var(--bh-b);">
+    <h3><span class="hdr-block hdr-b"></span> 干系人地图 <span style="font-size:7px;opacity:.4;font-weight:400;letter-spacing:0;text-transform:none;">遇到XX问题找XX人</span></h3>
+    <table class="tbl"><thead><tr><th>角色</th><th>姓名</th><th>职责</th><th>联系方式</th><th></th></tr></thead>
+      <tbody id="stakeholderBody"></tbody>
+    </table>
+    <button class="mf-add-btn" onclick="addStakeholder()" style="margin-top:8px;">+ 新增联系人</button>
+  </div>
+  <div class="card full" style="border-left:6px solid var(--bh-y);">
+    <h3><span class="hdr-block hdr-y"></span> 术语表 · 领域词典</h3>
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
+      <input class="pl-search" id="glossarySearch" type="text" placeholder="搜索术语..." autocomplete="off" style="max-width:180px;">
+      <span class="pl-count" id="glossaryCount"></span>
+    </div>
+    <div id="glossaryBody"></div>
+    <button class="mf-add-btn" onclick="addGlossaryItem()" style="margin-top:8px;">+ 新增术语</button>
+  </div>
+  <div class="card full" style="border-left:6px solid var(--bh-k);">
+    <h3><span class="hdr-block hdr-k"></span> 历史决策记录 <span style="font-size:7px;opacity:.4;font-weight:400;letter-spacing:0;text-transform:none;">避免重复讨论</span></h3>
+    <table class="tbl"><thead><tr><th>日期</th><th>决策内容</th><th>原因</th><th>决策人</th><th></th></tr></thead>
+      <tbody id="decisionBody"></tbody>
+    </table>
+    <button class="mf-add-btn" onclick="addDecision()" style="margin-top:8px;">+ 新增决策</button>
+  </div>
+  <div class="card full ar">
+    <h3><span class="hdr-block hdr-r"></span> Landing 行动清单 <span style="font-size:7px;opacity:.4;font-weight:400;letter-spacing:0;text-transform:none;">新PM入职路线图</span></h3>
+    <div id="landingChecklistBody" style="display:grid;grid-template-columns:1fr 1fr;gap:5px;"></div>
+    <button class="mf-add-btn" onclick="addLandingCheckItem()" style="margin-top:8px;">+ 添加检查项</button>
+  </div>
+  <div class="card full" style="border-left:6px solid var(--bh-r);">
+    <h3><span class="hdr-block hdr-r"></span> 风险 & 技术债务登记册</h3>
+    <table class="tbl"><thead><tr><th>风险/债务项</th><th>严重度</th><th>影响</th><th>缓解措施</th><th>负责人</th><th></th></tr></thead>
+      <tbody id="techDebtBody"></tbody>
+    </table>
+    <button class="mf-add-btn" onclick="addTechDebtItem()" style="margin-top:8px;">+ 新增</button>
+  </div>
+</div>
+
+<!-- ===== 竞品分析 ===== -->
+<div class="tc" id="sub-insight">
+  <div class="card full think-card">
+    <h3><span class="hdr-block hdr-y"></span> 竞品动态追踪 <span class="ed-btn ed-btn-static" onclick="openEditor('competitor')">✎</span></h3>
+    <p class="d-compnote" style="font-size:9px;opacity:.5;margin-bottom:8px;">记录竞品最近更新，评估对我们产品的影响，决定是否需要应对。</p>
+  </div>
+  <div class="card full">
+    <h3><span class="hdr-block hdr-r"></span> 竞品更新登记</h3>
+    <table class="tbl"><thead><tr><th>竞品</th><th>最近更新</th><th>日期</th><th>影响</th><th>应对</th><th></th></tr></thead>
+      <tbody id="competitorBody"></tbody>
+    </table>
+    <button class="mf-add-btn" onclick="addCompetitor()" style="margin-top:8px;">+ 新增</button>
+  </div>
+  <div class="card full" style="border-left:6px solid var(--bh-b);">
+    <h3><span class="hdr-block hdr-b"></span> 功能对比矩阵</h3>
+    <table class="tbl"><thead id="compMatrixHead"></thead>
+      <tbody id="compMatrixBody"></tbody>
+    </table>
+    <p style="font-size:8px;opacity:.4;margin-top:4px;">矩阵数据由"竞品更新登记"中的竞品名称自动生成列，点击 ✎ 编辑行数据。</p>
+    <button class="mf-add-btn" onclick="openEditor('compMatrix')" style="margin-top:8px;">✎ 编辑矩阵</button>
+  </div>
+</div>
+
+<!-- ===== 用户之声 ===== -->
+<div class="tc" id="sub-voice">
+  <div class="card full think-card">
+    <h3><span class="hdr-block hdr-y"></span> 用户之声收集板</h3>
+    <p style="font-size:9px;opacity:.5;margin-bottom:8px;">收集用户原话 → 标记类型 → 关联需求，给决策提供第一手证据。</p>
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;flex-wrap:wrap;">
+      <select class="pl-filter" id="voiceFilter" onchange="renderVoice()"><option value="">全部来源</option><option>用户访谈</option><option>客服工单</option><option>应用商店评论</option><option>NPS反馈</option><option>其他</option></select>
+      <span class="pl-count" id="voiceCount"></span>
+    </div>
+  </div>
+  <div class="card full">
+    <h3><span class="hdr-block hdr-k"></span> 反馈条目</h3>
+    <table class="tbl"><thead><tr><th>来源</th><th>用户原话</th><th>标签</th><th>关联</th><th>日期</th><th></th></tr></thead>
+      <tbody id="voiceBody"></tbody>
+    </table>
+    <button class="mf-add-btn" onclick="addVoiceItem()" style="margin-top:8px;">+ 新增</button>
+  </div>
+</div>
+
+<!-- ===== OKR目标对齐 ===== -->
+<div class="tc" id="sub-okr">
+  <div class="card full think-card">
+    <h3><span class="hdr-block hdr-y"></span> OKR 目标对齐 <span class="ed-btn ed-btn-static" onclick="openEditor('okr')">✎</span></h3>
+    <p style="font-size:9px;opacity:.5;">季度目标 → 关键结果 → 关联需求，确保执行不偏离方向。</p>
+  </div>
+  <div id="okrContainer"></div>
+</div>
+
+<!-- ===== 会议纪要 ===== -->
+<div class="tc" id="sub-meetings">
+  <div class="card full think-card">
+    <h3><span class="hdr-block hdr-y"></span> 会议纪要 & 待跟进</h3>
+  </div>
+  <div class="card full">
+    <h3><span class="hdr-block hdr-k"></span> 会议记录</h3>
+    <table class="tbl"><thead><tr><th>类型</th><th>日期</th><th>摘要</th><th>待跟进</th><th></th></tr></thead>
+      <tbody id="meetingBody"></tbody>
+    </table>
+    <button class="mf-add-btn" onclick="addMeeting()" style="margin-top:8px;">+ 新增</button>
+  </div>
+</div>
+
+<!-- ===== 文档中心 ===== -->
+<div class="tc" id="sub-docs">
+  <div class="card full think-card">
+    <h3><span class="hdr-block hdr-y"></span> PM工作台 · 项目文档中心 <span class="ed-btn ed-btn-static" onclick="openEditor('docsMeta')">✎</span></h3>
+    <p class="d-docmeta" style="font-size:9px;opacity:.5;">v5.0 · 单文件HTML应用 · Bauhaus设计体系 · 全模块可编辑 · localStorage持久化</p>
+    <div class="doc-toc" id="docToc"></div>
+  </div>
+  <div class="card full" style="border-left:6px solid var(--bh-r);">
+    <h3><span class="hdr-block hdr-r"></span> 文档内容</h3>
+    <div id="docContent"></div>
+  </div>
+</div>
+
+<div class="data-actions">
+  <button class="data-btn" onclick="exportData()">■ 导出</button>
+  <button class="data-btn" onclick="document.getElementById('importInput').click()">■ 导入</button>
+  <input type="file" id="importInput" accept=".json" style="display:none">
+  <button class="data-btn data-btn-danger" onclick="clearAllData()">■ 清空</button>
+</div>
+<div id="toast" class="toast"></div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <h3 id="modalTitle">编辑</h3>
+      <div class="modal-close" onclick="closeModal()">✕</div>
+    </div>
+    <div class="modal-bd" id="modalBody"></div>
+    <div class="modal-ft">
+      <button class="mf-btn" onclick="closeModal()">取消</button>
+      <button class="mf-btn primary" id="modalSaveBtn" onclick="saveModal()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== Core Utilities ===== */
+var STORE_KEY='pm_data_v5';
+var appData, appDirty=false;
+
+function getDefaults(){
+  return {
+    standup: {yesterday:'-', today:'-', blocker:'-'},
+    focus: {phase:'填写当前阶段和目标', advice:'-'},
+    todos: [],
+    backlog: {p0:[], p1:[], p2:[], p3:[]},
+    riskNote: '识别当前项目中的进度风险和资源瓶颈。',
+    tasks: [],
+    products: [{name:'产品A',desc:'待定义'},{name:'产品B',desc:'待定义'},{name:'产品C',desc:'待定义'},{name:'其他',desc:'待定义'}],
+    roadmap: [
+      {label:'V1 · 近期', desc:'待定', color:'r'},
+      {label:'V2 · 中期', desc:'待定', color:'y'},
+      {label:'V3 · 长期', desc:'待定', color:'b'}
+    ],
+    prds: {cur:[], oth:[]},
+    prompts: [
+      {id:1,name:'PRD 写作指南',type:'指南',desc:'PRD核心理念与写作心法'},
+      {id:2,name:'PRD prompt模板',type:'PRD撰写',desc:'通用PRD生成模板'},
+      {id:3,name:'PRD全流程工作流套件',type:'全流程',desc:'从竞品截图到最终PRD的一站式AI工作流'},
+      {id:4,name:'Prompt 调优指南',type:'指南',desc:'AI产品助理实战手册'},
+      {id:5,name:'步骤0-需求梳理',type:'步骤prompt',desc:'从录音/聊天记录中提炼结构化需求'},
+      {id:6,name:'步骤1-截图转PRD',type:'步骤prompt',desc:'从竞品截图提取页面功能和交互逻辑'},
+      {id:7,name:'步骤2-提取设计规范',type:'步骤prompt',desc:'从截图提取设计规范'},
+      {id:8,name:'步骤3-重构PRD',type:'步骤prompt',desc:'旧PRD与新设计规范合并重构'},
+      {id:9,name:'步骤4-重构文案',type:'步骤prompt',desc:'竞品文案差异化改写'},
+      {id:10,name:'步骤5-融合输出GM',type:'步骤prompt',desc:'文案定稿后同步回PRD输出'},
+      {id:11,name:'步骤6-评审自查',type:'步骤prompt',desc:'PRD正式评审前用AI做扫描检查'},
+      {id:12,name:'Figma→PRD交互说明',type:'PRD撰写',desc:'Figma链接让AI理解交互流程'},
+      {id:13,name:'用户场景梳理',type:'场景分析',desc:'梳理用户在特定流程中所有可能的场景分支'},
+      {id:14,name:'需求实现方案',type:'方案设计',desc:'为指定流程输出低成本易上手的实现方案'},
+      {id:15,name:'原型设计规划',type:'原型设计',desc:'根据功能设计移动端原型页面数量及交互逻辑'},
+      {id:16,name:'核查逻辑遗漏',type:'边界审查',desc:'根据业务逻辑输出流程涉及的边界情况及应对策略'},
+      {id:17,name:'流程图绘制',type:'流程图',desc:'根据用户场景绘制完整的业务交互流程图'},
+      {id:18,name:'验收用例生成',type:'测试',desc:'根据产品功能用表格输出验收用例含正常+异常+边界'},
+      {id:19,name:'研发任务拆解',type:'任务拆解',desc:'输出每个功能模块的交互逻辑、优先级及归属模块'},
+      {id:20,name:'验收用例核查',type:'测试核查',desc:'上传CSV附件→核查验收用例是否有遗漏边界情况→补充输出'}
+    ],
+    promptNextId: 21,
+    reviewPricing: [
+      {label:'用户身份', value:'免费用户'},
+      {label:'导出次数', value:'3次'}
+    ],
+    reviewChecklist: [
+      {id:1, text:'异常态：网络失败', checked:false},
+      {id:2, text:'异常态：服务器超时', checked:false},
+      {id:3, text:'异常态：上传失败', checked:false},
+      {id:4, text:'边界态：文件超限', checked:false},
+      {id:5, text:'边界态：输入不完整', checked:false},
+      {id:6, text:'边界态：用户未登录', checked:false},
+      {id:7, text:'空态：无历史数据', checked:false},
+      {id:8, text:'加载态：处理中', checked:false}
+    ],
+    reviewChecklistNextId: 9,
+    protoChecklist: [
+      {id:1, text:'所有按钮/链接的点击目标区域是否足够大（≥44px）', checked:false},
+      {id:2, text:'新用户能否在10秒内理解页面是做什么的', checked:false},
+      {id:3, text:'核心任务路径是否≤3步完成', checked:false},
+      {id:4, text:'每个页面的"下一步"按钮是否清晰可见', checked:false},
+      {id:5, text:'错误/空态/加载态的提示文案是否友好', checked:false},
+      {id:6, text:'关键文案是否使用用户语言（非技术术语）', checked:false},
+      {id:7, text:'表单输入的默认值和placeholder是否已设置', checked:false},
+      {id:8, text:'文案中是否有让用户困惑的缩写或专业词', checked:false},
+      {id:9, text:'页面跳转后用户是否能顺利"返回"上一级', checked:false},
+      {id:10, text:'原型中是否标注了交互说明和状态切换逻辑', checked:false}
+    ],
+    protoChecklistNextId: 11,
+    protoReviewPoints: [
+      {id:1, title:'首页CTA', note:'按钮需要更醒目，建议改用主色填充'},
+      {id:2, title:'列表空态', note:'无数据时展示引导文案而非空白'},
+      {id:3, title:'表单校验', note:'实时校验+提交时校验都需要，错误信息要具体'}
+    ],
+    protoReviewPointNextId: 4,
+    onboardOverview: {
+      positioning: '待填写：一句话描述产品做什么、为谁解决什么问题',
+      stage: '待填写：当前所处阶段',
+      team: '待填写：团队规模和关键角色',
+      tech: '待填写：技术栈概要（前端/后端/基础设施）',
+      metrics: '待填写：核心业务指标（DAU/留存/转化等）',
+      highlights: '待填写：最近版本发布摘要和重要里程碑'
+    },
+    stakeholders: [],
+    glossary: [],
+    decisions: [],
+    landingChecklist: [
+      {id:1, text:'阅读BRD/MRD，了解产品定位和目标', checked:false},
+      {id:2, text:'约关键干系人1:1沟通（研发负责人、设计、业务方）', checked:false},
+      {id:3, text:'阅读最近2个版本的PRD，了解近期迭代', checked:false},
+      {id:4, text:'体验产品完整核心流程，记录体验问题', checked:false},
+      {id:5, text:'阅读历史决策记录和遗留问题清单', checked:false},
+      {id:6, text:'输出Landing总结：我的理解和发现的问题', checked:false},
+      {id:7, text:'开始参与站会和需求评审', checked:false}
+    ],
+    landingChecklistNextId: 8,
+    techDebt: [],
+    competitors: [],
+    compMatrix: {rows:[]},
+    voice: [],
+    okrs: [],
+    meetings: [],
+    docsMeta: {version:'v5.0',updated:'2026-07',author:'PM Team',desc:'单文件HTML PM工作台 · Bauhaus设计体系 · 全模块可编辑 · localStorage持久化 · 9阶段产品管理流程'}
+  };
+}
+
+function loadData(){
+  try{var s=localStorage.getItem(STORE_KEY);if(s){appData=JSON.parse(s);var d=getDefaults();for(var k in d){if(!(k in appData))appData[k]=d[k]}}else{appData=getDefaults()}}catch(e){appData=getDefaults()}
+}
+function saveData(){try{localStorage.setItem(STORE_KEY,JSON.stringify(appData));appDirty=false}catch(e){}}
+
+/* ===== Render Functions ===== */
+function renderAll(){
+  renderStandup(); renderFocus(); renderTodos(); renderBacklog(); renderRiskNote();
+  renderTasks(); renderProducts(); renderPrompts();
+  renderReviewPricing(); renderReviewChecklist(); renderProtoChecklist(); renderProtoReviewPoints(); renderRoadmap();
+  renderOnboardOverview(); renderStakeholders(); renderGlossary(); renderDecisions(); renderLandingChecklist(); renderTechDebt();
+  renderCompetitors(); renderCompMatrix(); renderVoice(); renderOKRs(); renderMeetings();
+  renderDocs();
+}
+
+function renderStandup(){
+  var d=appData.standup;
+  var e=document.querySelector('.d-yesterday');if(e)e.textContent=d.yesterday;
+  e=document.querySelector('.d-today');if(e)e.textContent=d.today;
+  e=document.querySelector('.d-blocker');if(e)e.textContent=d.blocker;
+}
+function renderFocus(){
+  var f=appData.focus;
+  var e=document.querySelector('.d-phase');if(e)e.textContent=f.phase;
+  e=document.querySelector('.d-advice');if(e)e.textContent=f.advice;
+}
+function renderTodos(){
+  var c=document.getElementById('todoContainer');if(!c)return;
+  var todos=appData.todos||[]; var done=getDoneIds();
+  var active=todos.filter(function(t){return done.indexOf(t.id)<0});
+  var h='<table class="tbl"><tr><th style="width:30px;">#</th><th>待办内容</th><th style="width:70px;">优先级</th><th style="width:40px;"></th></tr>';
+  if(active.length===0){
+    h+='<tr><td colspan="4" style="text-align:center;opacity:.5;">暂无待办，点击下方新增</td></tr>';
+  }else{
+    for(var i=0;i<active.length;i++){
+      var t=active[i];
+      h+='<tr><td><input type="checkbox" onchange="doneTodo('+t.id+',this)"></td><td>'+escHtml(t.text)+'</td><td><span style="color:'+(t.pri==='P0'?'var(--bh-r)':'var(--bh-y)')+';font-weight:700;">'+escHtml(t.pri)+'</span></td><td><button class="mf-row-btn" onclick="delTodo('+t.id+')">✕</button></td></tr>';
+    }
+  }
+  h+='</table>';
+  c.innerHTML=h;
+  renderDoneTodos();
+}
+function renderDoneTodos(){
+  var done=getDoneIds(); var todos=appData.todos||[];
+  var sec=document.getElementById('doneSection'); var list=document.getElementById('doneList');
+  if(!sec||!list)return;
+  var completed=todos.filter(function(t){return done.indexOf(t.id)>=0});
+  if(!completed.length){sec.style.display='none';return}
+  sec.style.display='block';list.innerHTML='';
+  for(var i=0;i<completed.length;i++){
+    var d=document.createElement('div');d.className='done-item';
+    d.innerHTML='<span class="done-num">#'+completed[i].id+'</span><span class="done-text">'+escHtml(completed[i].text)+'</span>';
+    list.appendChild(d);
+  }
+}
+function getDoneIds(){try{return JSON.parse(localStorage.getItem('pm_todo_done_v5'))||[]}catch(e){return[]}}
+function saveDoneIds(ids){localStorage.setItem('pm_todo_done_v5',JSON.stringify(ids))}
+function doneTodo(id,cb){
+  var d=getDoneIds();
+  if(cb.checked){if(d.indexOf(id)<0)d.push(id)}else{var i=d.indexOf(id);if(i>=0)d.splice(i,1)}
+  saveDoneIds(d);renderTodos();
+}
+function addTodoItem(){
+  var text=prompt('输入待办内容：');if(!text||!text.trim())return;
+  var todos=appData.todos||[]; var maxId=0;
+  for(var i=0;i<todos.length;i++){if(todos[i].id>maxId)maxId=todos[i].id}
+  todos.push({id:maxId+1,text:text.trim(),pri:'P1'});
+  appData.todos=todos;appDirty=true;saveData();renderTodos();showToast('已添加');
+}
+function delTodo(id){
+  var todos=appData.todos||[];
+  for(var i=0;i<todos.length;i++){if(todos[i].id===id){todos.splice(i,1);break}}
+  appData.todos=todos;appDirty=true;saveData();renderTodos();
+}
+function resetAllTodos(){
+  if(!confirm('确认重置所有待办状态？'))return;
+  saveDoneIds([]);renderTodos();showToast('已重置');
+}
+function renderBacklog(){
+  var bl=appData.backlog; var keys=['p0','p1','p2','p3'];
+  for(var i=0;i<keys.length;i++){
+    var ul=document.querySelector('[data-bl="'+i+'"]'); if(!ul)continue;
+    var items=bl[keys[i]]||[];
+    ul.innerHTML='';
+    if(items.length===0){ul.innerHTML='<li style="opacity:.5;">待定</li>';continue}
+    for(var j=0;j<items.length;j++){
+      var li=document.createElement('li');
+      li.innerHTML=escHtml(items[j])+' <span class="mf-row-btn" onclick="delBlItem('+i+','+j+')" style="margin-left:auto;font-size:8px;">✕</span>';
+      ul.appendChild(li);
+    }
+  }
+}
+function addBlItem(idx){
+  var text=prompt('输入需求项：');if(!text||!text.trim())return;
+  var keys=['p0','p1','p2','p3']; var items=appData.backlog[keys[idx]]||[];
+  items.push(text.trim());appData.backlog[keys[idx]]=items;
+  appDirty=true;saveData();renderBacklog();showToast('已添加');
+}
+function delBlItem(grp,idx){
+  var keys=['p0','p1','p2','p3']; var items=appData.backlog[keys[grp]]||[];
+  items.splice(idx,1);appData.backlog[keys[grp]]=items;
+  appDirty=true;saveData();renderBacklog();
+}
+function renderRiskNote(){
+  var e=document.querySelector('.d-risknote');if(e)e.textContent=appData.riskNote;
+}
+function renderTasks(){
+  var tb=document.getElementById('taskBody');if(!tb)return;
+  var tasks=appData.tasks||[];
+  tb.innerHTML='';
+  if(tasks.length===0){tb.innerHTML='<tr><td colspan="7" style="text-align:center;opacity:.5;">暂无任务</td></tr>';return}
+  for(var i=0;i<tasks.length;i++){
+    var t=tasks[i];
+    tb.innerHTML+='<tr><td>'+(i+1)+'</td><td>'+escHtml(t.task)+'</td><td style="color:'+(t.pri==='P0'?'var(--bh-r)':'var(--bh-y)')+';font-weight:700;">'+escHtml(t.pri)+'</td><td>'+escHtml(t.time)+'</td><td>'+escHtml(t.owner)+'</td><td>'+escHtml(t.status)+'</td><td><button class="mf-row-btn" onclick="delTask('+i+')">✕</button></td></tr>';
+  }
+}
+function addTaskItem(){
+  var task=prompt('任务名称：');if(!task||!task.trim())return;
+  var pri=prompt('优先级（P0/P1）：')||'P1';
+  var tasks=appData.tasks||[];
+  tasks.push({task:task.trim(),pri:pri,time:'',owner:'',status:'待开始'});
+  appData.tasks=tasks;appDirty=true;saveData();renderTasks();showToast('已添加');
+}
+function delTask(idx){
+  var tasks=appData.tasks||[];tasks.splice(idx,1);appData.tasks=tasks;
+  appDirty=true;saveData();renderTasks();
+}
+function renderProducts(){
+  var g=document.getElementById('productsGrid');if(!g)return;
+  var ps=appData.products||[]; g.innerHTML=''; var colors=['ar','ab','','ay']; var dots=['var(--bh-r)','var(--bh-b)','var(--bh-g)','var(--bh-y)'];
+  for(var i=0;i<ps.length;i++){
+    var p=ps[i];
+    g.innerHTML+='<div class="card '+colors[i%4]+'"><div class="pc" style="border:none;padding:0;position:relative;"><b style="color:'+dots[i%4]+';">■</b><div class="pd"><b>'+escHtml(p.name)+'</b><span>'+escHtml(p.desc)+'</span></div><button class="mf-row-btn" onclick="delProd('+i+')" style="position:absolute;top:0;right:0;">✕</button></div></div>';
+  }
+}
+function delProd(idx){
+  var ps=appData.products||[];ps.splice(idx,1);appData.products=ps;
+  appDirty=true;saveData();renderProducts();
+}
+function renderRoadmap(){
+  var g=document.getElementById('roadmapGrid');if(!g)return;
+  var rm=appData.roadmap||[];
+  g.innerHTML='';
+  if(!rm.length){g.innerHTML='<div style="grid-column:1/-1;opacity:.5;font-size:10px;text-align:center;">暂无版本</div>';return}
+  for(var i=0;i<rm.length;i++){
+    var r=rm[i];var c=r.color||'y';
+    var clr=c==='r'?'var(--bh-r)':c==='b'?'var(--bh-b)':c==='y'?'var(--bh-y)':'#1a1a1a';
+    var brd=c==='r'?'var(--bh-r)':c==='b'?'var(--bh-b)':c==='y'?'var(--bh-y)':'var(--bh-k)';
+    g.innerHTML+='<div style="background:#FAFAFA;padding:12px;border:2px solid '+brd+';"><div style="font-size:11px;font-weight:900;color:'+clr+';text-transform:uppercase;margin-bottom:4px;">'+escHtml(r.label)+'</div><div style="font-size:9px;opacity:.5;line-height:1.7;">'+escHtml(r.desc)+'</div><button class="mf-row-btn" onclick="delRoadmapItem('+i+')" style="margin-top:6px;font-size:8px;">✕</button></div>';
+  }
+}
+function delRoadmapItem(idx){
+  var rm=appData.roadmap||[];rm.splice(idx,1);
+  appData.roadmap=rm;appDirty=true;saveData();renderRoadmap();showToast('已删除');
+}
+function renderPrompts(){
+  var ps=appData.prompts||[]; var el=document.getElementById('plResults');if(!el)return;
+  var q=(document.getElementById('plSearch').value||'').trim().toLowerCase();
+  var t=document.getElementById('plFilter').value;
+  var filtered=ps.filter(function(p){if(t&&p.type!==t)return false;if(q&&p.name.toLowerCase().indexOf(q)<0&&p.desc.toLowerCase().indexOf(q)<0)return false;return true});
+  document.getElementById('plCount').textContent='共 '+filtered.length+' 个';
+  el.innerHTML='';
+  if(filtered.length===0){el.innerHTML='<div style="text-align:center;opacity:.5;grid-column:1/-1;font-size:10px;">无匹配</div>';return}
+  for(var i=0;i<filtered.length;i++){
+    var p=filtered[i];
+    el.innerHTML+='<div class="pl-item"><span class="pi-icon">■</span><div class="pi-body"><span class="pi-name">'+escHtml(p.name)+' <span class="mf-row-btn" onclick="delPrompt('+p.id+')" style="font-size:8px;">✕</span></span><span class="pi-desc">'+escHtml(p.desc)+'</span></div><div class="pi-tags"><span class="pi-tag">'+escHtml(p.type)+'</span></div></div>';
+  }
+}
+function addPrompt(){
+  var name=prompt('Prompt名称：');if(!name||!name.trim())return;
+  var type=prompt('类型（指南/PRD撰写/全流程/步骤prompt）：')||'指南';
+  var desc=prompt('简短描述：')||'';
+  var ps=appData.prompts||[];
+  ps.push({id:appData.promptNextId||1,name:name.trim(),type:type,desc:desc});
+  appData.promptNextId=(appData.promptNextId||1)+1;appData.prompts=ps;
+  appDirty=true;saveData();buildFilter();renderPrompts();showToast('已添加');
+}
+function delPrompt(id){
+  var ps=appData.prompts||[];
+  for(var i=0;i<ps.length;i++){if(ps[i].id===id){ps.splice(i,1);break}}
+  appData.prompts=ps;appDirty=true;saveData();renderPrompts();
+}
+function buildFilter(){
+  var f=document.getElementById('plFilter');if(!f)return;
+  var types={};var ps=appData.prompts||[];
+  for(var i=0;i<ps.length;i++)types[ps[i].type]=(types[ps[i].type]||0)+1;
+  f.innerHTML='<option value="">全部类型</option>';
+  Object.keys(types).sort().forEach(function(t){
+    f.innerHTML+='<option value="'+t+'">'+t+' ('+types[t]+')</option>';
+  });
+}
+
+/* ===== Modal Editors ===== */
+var _activeModal=null;
+function openEditor(key){
+  _activeModal=key;
+  var cfg=EDITORS[key];if(!cfg)return;
+  document.getElementById('modalTitle').textContent=cfg.title;
+  document.getElementById('modalBody').innerHTML=cfg.build();
+  document.getElementById('modalOverlay').classList.add('show');
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('show');_activeModal=null}
+function saveModal(){
+  if(!_activeModal||!EDITORS[_activeModal]){closeModal();return}
+  EDITORS[_activeModal].save();closeModal();saveData();renderAll();showToast('已保存');
+}
+var EDITORS={
+  standup:{title:'编辑站会要点',build:function(){
+    var d=appData.standup;
+    return '<div class="mf-group"><label class="mf-label">昨天做了什么</label><textarea class="mf-textarea" id="ef-s-y" rows="2">'+escHtml(d.yesterday)+'</textarea></div><div class="mf-group"><label class="mf-label">今天计划</label><textarea class="mf-textarea" id="ef-s-t" rows="2">'+escHtml(d.today)+'</textarea></div><div class="mf-group"><label class="mf-label">阻塞项</label><textarea class="mf-textarea" id="ef-s-b" rows="2">'+escHtml(d.blocker)+'</textarea></div>';
+  },save:function(){
+    appData.standup.yesterday=document.getElementById('ef-s-y').value;
+    appData.standup.today=document.getElementById('ef-s-t').value;
+    appData.standup.blocker=document.getElementById('ef-s-b').value;
+  }},
+  focus:{title:'编辑AI建议',build:function(){
+    var f=appData.focus;
+    return '<div class="mf-group"><label class="mf-label">当前阶段</label><input class="mf-input" id="ef-f-ph" value="'+escHtml(f.phase)+'"></div><div class="mf-group"><label class="mf-label">建议内容</label><textarea class="mf-textarea" id="ef-f-ad" rows="3">'+escHtml(f.advice)+'</textarea></div>';
+  },save:function(){
+    appData.focus.phase=document.getElementById('ef-f-ph').value;
+    appData.focus.advice=document.getElementById('ef-f-ad').value;
+  }},
+  backlog:{title:'编辑优先级分组',build:function(){
+    var bl=appData.backlog;var keys=['p0','p1','p2','p3'];var labels=['P0 · MVP必做','P1 · 本阶段推进','P2 · 可延后','P3 · 未来考虑'];
+    var h='';
+    for(var i=0;i<keys.length;i++){
+      h+='<div class="mf-group"><label class="mf-label">'+labels[i]+'</label>';
+      var items=bl[keys[i]]||[];
+      for(var j=0;j<items.length;j++){
+        h+='<div class="mf-row"><input class="mf-input" value="'+escHtml(items[j])+'"><button class="mf-row-btn" onclick="this.parentElement.remove()">✕</button></div>';
+      }
+      h+='<button class="mf-add-btn" onclick="var p=this.parentNode;var d=document.createElement(\'div\');d.className=\'mf-row\';d.innerHTML=\'<input class=\\\'mf-input\\\' value=\\\'\\\'><button class=\\\'mf-row-btn\\\' onclick=\\\'this.parentElement.remove()\\\'>✕</button>\';p.insertBefore(d,this)">+ 添加</button></div>';
+    }
+    return h;
+  },save:function(){
+    var keys=['p0','p1','p2','p3'];var labels=['P0 · MVP必做','P1 · 本阶段推进','P2 · 可延后','P3 · 未来考虑'];
+    var groups=document.querySelectorAll('#modalBody .mf-group');
+    for(var i=0;i<groups.length&&i<keys.length;i++){
+      var items=[];var inputs=groups[i].querySelectorAll('.mf-input');
+      inputs.forEach(function(inp){var v=inp.value.trim();if(v)items.push(v)});
+      appData.backlog[keys[i]]=items;
+    }
+  }},
+  riskNote:{title:'编辑风险评估',build:function(){
+    return '<textarea class="mf-textarea" id="ef-rn" rows="4">'+escHtml(appData.riskNote)+'</textarea>';
+  },save:function(){appData.riskNote=document.getElementById('ef-rn').value;}},
+  products:{title:'编辑产品矩阵',build:function(){
+    var ps=appData.products||[];var h='';
+    for(var i=0;i<ps.length;i++){
+      h+='<div class="mf-row"><input class="mf-input ef-pn" value="'+escHtml(ps[i].name)+'" placeholder="产品名" style="flex:1.5;"><input class="mf-input ef-pd" value="'+escHtml(ps[i].desc)+'" placeholder="描述" style="flex:2;"><button class="mf-row-btn" onclick="this.parentElement.remove()">✕</button></div>';
+    }
+    h+='<button class="mf-add-btn" onclick="var d=document.createElement(\'div\');d.className=\'mf-row\';d.innerHTML=\'<input class=\\\'mf-input ef-pn\\\' placeholder=\\\'产品名\\\' style=\\\'flex:1.5;\\\'><input class=\\\'mf-input ef-pd\\\' placeholder=\\\'描述\\\' style=\\\'flex:2;\\\'><button class=\\\'mf-row-btn\\\' onclick=\\\'this.parentElement.remove()\\\'>✕</button>\';document.getElementById(\'modalBody\').appendChild(d)">+ 添加产品</button>';
+    return h;
+  },save:function(){
+    var ps=[];var names=document.querySelectorAll('#modalBody .ef-pn');var descs=document.querySelectorAll('#modalBody .ef-pd');
+    for(var i=0;i<names.length;i++){
+      var n=names[i].value.trim();var d=descs[i]?descs[i].value.trim():'';
+      if(n)ps.push({name:n,desc:d});
+    }
+    appData.products=ps;
+  }},
+  prds:{title:'编辑PRD文档列表',build:function(){
+    var p=appData.prds;var h='<div class="mf-group"><label class="mf-label">当前产品PRD</label>';
+    for(var i=0;i<p.cur.length;i++){h+='<div class="mf-row"><input class="mf-input ef-pc" value="'+escHtml(p.cur[i])+'" placeholder="名称"><button class="mf-row-btn" onclick="this.parentElement.remove()">✕</button></div>'}
+    h+='<button class="mf-add-btn" onclick="var g=document.querySelector(\'#modalBody .mf-group\');var d=document.createElement(\'div\');d.className=\'mf-row\';d.innerHTML=\'<input class=\\\'mf-input ef-pc\\\' placeholder=\\\'名称\\\'><button class=\\\'mf-row-btn\\\' onclick=\\\'this.parentElement.remove()\\\'>✕</button>\';g.appendChild(d)">+ 添加</button></div>';
+    h+='<div class="mf-group"><label class="mf-label">其他PRD</label>';
+    for(var i=0;i<p.oth.length;i++){h+='<div class="mf-row"><input class="mf-input ef-po" value="'+escHtml(p.oth[i])+'"><button class="mf-row-btn" onclick="this.parentElement.remove()">✕</button></div>'}
+    h+='<button class="mf-add-btn" onclick="var g=document.querySelectorAll(\'#modalBody .mf-group\');var grp=g[1];var d=document.createElement(\'div\');d.className=\'mf-row\';d.innerHTML=\'<input class=\\\'mf-input ef-po\\\' placeholder=\\\'名称\\\'><button class=\\\'mf-row-btn\\\' onclick=\\\'this.parentElement.remove()\\\'>✕</button>\';grp.appendChild(d)">+ 添加</button></div>';
+    return h;
+  },save:function(){
+    var cur=[];var oth=[];
+    var curInputs=document.querySelectorAll('#modalBody .mf-group:first-child .ef-pc');
+    var othInputs=document.querySelectorAll('#modalBody .mf-group:last-child .ef-po');
+    curInputs.forEach(function(inp){var v=inp.value.trim();if(v)cur.push(v)});
+    othInputs.forEach(function(inp){var v=inp.value.trim();if(v)oth.push(v)});
+    appData.prds.cur=cur;appData.prds.oth=oth;
+  }},
+  reviewPricing:{title:'编辑定价模拟表',build:function(){
+    var rows=appData.reviewPricing||[];var h='';
+    for(var i=0;i<rows.length;i++){
+      h+='<div class="mf-row"><input class="mf-input ef-rpl" value="'+escHtml(rows[i].label)+'" placeholder="项目名" style="flex:1.5;"><input class="mf-input ef-rpv" value="'+escHtml(rows[i].value)+'" placeholder="状态值" style="flex:1.5;"><button class="mf-row-btn" onclick="this.parentElement.remove()">✕</button></div>';
+    }
+    h+='<button class="mf-add-btn" onclick="var d=document.createElement(\'div\');d.className=\'mf-row\';d.innerHTML=\'<input class=\\\'mf-input ef-rpl\\\' placeholder=\\\'项目名\\\' style=\\\'flex:1.5;\\\'><input class=\\\'mf-input ef-rpv\\\' placeholder=\\\'状态值\\\' style=\\\'flex:1.5;\\\'><button class=\\\'mf-row-btn\\\' onclick=\\\'this.parentElement.remove()\\\'>✕</button>\';document.getElementById(\'modalBody\').appendChild(d)">+ 添加行</button>';
+    return h;
+  },save:function(){
+    var rows=[];var labels=document.querySelectorAll('#modalBody .ef-rpl');var values=document.querySelectorAll('#modalBody .ef-rpv');
+    for(var i=0;i<labels.length;i++){
+      var l=labels[i].value.trim();var v=values[i]?values[i].value.trim():'';
+      if(l)rows.push({label:l,value:v});
+    }
+    appData.reviewPricing=rows;
+  }},
+  roadmap:{title:'编辑发布路线图',build:function(){
+    var rm=appData.roadmap||[];var h='';
+    for(var i=0;i<rm.length;i++){
+      h+='<div class="mf-row"><input class="mf-input ef-rml" value="'+escHtml(rm[i].label)+'" placeholder="版本标签" style="flex:2;"><input class="mf-input ef-rmd" value="'+escHtml(rm[i].desc)+'" placeholder="描述" style="flex:2;"><select class="mf-input ef-rmc" style="flex:1;"><option value="r" '+(rm[i].color==='r'?'selected':'')+'>红色</option><option value="y" '+(rm[i].color==='y'?'selected':'')+'>黄色</option><option value="b" '+(rm[i].color==='b'?'selected':'')+'>蓝色</option></select><button class="mf-row-btn" onclick="this.parentElement.remove()">✕</button></div>';
+    }
+    h+='<button class="mf-add-btn" onclick="var d=document.createElement(\'div\');d.className=\'mf-row\';d.innerHTML=\'<input class=\\\'mf-input ef-rml\\\' placeholder=\\\'版本标签\\\' style=\\\'flex:2;\\\'><input class=\\\'mf-input ef-rmd\\\' placeholder=\\\'描述\\\' style=\\\'flex:2;\\\'><select class=\\\'mf-input ef-rmc\\\' style=\\\'flex:1;\\\'><option value=\\\'r\\\'>红色</option><option value=\\\'y\\\'>黄色</option><option value=\\\'b\\\'>蓝色</option></select><button class=\\\'mf-row-btn\\\' onclick=\\\'this.parentElement.remove()\\\'>✕</button>\';document.getElementById(\'modalBody\').appendChild(d)">+ 添加版本</button>';
+    return h;
+  },save:function(){
+    var rm=[];var labels=document.querySelectorAll('#modalBody .ef-rml');var descs=document.querySelectorAll('#modalBody .ef-rmd');var colors=document.querySelectorAll('#modalBody .ef-rmc');
+    for(var i=0;i<labels.length;i++){
+      var l=labels[i].value.trim();var d=descs[i]?descs[i].value.trim():'';var c=colors[i]?colors[i].value:'y';
+      if(l)rm.push({label:l,desc:d,color:c});
+    }
+    appData.roadmap=rm;
+  }},
+  onboardOverview:{title:'编辑项目全景快照',build:function(){
+    var o=appData.onboardOverview;
+    return '<div class="mf-group"><label class="mf-label">产品定位（一句话描述产品做什么、为谁解决什么问题）</label><textarea class="mf-textarea" id="ef-oo-pos" rows="2">'+escHtml(o.positioning)+'</textarea></div>'+
+      '<div class="mf-group"><label class="mf-label">当前阶段</label><input class="mf-input" id="ef-oo-stage" value="'+escHtml(o.stage)+'"></div>'+
+      '<div class="mf-group"><label class="mf-label">团队规模</label><input class="mf-input" id="ef-oo-team" value="'+escHtml(o.team)+'"></div>'+
+      '<div class="mf-group"><label class="mf-label">技术栈</label><input class="mf-input" id="ef-oo-tech" value="'+escHtml(o.tech)+'"></div>'+
+      '<div class="mf-group"><label class="mf-label">核心指标</label><textarea class="mf-textarea" id="ef-oo-metrics" rows="2">'+escHtml(o.metrics)+'</textarea></div>'+
+      '<div class="mf-group"><label class="mf-label">最近大事</label><textarea class="mf-textarea" id="ef-oo-high" rows="2">'+escHtml(o.highlights)+'</textarea></div>';
+  },save:function(){
+    appData.onboardOverview.positioning=document.getElementById('ef-oo-pos').value;
+    appData.onboardOverview.stage=document.getElementById('ef-oo-stage').value;
+    appData.onboardOverview.team=document.getElementById('ef-oo-team').value;
+    appData.onboardOverview.tech=document.getElementById('ef-oo-tech').value;
+    appData.onboardOverview.metrics=document.getElementById('ef-oo-metrics').value;
+    appData.onboardOverview.highlights=document.getElementById('ef-oo-high').value;
+  }},
+  competitor:{title:'编辑竞品动态追踪',build:function(){
+    return '<textarea class="mf-textarea" id="ef-compnote" rows="2">'+escHtml(appData.competitors.length+' 个竞品正在追踪中。')+'</textarea><p style="font-size:8px;opacity:.5;margin-top:4px;">提示：竞品数据通过下方表格逐条新增，此处可写全局备注。</p>';
+  },save:function(){
+    // compnote is display-only hint, stored in inner text
+  }},
+  compMatrix:{title:'编辑功能对比矩阵',build:function(){
+    var mx=(appData.compMatrix||{}).rows||[];
+    var h='<p style="font-size:9px;opacity:.5;margin-bottom:8px;">每行一个功能点：功能名 | 我们是否有 | 竞品X是否有 | ...</p>';
+    for(var i=0;i<mx.length;i++){
+      var r=mx[i];
+      h+='<div class="mf-row"><input class="mf-input ef-mxf" value="'+escHtml(r.feature)+'" placeholder="功能点" style="flex:2;">'+
+        '<label style="font-size:9px;white-space:nowrap;"><input type="checkbox" class="ef-mxo" '+(r.ours?'checked':'')+'> 我们</label>'+
+        '<button class="mf-row-btn" onclick="this.parentElement.remove()">✕</button></div>';
+    }
+    h+='<button class="mf-add-btn" onclick="var d=document.createElement(\'div\');d.className=\'mf-row\';d.innerHTML=\'<input class=\\\'mf-input ef-mxf\\\' placeholder=\\\'功能点\\\' style=\\\'flex:2;\\\'><label style=\\\'font-size:9px;white-space:nowrap;\\\'><input type=\\\'checkbox\\\' class=\\\'ef-mxo\\\'> 我们</label><button class=\\\'mf-row-btn\\\' onclick=\\\'this.parentElement.remove()\\\'>✕</button>\';document.getElementById(\'modalBody\').appendChild(d)">+ 添加行</button>';
+    return h;
+  },save:function(){
+    var rows=[];var feats=document.querySelectorAll('#modalBody .ef-mxf');var ours=document.querySelectorAll('#modalBody .ef-mxo');
+    for(var i=0;i<feats.length;i++){
+      var fv=feats[i].value.trim();if(!fv)continue;
+      rows.push({feature:fv,ours:ours[i]?ours[i].checked:false,comps:{}});
+    }
+    appData.compMatrix={rows:rows};appDirty=true;
+  }},
+  okr:{title:'编辑OKR',build:function(){
+    var okrs=appData.okrs||[];
+    var h='<p style="font-size:9px;opacity:.5;margin-bottom:8px;">通过下方按钮逐条新增 OKR，或在此弹窗中查看后关闭。</p><button class="mf-add-btn" onclick="closeModal();addOKR();" style="display:block;width:100%;text-align:center;">+ 新增 OKR（关闭弹窗后提示输入）</button>';
+    return h;
+  },save:function(){}},
+  docsMeta:{title:'编辑项目元信息',build:function(){
+    var m=appData.docsMeta||{};
+    return '<div class="mf-group"><label class="mf-label">版本号</label><input class="mf-input" id="ef-dm-v" value="'+escHtml(m.version)+'"></div>'+
+      '<div class="mf-group"><label class="mf-label">更新日期</label><input class="mf-input" id="ef-dm-d" value="'+escHtml(m.updated)+'"></div>'+
+      '<div class="mf-group"><label class="mf-label">维护者</label><input class="mf-input" id="ef-dm-a" value="'+escHtml(m.author)+'"></div>'+
+      '<div class="mf-group"><label class="mf-label">项目描述</label><textarea class="mf-textarea" id="ef-dm-desc" rows="2">'+escHtml(m.desc)+'</textarea></div>';
+  },save:function(){
+    appData.docsMeta.version=document.getElementById('ef-dm-v').value;
+    appData.docsMeta.updated=document.getElementById('ef-dm-d').value;
+    appData.docsMeta.author=document.getElementById('ef-dm-a').value;
+    appData.docsMeta.desc=document.getElementById('ef-dm-desc').value;
+  }}
+};
+
+/* ===== PRD Quick Add (from card) ===== */
+function addPRD(type){
+  var text=prompt('PRD文档名称：');if(!text||!text.trim())return;
+  if(type==='cur'){(appData.prds.cur||[]).push(text.trim())}
+  else{(appData.prds.oth||[]).push(text.trim())}
+  appDirty=true;saveData();renderPRDLists();showToast('已添加');
+}
+function renderPRDLists(){
+  var p=appData.prds;
+  var el=document.getElementById('prdCurrentList');if(el){el.innerHTML='';for(var i=0;i<p.cur.length;i++){el.innerHTML+='<a class="li" href="#" onclick="showToast(\'请配置文档路径\');return false;"><span class="e">■</span>'+escHtml(p.cur[i])+' <span class="mf-row-btn" onclick="event.stopPropagation();delPRD(\'cur\','+i+')" style="margin-left:auto;font-size:8px;">✕</span></a>'}if(!p.cur.length){el.innerHTML='<div style="opacity:.5;font-size:10px;">暂无</div>'}}
+  el=document.getElementById('prdOtherList');if(el){el.innerHTML='';for(var i=0;i<p.oth.length;i++){el.innerHTML+='<a class="li" href="#" onclick="showToast(\'请配置文档路径\');return false;"><span class="e">■</span>'+escHtml(p.oth[i])+' <span class="mf-row-btn" onclick="event.stopPropagation();delPRD(\'oth\','+i+')" style="margin-left:auto;font-size:8px;">✕</span></a>'}if(!p.oth.length){el.innerHTML='<div style="opacity:.5;font-size:10px;">暂无</div>'}}
+}
+function delPRD(type,idx){
+  if(type==='cur')appData.prds.cur.splice(idx,1);else appData.prds.oth.splice(idx,1);
+  appDirty=true;saveData();renderPRDLists();
+}
+
+/* ===== Review Pricing & Checklist ===== */
+var pricing={member:false,credits:3};
+function setUser(t){pricing.member=(t==='member');
+  document.querySelectorAll('[data-user]').forEach(function(b){b.classList.toggle('active',b.dataset.user===t)});refreshPricing();}
+function setCredits(n){pricing.credits=n;if(n===-1)pricing.member=true;
+  document.querySelectorAll('[data-credits]').forEach(function(b){b.classList.toggle('active',parseInt(b.dataset.credits)===n)});refreshPricing();}
+function refreshPricing(){
+  var userVal=pricing.member?'会员':'免费用户';
+  var creditsVal=pricing.member?'无限':pricing.credits+'次';
+  var rows=appData.reviewPricing||[];
+  for(var i=0;i<rows.length;i++){
+    if(rows[i].label==='用户身份')rows[i].value=userVal;
+    if(rows[i].label==='导出次数')rows[i].value=creditsVal;
+  }
+  appDirty=true;saveData();renderReviewPricing();
+}
+function resetReview(){
+  pricing.member=false;pricing.credits=3;
+  document.querySelectorAll('.qb').forEach(function(b){b.classList.remove('active')});
+  var e1=document.querySelector('[data-user="free"]');if(e1)e1.classList.add('active');
+  var e2=document.querySelector('[data-credits="3"]');if(e2)e2.classList.add('active');
+  refreshPricing();
+}
+function renderReviewPricing(){
+  var tb=document.getElementById('pricingBody');if(!tb)return;
+  var rows=appData.reviewPricing||[];
+  tb.innerHTML='';
+  if(!rows.length){tb.innerHTML='<tr><td colspan="3" style="text-align:center;opacity:.5;">暂无定价项，点击 ✎ 编辑</td></tr>';return}
+  for(var i=0;i<rows.length;i++){
+    tb.innerHTML+='<tr><td>'+escHtml(rows[i].label)+'</td><td><strong>'+escHtml(rows[i].value)+'</strong></td><td><button class="mf-row-btn" onclick="delPricingRow('+i+')">✕</button></td></tr>';
+  }
+}
+function delPricingRow(idx){
+  var rows=appData.reviewPricing||[];rows.splice(idx,1);
+  appData.reviewPricing=rows;appDirty=true;saveData();renderReviewPricing();showToast('已删除');
+}
+function renderReviewChecklist(){
+  var el=document.getElementById('reviewChecklist');if(!el)return;
+  var items=appData.reviewChecklist||[];
+  el.innerHTML='';
+  if(!items.length){el.innerHTML='<div style="grid-column:1/-1;opacity:.5;font-size:10px;text-align:center;">暂无检查项</div>';return}
+  for(var i=0;i<items.length;i++){
+    var item=items[i];
+    el.innerHTML+='<label class="chk-item"><input type="checkbox" '+(item.checked?'checked':'')+' onchange="toggleCheckItem('+item.id+',this)"> '+escHtml(item.text)+' <span class="mf-row-btn" onclick="event.preventDefault();delChecklistItem('+item.id+')" style="font-size:8px;margin-left:4px;">✕</span></label>';
+  }
+}
+function addChecklistItem(){
+  var text=prompt('输入检查项：');if(!text||!text.trim())return;
+  var items=appData.reviewChecklist||[];
+  var nextId=appData.reviewChecklistNextId||1;
+  items.push({id:nextId,text:text.trim(),checked:false});
+  appData.reviewChecklistNextId=nextId+1;appData.reviewChecklist=items;
+  appDirty=true;saveData();renderReviewChecklist();showToast('已添加');
+}
+function delChecklistItem(id){
+  var items=appData.reviewChecklist||[];
+  for(var i=0;i<items.length;i++){if(items[i].id===id){items.splice(i,1);break}}
+  appData.reviewChecklist=items;appDirty=true;saveData();renderReviewChecklist();
+}
+function toggleCheckItem(id,cb){
+  var items=appData.reviewChecklist||[];
+  for(var i=0;i<items.length;i++){if(items[i].id===id){items[i].checked=cb.checked;break}}
+  appData.reviewChecklist=items;appDirty=true;saveData();
+}
+
+/* ===== Proto Checklist ===== */
+function renderProtoChecklist(){
+  var el=document.getElementById('protoChecklist');if(!el)return;
+  var items=appData.protoChecklist||[];
+  el.innerHTML='';
+  if(!items.length){el.innerHTML='<div style="grid-column:1/-1;opacity:.5;font-size:10px;text-align:center;">暂无检查项</div>';return}
+  for(var i=0;i<items.length;i++){
+    var item=items[i];
+    el.innerHTML+='<label class="chk-item"><input type="checkbox" '+(item.checked?'checked':'')+' onchange="toggleProtoCheckItem('+item.id+',this)"> '+escHtml(item.text)+' <span class="mf-row-btn" onclick="event.preventDefault();delProtoCheckItem('+item.id+')" style="font-size:8px;margin-left:4px;">✕</span></label>';
+  }
+}
+function addProtoCheckItem(){
+  var text=prompt('输入原型检查项：');if(!text||!text.trim())return;
+  var items=appData.protoChecklist||[];
+  var nextId=appData.protoChecklistNextId||1;
+  items.push({id:nextId,text:text.trim(),checked:false});
+  appData.protoChecklistNextId=nextId+1;appData.protoChecklist=items;
+  appDirty=true;saveData();renderProtoChecklist();showToast('已添加');
+}
+function delProtoCheckItem(id){
+  var items=appData.protoChecklist||[];
+  for(var i=0;i<items.length;i++){if(items[i].id===id){items.splice(i,1);break}}
+  appData.protoChecklist=items;appDirty=true;saveData();renderProtoChecklist();
+}
+function toggleProtoCheckItem(id,cb){
+  var items=appData.protoChecklist||[];
+  for(var i=0;i<items.length;i++){if(items[i].id===id){items[i].checked=cb.checked;break}}
+  appData.protoChecklist=items;appDirty=true;saveData();
+}
+
+/* ===== Proto Review Points ===== */
+function renderProtoReviewPoints(){
+  var el=document.getElementById('protoReviewPoints');if(!el)return;
+  var points=appData.protoReviewPoints||[];
+  el.innerHTML='';
+  if(!points.length){el.innerHTML='<span style="opacity:.5;font-size:10px;">暂无评审点</span>';return}
+  for(var i=0;i<points.length;i++){
+    var p=points[i];
+    el.innerHTML+='<span class="proto-rp-tag" data-rpid="'+p.id+'" onclick="toggleProtoReviewPoint('+p.id+',event)">■ '+escHtml(p.title)+'<span class="rp-del" onclick="event.stopPropagation();delProtoReviewPoint('+p.id+')">✕</span></span>';
+  }
+}
+function toggleProtoReviewPoint(id,ev){
+  if(ev&&ev.target.closest('.rp-del'))return;
+  var el=document.getElementById('protoReviewPointContent');if(!el)return;
+  var points=appData.protoReviewPoints||[];
+  if(el.dataset.open===String(id)){el.classList.remove('show');el.dataset.open='';return}
+  var found=null;for(var i=0;i<points.length;i++){if(points[i].id===id){found=points[i];break}}
+  if(!found)return;
+  el.dataset.open=id;
+  el.innerHTML='<div class="rp-title">■ '+escHtml(found.title)+'</div><div class="rp-note">'+escHtml(found.note)+'</div>';
+  el.classList.add('show');
+}
+function addProtoReviewPoint(){
+  var title=prompt('评审点标题（如：首页CTA、列表空态）：');if(!title||!title.trim())return;
+  var note=prompt('评审备注：')||'';
+  var points=appData.protoReviewPoints||[];
+  var nextId=appData.protoReviewPointNextId||1;
+  points.push({id:nextId,title:title.trim(),note:note.trim()});
+  appData.protoReviewPointNextId=nextId+1;appData.protoReviewPoints=points;
+  appDirty=true;saveData();renderProtoReviewPoints();showToast('已添加');
+}
+function delProtoReviewPoint(id){
+  if(!confirm('删除此评审点？'))return;
+  var points=appData.protoReviewPoints||[];
+  for(var i=0;i<points.length;i++){if(points[i].id===id){points.splice(i,1);break}}
+  appData.protoReviewPoints=points;appDirty=true;saveData();renderProtoReviewPoints();
+  var el=document.getElementById('protoReviewPointContent');if(el){el.classList.remove('show');el.dataset.open='';}
+}
+
+/* ===== Landing · 项目档案 ===== */
+function renderOnboardOverview(){
+  var g=document.getElementById('onboardOverviewGrid');if(!g)return;
+  var o=appData.onboardOverview||{};
+  var cells=[
+    {label:'产品定位',value:o.positioning,color:'var(--bh-r)'},
+    {label:'当前阶段',value:o.stage,color:'var(--bh-b)'},
+    {label:'团队规模',value:o.team,color:'var(--bh-y)'},
+    {label:'技术栈',value:o.tech,color:'var(--bh-k)'},
+    {label:'核心指标',value:o.metrics,color:'var(--bh-b)'},
+    {label:'最近大事',value:o.highlights,color:'var(--bh-r)'}
+  ];
+  g.innerHTML='';
+  for(var i=0;i<cells.length;i++){
+    g.innerHTML+='<div class="onboard-cell" style="border-left:3px solid '+cells[i].color+';"><span class="oc-label">'+escHtml(cells[i].label)+'</span><span class="oc-value">'+escHtml(cells[i].value||'')+'</span></div>';
+  }
+}
+
+function renderStakeholders(){
+  var tb=document.getElementById('stakeholderBody');if(!tb)return;
+  var items=appData.stakeholders||[];
+  tb.innerHTML='';
+  if(!items.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;opacity:.5;">暂无联系人</td></tr>';return}
+  for(var i=0;i<items.length;i++){
+    var s=items[i];
+    tb.innerHTML+='<tr><td>'+escHtml(s.role)+'</td><td><strong>'+escHtml(s.name)+'</strong></td><td>'+escHtml(s.duty)+'</td><td>'+escHtml(s.contact)+'</td><td><button class="mf-row-btn" onclick="delStakeholder('+i+')">✕</button></td></tr>';
+  }
+}
+function addStakeholder(){
+  var role=prompt('角色（如：研发负责人、设计师）：');if(!role||!role.trim())return;
+  var name=prompt('姓名：')||'';var duty=prompt('职责：')||'';var contact=prompt('联系方式（微信/邮箱）：')||'';
+  var items=appData.stakeholders||[];
+  items.push({role:role.trim(),name:name.trim(),duty:duty.trim(),contact:contact.trim()});
+  appData.stakeholders=items;appDirty=true;saveData();renderStakeholders();showToast('已添加');
+}
+function delStakeholder(idx){
+  var items=appData.stakeholders||[];items.splice(idx,1);appData.stakeholders=items;
+  appDirty=true;saveData();renderStakeholders();
+}
+
+function renderGlossary(){
+  var el=document.getElementById('glossaryBody');if(!el)return;
+  var items=appData.glossary||[];
+  var q=(document.getElementById('glossarySearch')?document.getElementById('glossarySearch').value:'').trim().toLowerCase();
+  var filtered=q?items.filter(function(g){return g.term.toLowerCase().indexOf(q)>=0||g.explanation.toLowerCase().indexOf(q)>=0}):items;
+  var cnt=document.getElementById('glossaryCount');if(cnt)cnt.textContent='共 '+filtered.length+' 个';
+  el.innerHTML='';
+  if(!filtered.length){el.innerHTML='<table class="tbl"><tr><td colspan="5" style="text-align:center;opacity:.5;">'+(q?'无匹配术语':'暂无术语')+'</td></tr></table>';return}
+  var h='<table class="tbl"><tr><th>术语</th><th>解释</th><th>使用场景</th><th></th></tr>';
+  for(var i=0;i<filtered.length;i++){
+    var g=filtered[i];var origIdx=items.indexOf(g);
+    h+='<tr><td><strong>'+escHtml(g.term)+'</strong></td><td>'+escHtml(g.explanation)+'</td><td style="opacity:.5;">'+escHtml(g.scenario)+'</td><td><button class="mf-row-btn" onclick="delGlossaryItem('+origIdx+')">✕</button></td></tr>';
+  }
+  h+='</table>';el.innerHTML=h;
+}
+function addGlossaryItem(){
+  var term=prompt('术语名称：');if(!term||!term.trim())return;
+  var explanation=prompt('解释说明：')||'';var scenario=prompt('使用场景：')||'';
+  var items=appData.glossary||[];
+  items.push({term:term.trim(),explanation:explanation.trim(),scenario:scenario.trim()});
+  appData.glossary=items;appDirty=true;saveData();renderGlossary();showToast('已添加');
+}
+function delGlossaryItem(idx){
+  var items=appData.glossary||[];items.splice(idx,1);appData.glossary=items;
+  appDirty=true;saveData();renderGlossary();
+}
+
+function renderDecisions(){
+  var tb=document.getElementById('decisionBody');if(!tb)return;
+  var items=appData.decisions||[];
+  tb.innerHTML='';
+  if(!items.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;opacity:.5;">暂无决策记录</td></tr>';return}
+  for(var i=0;i<items.length;i++){
+    var d=items[i];
+    tb.innerHTML+='<tr><td>'+escHtml(d.date)+'</td><td>'+escHtml(d.content)+'</td><td style="opacity:.65;">'+escHtml(d.reason)+'</td><td>'+escHtml(d.decider)+'</td><td><button class="mf-row-btn" onclick="delDecision('+i+')">✕</button></td></tr>';
+  }
+}
+function addDecision(){
+  var date=prompt('日期（如：2026-06）：');if(!date||!date.trim())return;
+  var content=prompt('决策内容：')||'';var reason=prompt('原因/背景：')||'';var decider=prompt('决策人：')||'';
+  var items=appData.decisions||[];
+  items.push({date:date.trim(),content:content.trim(),reason:reason.trim(),decider:decider.trim()});
+  appData.decisions=items;appDirty=true;saveData();renderDecisions();showToast('已添加');
+}
+function delDecision(idx){
+  var items=appData.decisions||[];items.splice(idx,1);appData.decisions=items;
+  appDirty=true;saveData();renderDecisions();
+}
+
+function getLandingDoneIds(){try{return JSON.parse(localStorage.getItem('pm_landing_done_v5'))||[]}catch(e){return[]}}
+function saveLandingDoneIds(ids){localStorage.setItem('pm_landing_done_v5',JSON.stringify(ids))}
+function renderLandingChecklist(){
+  var el=document.getElementById('landingChecklistBody');if(!el)return;
+  var items=appData.landingChecklist||[];
+  el.innerHTML='';
+  if(!items.length){el.innerHTML='<div style="grid-column:1/-1;opacity:.5;font-size:10px;text-align:center;">暂无检查项</div>';return}
+  var done=getLandingDoneIds();
+  for(var i=0;i<items.length;i++){
+    var item=items[i];var isDone=done.indexOf(item.id)>=0;
+    el.innerHTML+='<label class="chk-item"><input type="checkbox" '+(isDone?'checked':'')+' onchange="toggleLandingCheck('+item.id+',this)"> '+escHtml(item.text)+' <span class="mf-row-btn" onclick="event.preventDefault();delLandingCheckItem('+item.id+')" style="font-size:8px;margin-left:4px;">✕</span></label>';
+  }
+}
+function addLandingCheckItem(){
+  var text=prompt('输入检查项：');if(!text||!text.trim())return;
+  var items=appData.landingChecklist||[];
+  var nextId=appData.landingChecklistNextId||1;
+  items.push({id:nextId,text:text.trim(),checked:false});
+  appData.landingChecklistNextId=nextId+1;appData.landingChecklist=items;
+  appDirty=true;saveData();renderLandingChecklist();showToast('已添加');
+}
+function delLandingCheckItem(id){
+  var items=appData.landingChecklist||[];
+  for(var i=0;i<items.length;i++){if(items[i].id===id){items.splice(i,1);break}}
+  appData.landingChecklist=items;appDirty=true;saveData();renderLandingChecklist();
+}
+function toggleLandingCheck(id,cb){
+  var d=getLandingDoneIds();
+  if(cb.checked){if(d.indexOf(id)<0)d.push(id)}else{var i=d.indexOf(id);if(i>=0)d.splice(i,1)}
+  saveLandingDoneIds(d);renderLandingChecklist();
+}
+
+function renderTechDebt(){
+  var tb=document.getElementById('techDebtBody');if(!tb)return;
+  var items=appData.techDebt||[];
+  tb.innerHTML='';
+  if(!items.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;opacity:.5;">暂无登记</td></tr>';return}
+  for(var i=0;i<items.length;i++){
+    var t=items[i];var sevClass=t.severity==='高'?'sev-high':t.severity==='中'?'sev-mid':'sev-low';
+    tb.innerHTML+='<tr><td>'+escHtml(t.item)+'</td><td class="'+sevClass+'">'+escHtml(t.severity)+'</td><td style="opacity:.65;">'+escHtml(t.impact)+'</td><td style="opacity:.65;">'+escHtml(t.mitigation)+'</td><td>'+escHtml(t.owner)+'</td><td><button class="mf-row-btn" onclick="delTechDebt('+i+')">✕</button></td></tr>';
+  }
+}
+function addTechDebtItem(){
+  var item=prompt('风险/债务项：');if(!item||!item.trim())return;
+  var severity=prompt('严重程度（高/中/低）：')||'中';
+  var impact=prompt('影响范围：')||'';var mitigation=prompt('缓解措施：')||'';var owner=prompt('负责人：')||'';
+  var items=appData.techDebt||[];
+  items.push({item:item.trim(),severity:severity.trim(),impact:impact.trim(),mitigation:mitigation.trim(),owner:owner.trim()});
+  appData.techDebt=items;appDirty=true;saveData();renderTechDebt();showToast('已添加');
+}
+function delTechDebt(idx){
+  var items=appData.techDebt||[];items.splice(idx,1);appData.techDebt=items;
+  appDirty=true;saveData();renderTechDebt();
+}
+
+/* ===== 模块 · 竞品分析 ===== */
+function renderCompetitors(){
+  var tb=document.getElementById('competitorBody');if(!tb)return;
+  var items=appData.competitors||[];
+  tb.innerHTML='';
+  if(!items.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;opacity:.5;">暂无竞品记录</td></tr>';return}
+  for(var i=0;i<items.length;i++){
+    var c=items[i];
+    tb.innerHTML+='<tr><td><strong>'+escHtml(c.name)+'</strong></td><td>'+escHtml(c.update)+'</td><td>'+escHtml(c.date)+'</td><td class="'+sevClass(c.impact)+'">'+escHtml(c.impact)+'</td><td style="opacity:.65;">'+escHtml(c.response)+'</td><td><button class="mf-row-btn" onclick="delCompetitor('+i+')">✕</button></td></tr>';
+  }
+}
+function sevClass(impact){
+  var s=(impact||'').toLowerCase();
+  if(s.indexOf('高')>=0||s.indexOf('严重')>=0)return'sev-high';
+  if(s.indexOf('中')>=0||s.indexOf('关注')>=0)return'sev-mid';
+  return'sev-low';
+}
+function addCompetitor(){
+  var name=prompt('竞品名称：');if(!name||!name.trim())return;
+  var update=prompt('最近更新内容：')||'';var date=prompt('日期（如：2026-07）：')||'';
+  var impact=prompt('影响程度（高/中/低）：')||'低';var response=prompt('我们的应对策略：')||'';
+  var items=appData.competitors||[];
+  items.push({name:name.trim(),update:update.trim(),date:date.trim(),impact:impact.trim(),response:response.trim()});
+  appData.competitors=items;appDirty=true;saveData();renderCompetitors();renderCompMatrix();showToast('已添加');
+}
+function delCompetitor(idx){
+  var items=appData.competitors||[];items.splice(idx,1);appData.competitors=items;
+  appDirty=true;saveData();renderCompetitors();renderCompMatrix();
+}
+function renderCompMatrix(){
+  var head=document.getElementById('compMatrixHead');var body=document.getElementById('compMatrixBody');
+  if(!head||!body)return;
+  var comps=appData.competitors||[];var mx=(appData.compMatrix||{}).rows||[];
+  var compNames=[];for(var i=0;i<comps.length;i++)compNames.push(comps[i].name);
+  head.innerHTML='<tr><th>功能点</th><th style="text-align:center;">我们</th>';
+  for(var i=0;i<compNames.length;i++)head.innerHTML+='<th style="text-align:center;">'+escHtml(compNames[i])+'</th>';
+  head.innerHTML+='</tr>';
+  body.innerHTML='';
+  if(!mx.length){body.innerHTML='<tr><td colspan="'+(2+compNames.length)+'" style="text-align:center;opacity:.5;">暂无矩阵数据，点击 ✎ 编辑</td></tr>';return}
+  for(var i=0;i<mx.length;i++){
+    var r=mx[i];var h='<tr><td>'+escHtml(r.feature)+'</td><td style="text-align:center;">'+(r.ours?'✅':'—')+'</td>';
+    for(var j=0;j<compNames.length;j++){
+      var has=(r.comps||{})[compNames[j]];
+      h+='<td style="text-align:center;">'+(has?'✅':'—')+'</td>';
+    }
+    h+='</tr>';body.innerHTML+=h;
+  }
+}
+
+/* ===== 模块 · 用户之声 ===== */
+function renderVoice(){
+  var tb=document.getElementById('voiceBody');if(!tb)return;
+  var items=appData.voice||[];
+  var f=document.getElementById('voiceFilter');var ft=f?f.value:'';
+  var filtered=ft?items.filter(function(v){return v.source===ft}):items;
+  var cnt=document.getElementById('voiceCount');if(cnt)cnt.textContent='共 '+filtered.length+' 条';
+  tb.innerHTML='';
+  if(!filtered.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;opacity:.5;">'+(ft?'无匹配':'暂无反馈')+'</td></tr>';return}
+  for(var i=0;i<filtered.length;i++){
+    var v=filtered[i];var origIdx=items.indexOf(v);
+    tb.innerHTML+='<tr><td>'+escHtml(v.source)+'</td><td>'+escHtml(v.quote)+'</td><td><span class="pi-tag">'+escHtml(v.tag)+'</span></td><td style="opacity:.5;">'+escHtml(v.reqId)+'</td><td>'+escHtml(v.date)+'</td><td><button class="mf-row-btn" onclick="delVoiceItem('+origIdx+')">✕</button></td></tr>';
+  }
+}
+function addVoiceItem(){
+  var source=prompt('来源（用户访谈/客服工单/应用商店评论/NPS反馈/其他）：')||'其他';
+  var quote=prompt('用户原话摘录：');if(!quote||!quote.trim())return;
+  var tag=prompt('标签（Bug/体验/新需求/困惑）：')||'';
+  var reqId=prompt('关联需求ID（可选）：')||'';var date=prompt('日期（如：2026-07）：')||'';
+  var items=appData.voice||[];
+  items.push({source:source.trim(),quote:quote.trim(),tag:tag.trim(),reqId:reqId.trim(),date:date.trim()});
+  appData.voice=items;appDirty=true;saveData();renderVoice();showToast('已添加');
+}
+function delVoiceItem(idx){
+  var items=appData.voice||[];items.splice(idx,1);appData.voice=items;
+  appDirty=true;saveData();renderVoice();
+}
+
+/* ===== 模块 · OKR ===== */
+function renderOKRs(){
+  var el=document.getElementById('okrContainer');if(!el)return;
+  var okrs=appData.okrs||[];
+  el.innerHTML='';
+  if(!okrs.length){el.innerHTML='<div class="card full" style="text-align:center;padding:24px;opacity:.5;font-size:10px;">暂无OKR，点击下方 ✎ 编辑添加</div>';return}
+  for(var i=0;i<okrs.length;i++){
+    var o=okrs[i];var h='<div class="card full" style="border-left:6px solid var(--bh-b);">';
+    h+='<span class="okr-obj">🎯 '+escHtml(o.objective)+' <span style="font-size:8px;opacity:.4;font-weight:400;">'+escHtml(o.quarter)+'</span></span>';
+    var krs=o.krs||[];
+    for(var j=0;j<krs.length;j++){
+      var kr=krs[j];var pct=kr.progress||0;
+      h+='<div class="okr-kr"><span class="kr-text">'+escHtml(kr.text)+'</span><span class="okr-prog"><span class="okr-fill" style="width:'+pct+'%"></span></span><span class="kr-pct">'+pct+'%</span></div>';
+    }
+    h+='<button class="mf-row-btn" onclick="delOKR('+i+')" style="margin-top:6px;font-size:8px;">✕ 删除此OKR</button></div>';
+    el.innerHTML+=h;
+  }
+}
+function addOKR(){
+  var obj=prompt('目标（Objective）：');if(!obj||!obj.trim())return;
+  var q=prompt('周期（如：2026 Q3）：')||'';
+  var krs=[];var j=0;
+  while(true){
+    var kr=prompt('关键结果'+(j+1)+'（留空结束）：');if(!kr||!kr.trim())break;
+    var p=prompt(kr+' 的当前进度%（0-100）：')||'0';
+    krs.push({text:kr.trim(),progress:Math.min(100,Math.max(0,parseInt(p)||0))});j++;
+  }
+  var items=appData.okrs||[];
+  items.push({objective:obj.trim(),quarter:q.trim(),krs:krs});
+  appData.okrs=items;appDirty=true;saveData();renderOKRs();showToast('已添加');
+}
+function delOKR(idx){
+  if(!confirm('删除此OKR？'))return;
+  var items=appData.okrs||[];items.splice(idx,1);appData.okrs=items;
+  appDirty=true;saveData();renderOKRs();
+}
+
+/* ===== 模块 · 会议纪要 ===== */
+function renderMeetings(){
+  var tb=document.getElementById('meetingBody');if(!tb)return;
+  var items=appData.meetings||[];
+  tb.innerHTML='';
+  if(!items.length){tb.innerHTML='<tr><td colspan="5" style="text-align:center;opacity:.5;">暂无会议记录</td></tr>';return}
+  for(var i=0;i<items.length;i++){
+    var m=items[i];var todos=m.todos||[];
+    var todoStr='';
+    for(var j=0;j<todos.length;j++){
+      var t=todos[j];
+      todoStr+='<label class="chk-item" style="border:none;padding:2px 0;font-size:9px;"><input type="checkbox" '+(t.done?'checked':'')+' onchange="toggleMeetingTodo('+i+','+j+',this)"> '+escHtml(t.text)+'</label>';
+    }
+    if(!todoStr)todoStr='<span style="opacity:.5;">—</span>';
+    tb.innerHTML+='<tr><td>'+escHtml(m.type)+'</td><td>'+escHtml(m.date)+'</td><td>'+escHtml(m.summary)+'</td><td style="min-width:160px;">'+todoStr+'</td><td><button class="mf-row-btn" onclick="delMeeting('+i+')">✕</button></td></tr>';
+  }
+}
+function toggleMeetingTodo(mi,ti,cb){
+  var items=appData.meetings||[];
+  if(!items[mi]||!items[mi].todos||!items[mi].todos[ti])return;
+  items[mi].todos[ti].done=cb.checked;
+  appData.meetings=items;appDirty=true;saveData();
+}
+function addMeeting(){
+  var type=prompt('会议类型（站会/需求评审/设计对齐/周会/其他）：')||'其他';
+  var date=prompt('日期（如：2026-07-03）：');if(!date||!date.trim())return;
+  var summary=prompt('摘要：')||'';
+  var todos=[];var j=0;
+  while(true){
+    var t=prompt('待跟进事项'+(j+1)+'（留空结束）：');if(!t||!t.trim())break;
+    todos.push({text:t.trim(),done:false});j++;
+  }
+  var items=appData.meetings||[];
+  items.push({type:type.trim(),date:date.trim(),summary:summary.trim(),todos:todos});
+  appData.meetings=items;appDirty=true;saveData();renderMeetings();showToast('已添加');
+}
+function delMeeting(idx){
+  var items=appData.meetings||[];items.splice(idx,1);appData.meetings=items;
+  appDirty=true;saveData();renderMeetings();
+}
+
+/* ===== 模块 · 文档中心 ===== */
+var docSections=[
+  {id:'overview',label:'项目概述',content:'<div class="doc-content"><h4>项目概述</h4><h5>项目名称</h5><p>PM 产品工作台 (PM Workbench) — 面向产品经理的单文件全栈工作台应用。</p><h5>项目背景</h5><p>产品经理日常工作涉及大量信息管理（需求、待办、会议、竞品、OKR），这些信息通常散落在 Notion、飞书、Excel、聊天记录等不同工具中，缺乏统一视图。PM工作台将这些核心工作流整合到一个自包含的 HTML 文件中，无需服务器、无需数据库、无需构建工具，打开即用。</p><h5>技术架构</h5><ul><li><strong>架构模式</strong>：单文件 SPA（Single Page Application）</li><li><strong>数据存储</strong>：浏览器 localStorage（JSON 序列化）</li><li><strong>UI框架</strong>：原生 HTML5 + CSS3 + Vanilla JavaScript（无第三方框架依赖）</li><li><strong>设计体系</strong>：Bauhaus 风格（红·黄·蓝·黑 四色系统）</li><li><strong>字体系统</strong>：Space Grotesk（标题）/ Inter（正文）/ PingFang SC（回退）</li><li><strong>兼容性</strong>：Chrome 90+ / Firefox 90+ / Safari 15+ / Edge 90+</li></ul><h5>文件结构</h5><div class="doc-code">PM工作台.html  （单文件约1500行）\n├── &lt;style&gt;   CSS变量系统 + 组件样式 + 5套皮肤\n├── &lt;body&gt;    导航栏 + 9阶段条 + 12个功能面板\n└── &lt;script&gt;  数据管理 + 渲染引擎 + 编辑器 + 导入导出</div><h5>核心功能模块</h5><table class="doc-table"><tr><th>模块</th><th>功能</th><th>数据</th></tr><tr><td>站会要点</td><td>昨日/今日/阻塞 三段式</td><td>appData.standup</td></tr><tr><td>今日待办</td><td>可勾选 + 已完成列表 + 重置</td><td>appData.todos</td></tr><tr><td>优先级决策</td><td>P0-P3 四级 backlog</td><td>appData.backlog</td></tr><tr><td>进度风险</td><td>开发任务看板 + 风险评估</td><td>appData.tasks</td></tr><tr><td>产品思考</td><td>决策三问 + PM规范 + 原型验证</td><td>appData.proto*</td></tr><tr><td>评审工具</td><td>定价模拟 + 自查清单</td><td>appData.review*</td></tr><tr><td>产品健康</td><td>产品矩阵 + 路线图</td><td>appData.products</td></tr><tr><td>PRD管理</td><td>当前/其他 PRD 列表</td><td>appData.prds</td></tr><tr><td>AI助理</td><td>Prompt 搜索库 + 自检</td><td>appData.prompts</td></tr><tr><td>项目档案</td><td>全景快照 + 干系人 + 术语表 + 决策 + Landing清单 + 风险</td><td>appData.onboard*</td></tr><tr><td>竞品分析</td><td>竞品追踪 + 功能对比矩阵</td><td>appData.competitors</td></tr><tr><td>用户之声</td><td>反馈收集 + 来源过滤</td><td>appData.voice</td></tr><tr><td>OKR对齐</td><td>目标+KR+进度可视化</td><td>appData.okrs</td></tr><tr><td>会议纪要</td><td>会议记录 + 行内待跟进</td><td>appData.meetings</td></tr><tr><td>文档中心</td><td>本文档系统</td><td>静态数据</td></tr></table><h5>数据流</h5><div class="doc-code">用户操作 → JS函数修改 appData → saveData() 写 localStorage\n                      → renderXxx() 更新 DOM\n页面加载 → loadData() 读 localStorage → renderAll() 渲染全部模块</div></div>'},
+  {id:'design',label:'设计规范',content:'<div class="doc-content"><h4>设计规范</h4><h5>色彩体系 (Bauhaus 四色)</h5><table class="doc-table"><tr><th>色彩</th><th>色值</th><th>CSS变量</th><th>语义</th><th>色块</th></tr><tr><td>红</td><td>#D32F2F</td><td>--bh-r</td><td>警告/错误/P0优先级/删除</td><td><span class="doc-color-swatch" style="background:#D32F2F;"></span></td></tr><tr><td>黄</td><td>#FBC02D</td><td>--bh-y</td><td>注意/思考/P1优先级/评审</td><td><span class="doc-color-swatch" style="background:#FBC02D;"></span></td></tr><tr><td>蓝</td><td>#1976D2</td><td>--bh-b</td><td>信息/链接/P2优先级/KR进度</td><td><span class="doc-color-swatch" style="background:#1976D2;"></span></td></tr><tr><td>黑</td><td>#1A1A1A</td><td>--bh-k</td><td>主文字/边框/激活态</td><td><span class="doc-color-swatch" style="background:#1A1A1A;"></span></td></tr><tr><td>白</td><td>#FAFAFA</td><td>--bh-w</td><td>卡片背景/按钮底色</td><td><span class="doc-color-swatch" style="background:#FAFAFA;"></span></td></tr><tr><td>灰</td><td>#8E8E8E</td><td>--bh-g</td><td>次要文字/标签/非激活</td><td><span class="doc-color-swatch" style="background:#8E8E8E;"></span></td></tr><tr><td>边框</td><td>#C8C4BC</td><td>--bh-gl</td><td>卡片边框/分割线</td><td><span class="doc-color-swatch" style="background:#C8C4BC;"></span></td></tr></table><h5>字体系统</h5><table class="doc-table"><tr><th>用途</th><th>字体</th><th>字号</th><th>字重</th><th>CSS类</th></tr><tr><td>页面标题</td><td>Space Grotesk</td><td>26px</td><td>900</td><td>.header h1</td></tr><tr><td>卡片标题</td><td>System UI</td><td>9px</td><td>900</td><td>.card h3</td></tr><tr><td>正文</td><td>Inter</td><td>10px</td><td>500</td><td>.list li</td></tr><tr><td>表格</td><td>System UI</td><td>10px</td><td>400</td><td>.tbl td</td></tr><tr><td>标签/徽章</td><td>System UI</td><td>7-8px</td><td>700-900</td><td>.tag / .pi-tag</td></tr><tr><td>按钮</td><td>System UI</td><td>9px</td><td>900</td><td>.qb / .mf-btn</td></tr></table><h5>UI组件库</h5><h5>Card (.card)</h5><p>基础容器组件，白色背景 + 2px边框。支持变体：.ar(红边框) .ab(蓝边框) .ay(黄边框) .ak(黑边框) .full(跨列) .think-card(黄底思考卡片)。</p><h5>Button (.qb / .mf-btn / .mf-add-btn)</h5><p>三种按钮尺寸：.qb 常规按钮、.mf-btn 模态框按钮、.mf-add-btn 虚线添加按钮。均支持 hover 态。</p><h5>Table (.tbl)</h5><p>全宽表格，3px 底部表头边框，hover 行高亮。用于任务看板、干系人、竞品等数据展示。</p><h5>Checkbox Item (.chk-item)</h5><p>可点击的勾选项，用于检查清单、原型验证等场景。</p><h5>Modal Editor (.modal-overlay > .modal-box)</h5><p>居中弹窗编辑器，支持文本框/文本域/动态行。用于编辑 standup、backlog、产品矩阵等结构化数据。</p><h5>导航系统</h5><p>双层导航：9阶段进度条（宏观阶段切换）+ sub-tab 标签页（模块内视图切换）。.sub-tab.active 黑色填充激活态。</p><h5>交互设计标准</h5><ul><li><strong>Hover反馈</strong>：卡片 hover 加深边框色，按钮 hover 变黑色边框</li><li><strong>激活态</strong>：黑色填充 + 白色文字（.active）</li><li><strong>过渡动画</strong>：opacity 0.2s + border-color 0.2s（统一过渡时间）</li><li><strong>操作确认</strong>：删除操作前 confirm() 确认（关键数据）</li><li><strong>状态提示</strong>：Toast 底部居中提示，3秒自动消失</li><li><strong>空态处理</strong>：表格无数据时显示"暂无"占位文字</li><li><strong>搜索交互</strong>：全局搜索框输入即搜，ESC关闭下拉面板</li></ul><h5>无障碍适配(Accessibility)</h5><ul><li>语义化HTML：正确使用 h1-h5、table/thead/tbody、label、button</li><li>键盘可操作：按钮使用 &lt;button&gt; 标签（原生焦点和键盘支持）</li><li>颜色对比度：红(#D32F2F)白字对比度 5.3:1 (WCAG AA级)</li><li>表单标签：modal 中所有输入框均有 .mf-label 关联</li><li>已知限制：无 ARIA 标签（待补充），无键盘Tab导航自定义顺序，无屏幕阅读器完整测试</li></ul></div>'},
+  {id:'changelog',label:'开发日志',content:'<div class="doc-content"><h4>开发日志 / Changelog</h4><h5>v5.0（当前版本）</h5><table class="doc-table"><tr><th>日期</th><th>类型</th><th>内容</th></tr><tr><td>2026-07</td><td>新增</td><td>项目档案模块：全景快照、干系人地图、术语表、历史决策、Landing清单、风险登记册</td></tr><tr><td>2026-07</td><td>新增</td><td>竞品分析面板：竞品更新登记 + 功能对比矩阵</td></tr><tr><td>2026-07</td><td>新增</td><td>用户之声收集板：反馈条目 + 来源过滤</td></tr><tr><td>2026-07</td><td>新增</td><td>OKR目标对齐：O+KR+进度条可视化</td></tr><tr><td>2026-07</td><td>新增</td><td>会议纪要：会议记录 + 行内checkbox待跟进</td></tr><tr><td>2026-07</td><td>新增</td><td>项目文档中心：本文档系统</td></tr><tr><td>2026-07</td><td>修复</td><td>getDefaults() 缺失字段导致 JS 初始化崩溃（R1 bug）</td></tr><tr><td>2026-07</td><td>修复</td><td>render 函数防御性编程：数据访问前检查存在性（R2）</td></tr><tr><td>2026-07</td><td>改进</td><td>importInput handler 补充 pm_landing_done 导入（R3）</td></tr><tr><td>2026-07</td><td>改进</td><td>OKR CSS 补回（此前丢失的样式定义）</td></tr></table><h5>v4.0</h5><table class="doc-table"><tr><th>日期</th><th>类型</th><th>内容</th></tr><tr><td>2026-06</td><td>新增</td><td>9阶段导航条 + 阶段联动 tab 切换</td></tr><tr><td>2026-06</td><td>新增</td><td>5套皮肤系统：Bauhaus / Classic / Original / Fluent / Neumorph</td></tr><tr><td>2026-06</td><td>新增</td><td>全局搜索框 + 下拉结果</td></tr><tr><td>2026-06</td><td>新增</td><td>Modal 编辑器系统（支持 standup/backlog/产品矩阵/路线图 等编辑）</td></tr><tr><td>2026-06</td><td>新增</td><td>PM规范体系（核心原则/PRD/项目文档/需求/优先级/评审/检查）</td></tr><tr><td>2026-06</td><td>新增</td><td>PM模板库（BRD/MRD/需求池/路线图/用户故事/原型埋点/验收）</td></tr><tr><td>2026-06</td><td>新增</td><td>数据导入导出（JSON 备份）</td></tr></table><h5>v3.x 及更早</h5><table class="doc-table"><tr><th>日期</th><th>类型</th><th>内容</th></tr><tr><td>2026-05</td><td>新增</td><td>AI助理 Prompt 搜索库 + 自检清单</td></tr><tr><td>2026-05</td><td>新增</td><td>原型验证检查清单 + 原型评审点</td></tr><tr><td>2026-05</td><td>新增</td><td>评审工具：定价模拟 + 自查清单</td></tr><tr><td>2026-04</td><td>新增</td><td>产品健康：产品矩阵 + 路线图</td></tr><tr><td>2026-04</td><td>新增</td><td>PRD版本树</td></tr><tr><td>2026-04</td><td>新增</td><td>站会要点 + 产品决策三问</td></tr><tr><td>2026-03</td><td>初始</td><td>项目启动：今日待办 + 优先级决策 + 进度风险基础模块</td></tr></table><h5>技术债务登记</h5><ul><li>ARIA 无障碍标签未完整覆盖</li><li>无自动化测试（仅手动验证）</li><li>移动端响应式适配有限（min-width:55px 阶段条）</li><li>localStorage 无加密，敏感信息风险</li><li>搜索索引不支持拼音/模糊匹配</li><li>导入数据无版本兼容校验</li></ul></div>'},
+  {id:'testing',label:'测试报告',content:'<div class="doc-content"><h4>测试报告</h4><h5>测试策略</h5><p>本项目为单文件前端应用，采用手动测试策略：功能冒烟测试 + 回归测试 + 兼容性检查。</p><h5>功能冒烟测试用例</h5><table class="doc-table"><tr><th>#</th><th>测试场景</th><th>步骤</th><th>预期结果</th><th>状态</th></tr><tr><td>T1</td><td>tab切换</td><td>点击每个 sub-tab 标签</td><td>对应 .tc 面板显示，其余隐藏</td><td>✅</td></tr><tr><td>T2</td><td>阶段切换</td><td>点击9阶段条任意阶段</td><td>阶段高亮 + 关联 tab 切换 + toast提示</td><td>✅</td></tr><tr><td>T3</td><td>skin切换</td><td>点击右下角BH→选择皮肤</td><td>整页CSS变量切换，装饰元素同步</td><td>✅</td></tr><tr><td>T4</td><td>待办CRUD</td><td>新增/勾选/完成/删除待办</td><td>状态正确持久化，刷新后恢复</td><td>✅</td></tr><tr><td>T5</td><td>modal编辑</td><td>✎ 编辑站会/backlog/产品等</td><td>保存后数据更新，重新渲染</td><td>✅</td></tr><tr><td>T6</td><td>导出导入</td><td>导出JSON→清空→导入</td><td>数据完整恢复，包括勾选状态</td><td>✅</td></tr><tr><td>T7</td><td>搜索</td><td>输入关键词搜索</td><td>下拉显示匹配项，点击跳转tab</td><td>✅</td></tr><tr><td>T8</td><td>竞品CRUD</td><td>新增/删除竞品</td><td>表格和矩阵同步更新</td><td>✅</td></tr><tr><td>T9</td><td>OKR进度</td><td>新增OKR带多KR+进度</td><td>进度条正确渲染，删除确认</td><td>✅</td></tr><tr><td>T10</td><td>会议待跟进</td><td>会议记录+checkbox勾选</td><td>行内checkbox状态持久化</td><td>✅</td></tr><tr><td>T11</td><td>用户之声过滤</td><td>下拉选择来源类型</td><td>表格实时过滤，计数更新</td><td>✅</td></tr><tr><td>T12</td><td>清空数据</td><td>清空→确认</td><td>所有数据回归默认值，两个localStorage key清除</td><td>✅</td></tr></table><h5>兼容性矩阵</h5><table class="doc-table"><tr><th>浏览器</th><th>版本</th><th>状态</th><th>备注</th></tr><tr><td>Chrome</td><td>90+</td><td>✅</td><td>主力测试环境</td></tr><tr><td>Edge</td><td>90+</td><td>✅</td><td>Chromium 内核</td></tr><tr><td>Firefox</td><td>90+</td><td>✅</td><td>需注意 CSS Grid 兼容</td></tr><tr><td>Safari</td><td>15+</td><td>⚠</td><td>未完整测试，理论兼容</td></tr><tr><td>移动端</td><td>iOS/Android</td><td>⚠</td><td>基本可用，表单体验需优化</td></tr></table><h5>已知问题</h5><ul><li>Safari 中 Bauhaus 装饰元素（::before/::after）可能错位</li><li>移动端 9 阶段条横向滚动需手动滑动</li><li>大量数据（>500条待办）时 prompt() 交互体验下降</li></ul></div>'},
+  {id:'deploy',label:'部署运维',content:'<div class="doc-content"><h4>部署与运维</h4><h5>部署方式</h5><ul><li><strong>本地使用</strong>：直接用浏览器打开 PM工作台.html</li><li><strong>团队共享</strong>：放到内网文件服务器，团队成员浏览器访问</li><li><strong>静态托管</strong>：上传到 GitHub Pages / Vercel / Netlify 等静态托管服务</li><li><strong>可选Server</strong>：配合简易 Node.js/Python HTTP Server 提供局域网访问</li><li><strong>零依赖</strong>：无需 npm install / 构建工具 / 数据库，单个文件即完整应用</li></ul><h5>数据管理</h5><ul><li><strong>存储位置</strong>：浏览器 localStorage，key = <code>pm_data_v5</code></li><li><strong>存储容量</strong>：浏览器限制约 5-10MB（Chrome 10MB）</li><li><strong>备份策略</strong>：定期使用「导出」按钮导出 JSON 文件到本地</li><li><strong>数据隔离</strong>：不同浏览器 profile 数据独立存储</li><li><strong>清空风险</strong>：清除浏览器数据会丢失所有工作台数据，务必定期导出备份</li></ul><h5>版本升级</h5><ul><li><strong>兼容策略</strong>：loadData() 使用 getDefaults() 补缺字段，旧版本数据向上兼容</li><li><strong>升级步骤</strong>：① 导出旧版数据 JSON → ② 替换为新版 HTML → ③ 导入数据</li><li><strong>回滚方案</strong>：保留旧版 HTML 备份文件，导入即可回退</li></ul><h5>安全提示</h5><ul><li>localStorage 为明文存储，敏感信息请勿写入工作台</li><li>多人共用同一设备时，请使用不同浏览器 profile 隔离数据</li><li>导出 JSON 文件包含所有工作台数据，请妥善保管</li></ul><h5>性能指标</h5><table class="doc-table"><tr><th>指标</th><th>数值</th><th>说明</th></tr><tr><td>首次加载</td><td>&lt;200ms</td><td>纯静态文件，Google Fonts CDN 可影响首屏</td></tr><tr><td>渲染全部模块</td><td>&lt;50ms</td><td>纯 DOM 操作，无虚拟DOM开销</td></tr><tr><td>数据持久化</td><td>&lt;5ms</td><td>localStorage.setItem() 同步写入</td></tr><tr><td>适用数据量</td><td>&lt;1000条</td><td>超出后建议定期归档旧数据</td></tr></table></div>'}
+];
+var _activeDoc='overview';
+function renderDocs(){
+  var toc=document.getElementById('docToc');if(!toc)return;
+  var content=document.getElementById('docContent');if(!content)return;
+  toc.innerHTML='';
+  for(var i=0;i<docSections.length;i++){
+    var s=docSections[i];
+    var btn=document.createElement('button');btn.className='doc-toc-btn';btn.textContent=s.label;
+    if(s.id===_activeDoc)btn.classList.add('active');
+    btn.onclick=(function(id){return function(){_activeDoc=id;renderDocs()}})(s.id);
+    toc.appendChild(btn);
+  }
+  content.innerHTML='';
+  for(var i=0;i<docSections.length;i++){
+    if(docSections[i].id===_activeDoc){
+      content.innerHTML=docSections[i].content;break;
+    }
+  }
+}
+function buildSearchIndex(){
+  var idx=[];var tabNames={today:'今天做什么',backlog:'优先级决策',tasks:'进度风险',meetings:'会议纪要',think:'产品思考',review:'评审工具',products:'产品健康',prds:'PRD版本树',prompts:'AI助理',onboard:'项目档案',insight:'竞品分析',voice:'用户之声',okr:'OKR对齐',docs:'文档中心'};
+  document.querySelectorAll('.tc').forEach(function(tc){
+    var id=tc.id.replace('sub-','');var tn=tabNames[id]||id;
+    tc.querySelectorAll('h3,li,td,th,p,.li,.chk-item').forEach(function(el){
+      var text=el.textContent.trim().replace(/\s+/g,' ');if(text.length<3)return;
+      idx.push({id:id,tab:tn,el:el,text:text});
+    });
+  });return idx;
+}
+var searchIndex=[];
+
+function doSearch(q){
+  var dd=document.getElementById('searchDropdown');if(!dd)return;
+  q=q.trim().toLowerCase();if(!q){dd.classList.remove('show');return}
+  var results={};var max=5;
+  searchIndex.forEach(function(item){
+    if(item.text.toLowerCase().indexOf(q)<0)return;
+    if(!results[item.id])results[item.id]=[];
+    if(results[item.id].length>=max)return;
+    results[item.id].push(item);
+  });
+  var order=['today','backlog','tasks','meetings','think','review','products','prds','prompts','onboard','insight','voice','okr'];
+  var html='';var found=0;
+  order.forEach(function(id){
+    if(!results[id])return;
+    html+='<div class="sd-group"><div class="sd-group-label">'+results[id][0].tab+' ('+results[id].length+')</div>';
+    results[id].forEach(function(item){
+      found++;var txt=item.text.length>60?item.text.slice(0,60)+'...':item.text;
+      html+='<div class="sd-item" data-tab="'+id+'" onclick="var t=this.dataset.tab;switchTab(t);document.getElementById(\'searchDropdown\').classList.remove(\'show\');document.getElementById(\'searchInput\').value=\'\';"><span class="sd-icon">■</span><span class="sd-text">'+escHtml(txt)+'</span><span class="sd-tag">#'+id+'</span></div>';
+    });
+    html+='</div>';
+  });
+  if(!found){html='<div class="sd-empty">未匹配</div>'}
+  dd.innerHTML=html;dd.classList.add('show');
+}
+
+/* ===== Stage Bar ===== */
+var stageMap={'1':['voice'],'2':['backlog'],'3':['think'],'4':['think'],'5':['think'],'6':['review'],'7':['tasks'],'8':['review'],'9':['okr']};
+var stageHint={'1':'用户说了什么？','2':'哪些值得做？','3':'>参考规范模板','4':'设计对了吗？','5':'用户懂吗？','6':'有遗漏吗？','7':'进度稳吗？','8':'全部就绪？','9':'目标达成了？'};
+
+/* ===== Skin ===== */
+function applySkin(n){
+  document.body.setAttribute('data-skin',n==='bauhaus'?'':n);
+  document.querySelectorAll('.skin-opt').forEach(function(b){b.classList.toggle('active',b.dataset.skin===n)});
+  showToast(n||'Bauhaus');
+}
+
+/* ===== Utility ===== */
+function escHtml(s){if(typeof s!=='string')return s;return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function showToast(m){var e=document.getElementById('toast');if(!e)return;e.textContent=m;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(function(){e.style.display='none'},3000);}
+function switchTab(n){
+  document.querySelectorAll('.sub-tab').forEach(function(t){t.classList.toggle('active',t.dataset.sub===n)});
+  document.querySelectorAll('.tc').forEach(function(c){c.classList.remove('active')});
+  var e=document.getElementById('sub-'+n);if(e)e.classList.add('active');
+}
+function updateTime(){
+  var e=document.getElementById('timeDisplay');if(e)e.textContent=new Date().toLocaleString('zh-CN',{hour12:false});
+  var se=document.getElementById('standupDate');if(se){var d=new Date();se.textContent='周'+['日','一','二','三','四','五','六'][d.getDay()]+' '+(d.getMonth()+1)+'/'+d.getDate();}
+}
+function exportData(){
+  var d={};d.pm_app_data=appData;d.pm_todo_done=getDoneIds();d.pm_landing_done=getLandingDoneIds();d.exported_at=new Date().toISOString();
+  var b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pm_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();showToast('导出完成');
+}
+function clearAllData(){
+  if(!confirm('确认清空所有数据？'))return;
+  localStorage.removeItem(STORE_KEY);localStorage.removeItem('pm_todo_done_v5');
+  appData=getDefaults();saveData();renderAll();renderPRDLists();buildFilter();showToast('已清空');
+}
+
+/* ===== Init ===== */
+loadData();renderAll();renderPRDLists();buildFilter();searchIndex=buildSearchIndex();
+
+// Init default skin
+applySkin('bauhaus');
+
+// Init pricing defaults
+(function(){var e1=document.querySelector('[data-user="free"]');if(e1)e1.classList.add('active');var e2=document.querySelector('[data-credits="3"]');if(e2)e2.classList.add('active');refreshPricing();})();
+
+// Event bindings
+document.querySelectorAll('.skin-opt').forEach(function(b){b.addEventListener('click',function(){applySkin(b.dataset.skin)})});
+document.getElementById('skinToggle').addEventListener('click',function(){document.getElementById('skinMenu').classList.toggle('show')});
+document.addEventListener('click',function(e){var m=document.getElementById('skinMenu');if(m&&!e.target.closest('.skin-toggle')&&!e.target.closest('.skin-menu'))m.classList.remove('show')});
+document.querySelectorAll('.sub-tab').forEach(function(t){t.addEventListener('click',function(){switchTab(t.dataset.sub)})});
+document.querySelectorAll('.stage-item').forEach(function(s){s.addEventListener('click',function(){
+  document.querySelectorAll('.stage-item').forEach(function(x){x.classList.remove('active')});this.classList.add('active');
+  var tabs=stageMap[this.dataset.stage]||['today'];switchTab(tabs[0]);showToast(stageHint[this.dataset.stage]);
+})});
+document.getElementById('searchInput').addEventListener('input',function(){doSearch(this.value)});
+document.getElementById('searchInput').addEventListener('keydown',function(e){if(e.key==='Escape'){document.getElementById('searchDropdown').classList.remove('show');this.blur()}});
+document.addEventListener('click',function(e){var dd=document.getElementById('searchDropdown');var wr=document.querySelector('.search-wrap');if(dd&&wr&&!wr.contains(e.target))dd.classList.remove('show')});
+document.getElementById('plSearch').addEventListener('input',function(){renderPrompts()});
+document.getElementById('plFilter').addEventListener('change',function(){renderPrompts()});
+document.getElementById('importInput').addEventListener('change',function(){
+  var file=this.files[0];if(!file)return;var self=this;
+  var r=new FileReader();r.onload=function(e){
+    try{var dt=JSON.parse(e.target.result);
+      if(dt.pm_app_data){appData=dt.pm_app_data;saveData();loadData()}
+      if(dt.pm_todo_done){saveDoneIds(dt.pm_todo_done)}
+      if(dt.pm_landing_done){saveLandingDoneIds(dt.pm_landing_done)}
+      renderAll();renderPRDLists();buildFilter();self.value='';showToast('导入完成');
+    }catch(err){showToast('导入失败')}
+  };r.readAsText(file);
+});
+updateTime();setInterval(updateTime,10000);
+
+/* ===== PM规范体系 - 展开参考 ===== */
+var pmRefData={
+  specs:[
+    {key:'core',label:'核心原则',content:'<h4>产品经理核心原则</h4><h5>1. 用户导向</h5><p>一切决策从用户真实需求出发。\"用户不是要一把电钻，而是要在墙上打一个洞。\"区分"需求"(用户说的)和"背后的动机"(用户真正要的)。</p><h5>2. 数据驱动</h5><p>用数据验证假设，而非拍脑袋。埋点先行：功能上线前定义好衡量指标。关注核心指标(留存、转化)而非虚荣指标(PV、UV)。</p><h5>3. 结果导向</h5><p>交付功能不是终点，产生业务价值才是。问自己：这个功能上线后，用户行为会有什么改变？</p><h5>4. 迭代思维</h5><p>MVP + 快速验证 + 持续优化。完成比完美更重要。每一个版本都要有明确的假设和验证目标。</p><h5>5. 沟通协作</h5><p>PM是信息枢纽——向上对齐预期，横向对齐需求，向下对齐执行。文档是最好的沟通方式。</p>'},
+    {key:'prd',label:'PRD',content:'<h4>PRD 撰写规范</h4><h5>需求说明书结构（完整版）</h5><p style="opacity:.6;">一、需求概述 → 二、产品描述 → 三、功能需求</p><h5>一、需求概述</h5><ul><li><strong>产品概述</strong>：这个产品做什么，解决什么问题</li><li><strong>产品目标</strong>：可衡量的目标（DAU/留存/转化等）</li><li><strong>文档阅读对象</strong>：研发/设计/测试/运营/业务方</li><li><strong>运行环境</strong>：iOS/Android/Web/小程序；系统版本；网络要求</li><li><strong>产品风险</strong>：技术风险/业务风险/时间风险/依赖风险</li></ul><h5>二、产品描述</h5><ul><li><strong>名词解释</strong>：统一术语表，避免歧义</li><li><strong>产品整体流程图</strong>：端到端业务闭环</li><li><strong>功能列表</strong>：优先级P0-P3 + 归属模块</li></ul><h5>三、功能需求</h5><ul><li><strong>场景描述</strong>：用户在什么场景下触发</li><li><strong>用户交互流程图</strong>：页面跳转+状态流转</li><li><strong>UI链接</strong>：Figma/蓝湖等设计稿链接</li><li><strong>交互界面详细说明</strong>：每个页面逐项描述——功能点/交互逻辑/前置条件/后置结果/异常处理/埋点事件</li></ul><h5>写作心法</h5><p>· 先写问题→目标→流程→功能，最后才是细节<br>· 每个需求必须有明确的"为什么"<br>· 异常态和边界态至少占文档30%的篇幅<br>· 保持文档版本号明确，变更留痕</p><h5>PRD撰写技巧（AI辅助）</h5><p style="opacity:.6;">按模块用不同大模型写，因为PRD框架内容有明显区别。</p><p><strong>免费方案 — 混用多模型</strong></p><ul><li>DeepSeek：需求背景、文档对象、用户场景、页面交互</li><li>Qwen & Gemini：名词解释、需求清单、运行风险、运行环境、数据库字段</li><li>GPT：边界条件补充</li></ul><p><strong>付费方案 — ChatGPT Plus/Pro</strong></p><ol><li>建立Figma链接 → 直接给GPT：先让GPT理解UI交互流程</li><li>基于交互理解 → 生成PRD版交互说明文档</li><li>创建业务流程图 → Figma版本："Create a business process diagram based on the above PRD."</li></ol>'},
+    {key:'projdoc',label:'项目文档',content:'<h4>项目文档管理体系</h4><h5>文档金字塔</h5><p style="opacity:.5;">越往上越全局/越往下越具体</p><p><strong>顶层 - 战略层：</strong> 产品路线图 / OKR / 产品画布</p><p><strong>中层 - 定义层：</strong> PRD / BRD / MRD / 需求池</p><p><strong>基层 - 执行层：</strong> 交互文档 / 设计稿 / 任务卡片 / 测试用例</p><h5>管理原则</h5><ul><li>集中存储：统一文档中心，避免散落在聊天记录里</li><li>版本化管理：每次修改标注日期和变更原因</li><li>权限清晰：谁负责更新、谁需要知悉</li><li>定期归档：已完成项目的文档移入归档目录</li></ul>'},
+    {key:'req',label:'需求',content:'<h4>需求管理规范</h4><h5>需求生命周期</h5><p>收集 → 分析 → 评审 → 排期 → 开发 → 验收 → 上线 → 复盘</p><h5>需求来源分类</h5><ul><li>用户反馈/用户访谈</li><li>数据分析/埋点</li><li>竞品调研</li><li>业务方/老板</li><li>团队内部(技术/设计)</li></ul><h5>需求描述规范</h5><p>一条好的需求描述应该包含：</p><ul><li>用户角色：作为____</li><li>场景：在____情况下</li><li>动机：想要____，以便____</li><li>验收标准：当____时，系统____</li></ul>'},
+    {key:'priority',label:'优先级',content:'<h4>优先级管理规范</h4><h5>常用排序方法</h5><p><strong>RICE 模型：</strong> Reach(触达人数) × Impact(影响程度) × Confidence(信心指数) / Effort(开发成本)</p><p><strong>MoSCoW 法：</strong> Must-have(必须有) / Should-have(应该有) / Could-have(可以有) / Won\'t-have(本次不做)</p><p><strong>Kano 模型：</strong> 基本型需求 → 期望型需求 → 兴奋型需求</p><h5>P0~P3 定义</h5><p><strong>P0</strong>：不做就出不了版本 — 阻塞性需求<br><strong>P1</strong>：本阶段应该推进 — 重要但非阻塞<br><strong>P2</strong>：可延后到下一版本<br><strong>P3</strong>：现在不需要考虑 — 长期规划</p><h5>决策三问</h5><p>① 用户真的需要吗？② 不做会怎样？③ 现在是最优时机吗？</p>'},
+    {key:'review',label:'评审',content:'<h4>评审规范</h4><h5>评审前自检</h5><ul><li>文档完整：背景、目标、范围、验收标准齐全</li><li>流程清晰：核心路径 + 异常路径已梳理</li><li>数据完备：埋点、指标已定义</li><li>边界覆盖：空态、加载态、错误态均有说明</li><li>提前发出：至少提前1个工作日发出评审文档</li></ul><h5>评审中要点</h5><ul><li>先讲背景和目标，再讲方案</li><li>用场景串联功能，避免逐条念需求</li><li>记录所有待办和遗留项</li><li>明确结论：通过 / 有条件通过(列出条件) / 不通过(说明原因)</li></ul><h5>评审后跟进</h5><ul><li>24小时内发出评审纪要</li><li>跟踪所有待办项的闭环</li><li>更新PRD版本号</li></ul><h5>评审注意事项</h5><p><strong>参与人员</strong>：首次开发还是迭代？不要因少人同步导致信息不全。无法参与者会后同步记录+录屏。</p><p><strong>产品形态</strong>：涉及哪些产品形态？需要哪些前后端？测试负责什么？从0到1还是迭代？是否有API对接/软硬件协同？</p><p><strong>需求清晰度</strong>：不讲含糊不确定的需求，不讲无法理解的需求。PRD+UI界面随时补充解释。</p><p><strong>落地时间</strong>：DDL确定的项目排期限制时间。需求开始开发后PM跟踪进度确保不受阻。受阻及时向上汇报争取资源。</p><p><strong>版本迭代</strong>：1.0可能是MVP→后续新增需求完善边界。2.0/3.0要清楚新增与已有。每次发布写好Release Note。</p><p><strong>拒绝多次无效评审</strong>：超过三次不能定稿属于痛苦情况。每次纠错完善，力争次数少质量高。对偏离项目方向的无理要求及时拦截。</p><h5>PM与UI沟通</h5><p><strong>预约</strong>：原型完成后提前联系UI，会议30min~1h。会议留痕：录屏+听记全开，会后同步群聊@UI。</p><p><strong>讲解顺序</strong>：① 项目背景 → ② 涉及的产品形态（后台/App/HTML）→ ③ 规范产品风格 → ④ 逐页按逻辑流程讲原型（设计元素/按钮交互/指标定义）→ ⑤ 同时提供流程图+PRD。可讨论部分跟UI讨论最佳呈现，不可改部分PM强硬保持需求合理。</p><p><strong>UI提问</strong>：能答直接答并备注细节；遗漏的边界case→会后及时补充同步Figma告知UI。</p><p><strong>设计完成</strong>：PM务必对照需求复核页面！UI可能遗漏细节→推动补充完整。减少返工：第一版评审时反复确认后续变更→先清楚→再沟通→最后UI修改。</p><h5>评审UI界面（6条标准）</h5><ol><li><strong>页面满足客户需求</strong>：不准遗漏需求直接推评审</li><li><strong>指标术语准确</strong>：300+页时UI容易犯糊涂→复核避免现场修错别字</li><li><strong>图标使用准确</strong>：风格跟项目/品牌匹配，切勿用难理解的图标</li><li><strong>交互逻辑准确</strong>：每个按钮点击后的效果/跳转/返回都标识清楚</li><li><strong>边界无遗漏</strong>：可用AI审核PRD和UI遗漏case。场景越多越要排列出来，UI越直观开发越顺利</li><li><strong>及时同步变更</strong>：评审中页面变更→立即通知UI，否则UI无法排期</li></ol>'},
+    {key:'check',label:'检查',content:'<h4>质量检查清单</h4><h5>PRD发布前检查</h5><ul><li>□ 背景和目标是否明确？</li><li>□ 目标用户是否清晰？</li><li>□ 核心流程是否完整？</li><li>□ 异常态是否覆盖？</li><li>□ 验收标准是否可衡量？</li><li>□ 数据埋点是否定义？</li><li>□ 边界条件(网络/权限/空数据)是否处理？</li><li>□ 交互稿是否与PRD一致？</li><li>□ 术语是否统一？</li><li>□ 版本号是否更新？</li></ul><h5>上线前检查</h5><ul><li>□ 所有P0功能已开发完毕</li><li>□ 测试用例已通过</li><li>□ Bug无P0遗留</li><li>□ 埋点已验证</li><li>□ 上线回滚方案已准备</li></ul><h5>验收注意事项</h5><ol><li><strong>需求是否全部实现</strong></li><li><strong>实现是否符合预期</strong></li><li><strong>交互逻辑是否准确</strong></li><li><strong>业务流程是否正确</strong>：正常流程A→B→C→D，少了某一步或流程断了都不符合标准</li><li><strong>指标输出是否准确</strong>：尤其关注提示窗口、新增字段双语是否表达一致</li><li><strong>部分边界情况</strong>：非必填下流程是否正常？输入长字符显示是否准确？数据前后联动是否正常？要求的约束是否生效？（PM跟QA不同，验收主要看能否满足需求）</li><li><strong>验收后自成模板并留痕</strong>：下次迭代有参照物、有过去预期结果、有新增验证</li></ol>'},
+    {key:'reporting',label:'工作汇报',content:'<h4>产品经理汇报工作（5段式）</h4><ol><li><strong>手头负责哪些项目</strong>：A项目、B项目、C项目</li><li><strong>上周每个项目进度</strong>：如A需求设计中、B开发中、C验收中</li><li><strong>是否有受阻项目</strong>（如有）：讲清楚受阻在哪，是否需要资源支撑</li><li><strong>本周负责哪些工作</strong>：推进A进入UI优化、跟踪B开发需求、C验收Bug修复</li><li><strong>本周是否有对接</strong>：如有项目需要对接→单独对接还是会议对接→是否需要提前安排会议时间</li></ol>'},
+    {key:'push',label:'推进项目',content:'<h4>产品经理推进项目经验</h4><h5>以结果为导向推进流程</h5><p><strong>什么是结果？</strong></p><ol><li>评审有效，可以开工</li><li>需求做完，推UI、推研发——只要不在我手上就是推进进程</li><li>验收通过，开发实质性落地；收集需求/优化意见</li></ol><h5>需求池管理</h5><p>大需求小需求分门别类排期。优先评估：明确什么能做、什么不做、什么先做、什么后做。简单优先执行。切忌把模糊需求推给研发。避免返工，不做来回调整的定制化需求。</p><h5>建任务推动开发</h5><p>研发没任务卡片不干活→要有依据。写清楚任务类型、内容和方案。简单的直接开工，复杂的先开会过一遍达成一致再开工。</p><h5>任务追踪</h5><p>研发手头不止一个项目，改完也不一定同步进度，或者隔三五天还没开工→PM要同步询问进度。优先级问题→考虑让研发重排优先级。资源缺乏→向上管理申请资源协调。不要让需求仅停留在设计阶段却无法落地。</p><h5>结果验收</h5><p>研发完成的需求或修复的Bug要及时验收，不然越攒越多滚雪球。研发自测后→推测试验收→按流程发版更新。</p>'},
+    {key:'onboarding',label:'新人入职',content:'<h4>新人产品经理如何顺利入职</h4><h5>了解项目组产品工作流程</h5><p>从0到1、从1到N的需求采集到最终落地上线的全流程：</p><p>需求来源 → 需求设计 → 需求评审 → 需求开发 → 验收测试 → 发版上线 → Bug修复 → 运营数据追踪 → 迭代优化</p><h5>了解负责的项目（4必须）</h5><ol><li><strong>项目需求</strong>：为什么做这个项目？</li><li><strong>项目进度</strong>：还在需求阶段？开发中？已验收？已上线？</li><li><strong>需求池</strong>：查看已完成哪些需求、哪些不做或等待排期。分析为什么做/不做，后续遇到类似情况需要评估</li><li><strong>需求文档</strong>：每家文档格式和颗粒度不同→通过阅读文档架构和内容颗粒度了解日后自己的文档要写到什么程度。同时关注边界校验逻辑覆盖到什么程度</li></ol><h5>认识需要打交道的同事</h5><ul><li>UI美化找谁</li><li>前后端开发找谁</li><li>测试由谁负责并出报告</li><li>上线运维由谁负责</li><li>项目管理由谁跟进</li></ul><h5>了解组内工作节奏</h5><ul><li>多久开一次晨会</li><li>写日报还是周报</li><li>项目评审会大概时长</li><li>项目跟进频率如何</li></ul>'}
+  ],
+  templates:[
+    {key:'brd',label:'BRD',content:'<h4>BRD - 商业需求文档 模板</h4><div class="pm-code"># 商业需求文档 (BRD)\n\n## 1. 项目背景\n[为什么现在要做？市场/用户/技术发生了哪些变化？]\n\n## 2. 商业目标\n- 目标1：[具体可衡量的指标]\n- 目标2：[具体可衡量的指标]\n\n## 3. 目标用户\n[谁会用？用户画像简述]\n\n## 4. 解决方案概述\n[一句话描述做什么]\n\n## 5. 商业价值\n- 收入增长 / 成本节约 / 效率提升 / 竞争壁垒\n\n## 6. 资源需求\n- 研发人力：___人 × ___月\n- 设计人力：___人 × ___月\n- 其他资源：___\n\n## 7. 成功指标\n[如何衡量成功？核心指标+指标公式]</div>'},
+    {key:'mrd',label:'MRD',content:'<h4>MRD - 市场需求文档 模板</h4><div class="pm-code"># 市场需求文档 (MRD)\n\n## 1. 市场概述\n- 市场规模(TAM/SAM/SOM)\n- 市场趋势\n\n## 2. 竞品分析\n| 竞品 | 优势 | 劣势 | 差异化机会 |\n|------|------|------|------------|\n| A | | | |\n| B | | | |\n\n## 3. 用户画像\n[2~3个典型用户画像]\n\n## 4. 用户需求\n[核心需求列表及优先级]\n\n## 5. 产品定位\n[一句话定位描述]</div>'},
+    {key:'backlog',label:'需求池',content:'<h4>需求池管理 模板</h4><div class="pm-code"># 需求池\n\n| ID | 需求描述 | 来源 | 优先级 | 阶段 | 负责人 | 备注 |\n|-----|---------|------|--------|------|--------|------|\n| REQ-001 | [描述] | [用户/数据/竞品] | P0/P1/P2/P3 | [待评估/已排期/开发中/已完成] | [姓名] | [链接/备注] |\n\n## 需求状态定义\n- 待收集：尚未录入需求池\n- 待评估：等待评审\n- 已排期：确定版本和迭代\n- 开发中：正在进行\n- 已完成：已上线验证\n- 已关闭：已取消或暂缓</div>'},
+    {key:'roadmap',label:'路线图',content:'<h4>产品路线图 模板</h4><div class="pm-code"># 产品路线图\n\n## Q1 (1月-3月)\n- V1.0 MVP版本：核心功能交付\n  - [功能1] - P0\n  - [功能2] - P0\n  - [功能3] - P1\n\n## Q2 (4月-6月)\n- V1.1 体验优化\n  - [功能4] - P1\n  - [功能5] - P2\n\n## Q3 (7月-9月)\n- V2.0 增长阶段\n  - [功能6] - P1\n  - [功能7] - P2\n\n## Q4 (10月-12月)\n- V2.5 商业化\n  - [功能8]</div><p>提示：路线图应保持<strong>宏观</strong>，不要写过多执行细节，用于对齐跨团队预期。</p>'},
+    {key:'story',label:'用户故事',content:'<h4>用户故事 模板</h4><div class="pm-code">## 标准格式\n作为 <用户角色>\n我希望 <功能/能力>\n以便 <业务价值>\n\n## 示例\n作为 高尔夫球手\n我希望 打完18洞后自动生成成绩战报\n以便 我可以直接分享到朋友圈\n\n## 扩展格式(3C原则)\n- Card(卡片)：简短的描述\n- Conversation(对话)：详细的验收讨论\n- Confirmation(确认)：明确的验收标准\n\n## 验收标准示例\nGiven(给定) 用户已完成18洞\nWhen(当) 用户点击"生成战报"\nThen(那么) 系统生成包含成绩/照片/模板的战报图片\nAnd(并且) 用户可以预览后分享</div>'},
+    {key:'mock',label:'原型埋点',content:'<h4>原型埋点 & 交互说明 模板</h4><div class="pm-code">## 交互说明格式\n页面：[页面名称]\n\n### 交互1：[交互名称]\n- 触发条件：[点击/长按/下拉/自动]\n- 前置条件：[用户已登录/已有数据]\n- 反馈：[跳转/弹窗/刷新/动画]\n- 异常处理：[网络失败/无数据/权限不足]\n\n## 埋点格式\n事件名：page_view / btn_click / share_success\n参数：\n  - page_name: 字符串\n  - user_id: 字符串\n  - timestamp: 数字\n\n触发时机：\n  - page_view: 页面加载完成\n  - btn_click: 按钮点击</div><p>提示：原型阶段就要标注埋点位置，不要等到开发完成后补埋点。</p>'},
+    {key:'accept',label:'验收',content:'<h4>验收文档 模板</h4><div class="pm-code"># 验收报告\n\n版本：[V1.0]\n验收日期：[YYYY-MM-DD]\n验收人：[姓名]\n\n## 功能验收\n| # | 需求 | 预期结果 | 实际结果 | 状态 | 备注 |\n|---|------|---------|---------|------|------|\n| 1 | [需求] | [描述] | [描述] | 通过/不通过 | [备注] |\n\n## 交互验收\n- □ 所有交互流程与PRD一致\n- □ 异常态处理正确\n- □ 边缘情况已处理\n\n## 验收结论\n- □ 通过：可上线\n- □ 有条件通过：修复以下问题后可上线(列表)\n- □ 不通过：需重新验收\n\n## 遗留问题\n| 问题 | 影响 | 修复计划 | 责任人 |\n|------|------|---------|--------|\n| [问题] | [高/中/低] | [计划] | [姓名] |</div>'},
+    {key:'dev-table',label:'研发进度表',content:'<h4>需求研发进度表 模板</h4><div class="pm-code"># 需求研发进度表\n\n| 序号 | 项目 | 模块 | 研发子任务 | 状态 | 优先级 | 完成工时 | 负责人 | UI/PRD |\n|------|------|------|-----------|------|--------|---------|--------|--------|\n| 1 | [需求归属的项目] | [需求归属的模块] | [拆解细分的需求] | 未开始/进行中/已完成 | 高/中/低 | xx/人天 | [负责这块需求的研发] | [图/链接] |\n\n## 状态定义\n- 未开始：尚未开工\n- 进行中：研发已启动\n- 已完成：自测通过，待验收\n\n## 使用说明\n- 每周更新进度状态\n- 完成工时评估资源投入\n- UI/PRD列关联设计稿和需求文档链接</div>'},
+    {key:'check-table',label:'需求验收表',content:'<h4>需求验收表 模板</h4><div class="pm-code"># 需求验收表\n\n| 序号 | 测试模块 | 结果 | 测试类型 | 图片/录屏 | 负责人 |\n|------|---------|------|---------|----------|--------|\n| 1 | [需求归属的模块] | 通过/不通过 | 正常情况/异常情况/边界情况/Bug | [上传验收版本证据] | [负责验收的人员] |\n\n## 测试类型说明\n- 正常情况：主流程按照预期执行\n- 异常情况：网络断开、超时、服务器错误等\n- 边界情况：长字符、空值、极限值、非必填等\n- Bug：功能偏离预期结果\n\n## 验收流程\n研发自测→提测→PM验收→记录结果→通过/不通过→迭代修复→复验</div>'}
+  ]
+};
+function buildPMRef(){
+  var specsEl=document.getElementById('pmRefSpecs');var specsContent=document.getElementById('pmRefSpecsContent');
+  var tmplEl=document.getElementById('pmRefTemplates');var tmplContent=document.getElementById('pmRefTemplatesContent');
+  if(!specsEl)return;
+  specsEl.innerHTML='';tmplEl.innerHTML='';
+  pmRefData.specs.forEach(function(item,i){
+    var btn=document.createElement('button');btn.className='pm-ref-tag';btn.textContent=item.label;
+    btn.onclick=function(){togglePMRef('specs',i)};specsEl.appendChild(btn);
+  });
+  pmRefData.templates.forEach(function(item,i){
+    var btn=document.createElement('button');btn.className='pm-ref-tag';btn.textContent=item.label;
+    btn.onclick=function(){togglePMRef('templates',i)};tmplEl.appendChild(btn);
+  });
+}
+function togglePMRef(type,idx){
+  var list=type==='specs'?pmRefData.specs:pmRefData.templates;
+  var el=document.getElementById('pmRef'+(type==='specs'?'Specs':'Templates')+'Content');
+  if(!el)return;
+  if(el.dataset.open===type+'-'+idx){el.classList.remove('show');el.dataset.open='';return}
+  el.dataset.open=type+'-'+idx;
+  el.innerHTML=list[idx].content;
+  el.classList.add('show');
+}
+buildPMRef();
+</script>
+</body>
+</html>

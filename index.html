@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -292,18 +292,22 @@ h3 .ed-btn{vertical-align:middle;margin-left:6px}
 <div class="tc active" id="sub-today">
   <div class="card full" style="border-left:6px solid var(--bh-b);position:relative;">
     <h3><span class="hdr-block hdr-b"></span> 站会要点 · <span id="standupDate"></span><span class="ed-btn ed-btn-static" onclick="openEditor('standup')">✎</span></h3>
-    <div style="display:flex;gap:16px;flex-wrap:wrap;">
-      <div style="flex:1;min-width:150px;">
-        <p style="font-size:9px;font-weight:900;margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-r);">■ 昨天</p>
-        <p class="d-yesterday" style="font-size:10px;opacity:.65;line-height:1.7;">-</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:rgba(93,214,142,.06);border-left:4px solid #5DD68E;padding:8px 10px;">
+        <p style="font-size:9px;font-weight:900;margin-bottom:4px;letter-spacing:.5px;text-transform:uppercase;color:#5DD68E;">■ 已交付</p>
+        <p class="d-done" style="font-size:10px;opacity:.65;line-height:1.7;">-</p>
       </div>
-      <div style="flex:1;min-width:150px;">
-        <p style="font-size:9px;font-weight:900;margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-b);">■ 今天</p>
-        <p class="d-today" style="font-size:10px;opacity:.65;line-height:1.7;">-</p>
+      <div style="background:rgba(25,118,210,.04);border-left:4px solid var(--bh-b);padding:8px 10px;">
+        <p style="font-size:9px;font-weight:900;margin-bottom:4px;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-b);">■ 推进中</p>
+        <p class="d-ongoing" style="font-size:10px;opacity:.65;line-height:1.7;">-</p>
       </div>
-      <div style="flex:1;min-width:150px;">
-        <p style="font-size:9px;font-weight:900;margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-y);">■ 阻塞</p>
-        <p class="d-blocker" style="font-size:10px;line-height:1.7;font-weight:700;color:var(--bh-r);">-</p>
+      <div style="background:rgba(251,192,45,.06);border-left:4px solid var(--bh-y);padding:8px 10px;">
+        <p style="font-size:9px;font-weight:900;margin-bottom:4px;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-y);">■ 待配合</p>
+        <p class="d-waiting" style="font-size:10px;opacity:.65;line-height:1.7;">-</p>
+      </div>
+      <div style="background:rgba(211,47,47,.04);border-left:4px solid var(--bh-r);padding:8px 10px;">
+        <p style="font-size:9px;font-weight:900;margin-bottom:4px;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-r);">■ 风险</p>
+        <p class="d-risk" style="font-size:10px;line-height:1.7;font-weight:700;color:var(--bh-r);">-</p>
       </div>
     </div>
   </div>
@@ -664,7 +668,7 @@ var appData, appDirty=false;
 
 function getDefaults(){
   return {
-    standup: {yesterday:'-', today:'-', blocker:'-'},
+    standup: {done:'-', ongoing:'-', waiting:'-', risk:'-'},
     focus: {phase:'填写当前阶段和目标', advice:'-'},
     todos: [],
     backlog: {p0:[], p1:[], p2:[], p3:[]},
@@ -975,11 +979,12 @@ function saveModal(){
 var EDITORS={
   standup:{title:'编辑站会要点',build:function(){
     var d=appData.standup;
-    return '<div class="mf-group"><label class="mf-label">昨天做了什么</label><textarea class="mf-textarea" id="ef-s-y" rows="2">'+escHtml(d.yesterday)+'</textarea></div><div class="mf-group"><label class="mf-label">今天计划</label><textarea class="mf-textarea" id="ef-s-t" rows="2">'+escHtml(d.today)+'</textarea></div><div class="mf-group"><label class="mf-label">阻塞项</label><textarea class="mf-textarea" id="ef-s-b" rows="2">'+escHtml(d.blocker)+'</textarea></div>';
+    return '<div class="mf-group"><label class="mf-label">■ 已交付（需求/评审/原型/文档 — 交付了什么）</label><textarea class="mf-textarea" id="ef-s-done" rows="2">'+escHtml(d.done)+'</textarea></div><div class="mf-group"><label class="mf-label">■ 推进中（跟谁对齐/在做什么）</label><textarea class="mf-textarea" id="ef-s-ongoing" rows="2">'+escHtml(d.ongoing)+'</textarea></div><div class="mf-group"><label class="mf-label">■ 待配合（谁在等我/需要什么资源）</label><textarea class="mf-textarea" id="ef-s-waiting" rows="2">'+escHtml(d.waiting)+'</textarea></div><div class="mf-group"><label class="mf-label">■ 风险（延期/依赖/阻塞）</label><textarea class="mf-textarea" id="ef-s-risk" rows="2">'+escHtml(d.risk)+'</textarea></div>';
   },save:function(){
-    appData.standup.yesterday=document.getElementById('ef-s-y').value;
-    appData.standup.today=document.getElementById('ef-s-t').value;
-    appData.standup.blocker=document.getElementById('ef-s-b').value;
+    appData.standup.done=document.getElementById('ef-s-done').value;
+    appData.standup.ongoing=document.getElementById('ef-s-ongoing').value;
+    appData.standup.waiting=document.getElementById('ef-s-waiting').value;
+    appData.standup.risk=document.getElementById('ef-s-risk').value;
   }},
   focus:{title:'编辑AI建议',build:function(){
     var f=appData.focus;

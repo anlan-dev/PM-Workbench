@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -766,7 +766,7 @@ function getDefaults(){
 }
 
 function loadData(){
-  try{var s=localStorage.getItem(STORE_KEY);if(s){appData=JSON.parse(s);var d=getDefaults();for(var k in d){if(!(k in appData))appData[k]=d[k]}}else{appData=getDefaults()}}catch(e){appData=getDefaults()}
+  try{var s=localStorage.getItem(STORE_KEY);if(s){appData=JSON.parse(s);var d=getDefaults();for(var k in d){if(!(k in appData))appData[k]=d[k]}}else{appData=getDefaults()}}catch(e){try{var ab=JSON.parse(localStorage.getItem('pm_autobackup'));if(ab&&ab.pm_app_data){appData=ab.pm_app_data;if(ab.pm_todo_done)saveDoneIds(ab.pm_todo_done);if(ab.pm_landing_done)saveLandingDoneIds(ab.pm_landing_done)}}catch(e2){appData=getDefaults()}}
 }
 function saveData(){try{localStorage.setItem(STORE_KEY,JSON.stringify(appData));appDirty=false}catch(e){}}
 
@@ -1674,9 +1674,12 @@ function exportData(){
   var b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pm_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();showToast('导出完成');
 }
+function autoBackup(){
+  try{var d={};d.pm_app_data=appData;d.pm_todo_done=getDoneIds();d.pm_landing_done=getLandingDoneIds();d.auto_at=new Date().toISOString();localStorage.setItem('pm_autobackup',JSON.stringify(d));saveData()}catch(e){}
+}
 function clearAllData(){
   if(!confirm('确认清空所有数据？'))return;
-  localStorage.removeItem(STORE_KEY);localStorage.removeItem('pm_todo_done_v5');
+  localStorage.removeItem(STORE_KEY);localStorage.removeItem('pm_todo_done_v5');localStorage.removeItem('pm_landing_done_v5');localStorage.removeItem('pm_autobackup');
   appData=getDefaults();saveData();renderAll();renderPRDLists();buildFilter();showToast('已清空');
 }
 
@@ -1715,6 +1718,8 @@ document.getElementById('importInput').addEventListener('change',function(){
   };r.readAsText(file);
 });
 updateTime();setInterval(updateTime,1000);
+window.addEventListener('beforeunload',function(){autoBackup()});
+setInterval(autoBackup,60000);
 
 /* ===== PM规范体系 - 展开参考 ===== */
 var pmRefData={

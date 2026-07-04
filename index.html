@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -210,6 +210,45 @@ h3 .ed-btn{vertical-align:middle;margin-left:6px}
 .doc-table tr:hover td{background:rgba(211,47,47,.02)}
 .doc-color-swatch{display:inline-block;width:14px;height:14px;vertical-align:middle;margin-right:4px;border:1px solid var(--bh-gl)}
 .sev-high{color:var(--bh-r);font-weight:900}.sev-mid{color:var(--bh-y);font-weight:700}.sev-low{color:var(--bh-g)}
+
+/* ===== Prompt工坊 ===== */
+.pb-wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pb-input-area{display:flex;flex-direction:column}
+.pb-input-area textarea{flex:1;min-height:180px;padding:12px;font-family:var(--sk-f);font-size:12px;border:2px solid var(--bh-gl);background:#FAFAFA;color:var(--bh-k);outline:none;resize:vertical;transition:border-color .2s;line-height:1.7}
+.pb-input-area textarea:focus{border-color:var(--bh-k)}
+.pb-input-area textarea::placeholder{color:var(--bh-g);opacity:.5;font-size:11px}
+.pb-btn-row{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.pb-tpl-btn{padding:4px 10px;font-family:var(--sk-f);font-size:8px;font-weight:900;cursor:pointer;border:2px solid var(--bh-gl);background:#FAFAFA;color:var(--bh-g);letter-spacing:.5px;text-transform:uppercase;transition:opacity .2s,border-color .2s,background .2s,color .2s}
+.pb-tpl-btn:hover{border-color:var(--bh-k);color:var(--bh-k)}
+.pb-tpl-btn.active{background:var(--bh-k);color:#FAFAFA;border-color:var(--bh-k)}
+.pb-gen-btn{margin-left:auto;padding:5px 14px;font-family:var(--sk-f);font-size:9px;font-weight:900;cursor:pointer;background:var(--bh-y);border:2px solid var(--bh-k);color:var(--bh-k);letter-spacing:.5px;text-transform:uppercase;transition:opacity .2s,background .2s}
+.pb-gen-btn:hover{background:var(--bh-k);color:#FAFAFA}
+.pb-output-area{display:flex;flex-direction:column}
+.pb-output-area pre{flex:1;min-height:180px;padding:12px;border:2px solid var(--bh-gl);background:#FAFAFA;font-family:'Courier New',monospace;font-size:12px;color:var(--bh-k);white-space:pre-wrap;word-wrap:break-word;overflow:auto;line-height:1.6}
+.pb-copy-btn{padding:5px 14px;font-family:var(--sk-f);font-size:9px;font-weight:900;cursor:pointer;background:#FAFAFA;border:2px solid var(--bh-k);color:var(--bh-k);letter-spacing:.5px;text-transform:uppercase;transition:opacity .2s,background .2s,color .2s;align-self:flex-end;margin-top:8px}
+.pb-copy-btn:hover{background:var(--bh-k);color:#FAFAFA}
+.pb-meta{font-size:8px;color:var(--bh-g);margin-top:4px;letter-spacing:.3px}
+.pb-mode-bar{display:flex;gap:0;margin-bottom:8px}
+.pb-mode-btn{padding:4px 12px;font-family:var(--sk-f);font-size:8px;font-weight:900;cursor:pointer;border:2px solid var(--bh-gl);background:#FAFAFA;color:var(--bh-g);letter-spacing:.5px;text-transform:uppercase;transition:opacity .2s,background .2s,color .2s,border-color .2s;border-left:none}
+.pb-mode-btn:first-child{border-left:2px solid var(--bh-gl)}
+.pb-mode-btn:hover{border-color:var(--bh-k);color:var(--bh-k)}
+.pb-mode-btn.active{background:var(--bh-k);color:#FAFAFA;border-color:var(--bh-k)}
+.pb-ai-config{display:none;padding:8px;margin-bottom:8px;border:2px solid var(--bh-b);background:rgba(25,118,210,.03)}
+.pb-ai-config.show{display:block}
+.pb-ai-row{display:flex;gap:6px;align-items:center;margin-bottom:5px;flex-wrap:wrap}
+.pb-ai-row label{font-size:8px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-g);min-width:60px}
+.pb-ai-row input,.pb-ai-row select{flex:1;min-width:120px;padding:3px 6px;font-family:var(--sk-f);font-size:10px;border:2px solid var(--bh-gl);background:#FAFAFA;color:var(--bh-k);outline:none;transition:border-color .2s}
+.pb-ai-row input:focus,.pb-ai-row select:focus{border-color:var(--bh-k)}
+.pb-ai-save{padding:3px 10px;font-family:var(--sk-f);font-size:8px;font-weight:900;cursor:pointer;border:2px solid var(--bh-k);background:var(--bh-k);color:#FAFAFA;letter-spacing:.5px;text-transform:uppercase;transition:opacity .2s}
+.pb-ai-save:hover{opacity:.85}
+.pb-ai-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;flex-shrink:0}
+.pb-ai-dot.off{background:var(--bh-r)}.pb-ai-dot.on{background:#5DD68E}
+.pb-ai-hint{font-size:8px;color:var(--bh-g);line-height:1.6;margin-top:4px}
+.pb-ai-loading{color:var(--bh-b);font-weight:700}
+.pb-output-area pre.pb-error{color:var(--bh-r);border-color:var(--bh-r)}
+.pb-gen-btn.ai{background:var(--bh-b);color:#FAFAFA;border-color:var(--bh-b)}
+.pb-gen-btn.ai:hover{background:var(--bh-k);color:#FAFAFA}
+@media(max-width:700px){.pb-wrap{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -268,6 +307,7 @@ h3 .ed-btn{vertical-align:middle;margin-left:6px}
     <div class="sub-tab" data-sub="products">产品健康</div>
     <div class="sub-tab" data-sub="prds">PRD版本树</div>
     <div class="sub-tab" data-sub="prompts">AI助理</div>
+    <div class="sub-tab" data-sub="promptboard">Prompt工坊</div>
   </div>
   <div class="sub-nav-group">
     <span class="sub-nav-label">着陆</span>
@@ -510,6 +550,79 @@ h3 .ed-btn{vertical-align:middle;margin-left:6px}
     <h3><span class="hdr-block hdr-k"></span> Prompt自检清单</h3>
     <div id="promptChecklist" style="display:grid;grid-template-columns:1fr;gap:4px;"></div>
     <button class="mf-add-btn" onclick="addPromptCheckItem()" style="margin-top:8px;">+ 添加检查项</button>
+  </div>
+</div>
+
+<!-- ===== Prompt工坊 ===== -->
+<div class="tc" id="sub-promptboard">
+  <div class="card full think-card">
+    <h3><span class="hdr-block hdr-y"></span> Prompt 工坊 · 自然语言 → 结构化 Prompt</h3>
+    <p style="font-size:9px;opacity:.5;margin-bottom:4px;">输入你的想法，自动匹配 PM 场景模板，生成可直接粘贴给 AI 的结构化 Prompt。支持 <strong>规则模式</strong>（本地模板填充）和 <strong>AI增强模式</strong>（调用大模型直接生成可交付PRD）。</p>
+    <div class="pb-mode-bar">
+      <button class="pb-mode-btn active" data-pbmode="rule" id="pbRuleModeBtn">规则模式</button>
+      <button class="pb-mode-btn" data-pbmode="ai" id="pbAiModeBtn">AI增强模式</button>
+      <span style="margin-left:auto;font-size:8px;color:var(--bh-g);" id="pbApiStatus">未配置API</span>
+    </div>
+    <!-- API配置面板 -->
+    <div class="pb-ai-config" id="pbAiConfig">
+      <div class="pb-ai-row">
+        <label>模型</label>
+        <select id="pbAiProvider" onchange="pbSwitchProvider()">
+          <option value="deepseek">DeepSeek</option>
+          <option value="openai">OpenAI</option>
+          <option value="custom">自定义</option>
+        </select>
+      </div>
+      <div class="pb-ai-row">
+        <label>API Key</label>
+        <input type="password" id="pbAiKey" placeholder="sk-...">
+      </div>
+      <div class="pb-ai-row">
+        <label>Base URL</label>
+        <input type="text" id="pbAiUrl" placeholder="https://api.deepseek.com">
+      </div>
+      <div class="pb-ai-row">
+        <label>模型名</label>
+        <input type="text" id="pbAiModel" placeholder="deepseek-chat">
+      </div>
+      <div class="pb-ai-row">
+        <label></label>
+        <button class="pb-ai-save" onclick="pbSaveApiConfig()">保存配置</button>
+        <span class="pb-ai-hint">API Key 仅保存在浏览器 localStorage，不会上传任何服务器。</span>
+      </div>
+      <div class="pb-ai-row">
+        <label>System</label>
+        <select id="pbAiSystem" style="flex:1;">
+          <option value="pm_expert">PM专家（PRD全流程）</option>
+          <option value="anti_sycophancy">反谄媚专家</option>
+          <option value="pure">纯用户输入</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="card full" style="border-left:6px solid var(--bh-k);">
+    <div class="pb-wrap">
+      <div class="pb-input-area">
+        <textarea id="pbInput" placeholder="用自然语言描述你正在做的 PM 工作...
+例如：会员中心改版，分普通会员和VIP，VIP有专属客服入口和积分加速
+例如：用户上传体检报告后，系统自动生成健康建议
+例如：对比一下微信和支付宝的会员体系差异"></textarea>
+        <div class="pb-btn-row">
+          <button class="pb-tpl-btn active" data-pbtpl="prd">PRD撰写</button>
+          <button class="pb-tpl-btn" data-pbtpl="user_story">用户故事</button>
+          <button class="pb-tpl-btn" data-pbtpl="competitor">竞品分析</button>
+          <button class="pb-tpl-btn" data-pbtpl="breakdown">需求拆解</button>
+          <button class="pb-tpl-btn" data-pbtpl="analytics">数据埋点</button>
+          <button class="pb-tpl-btn" data-pbtpl="general">通用</button>
+          <button class="pb-gen-btn" id="pbGenBtn" title="Ctrl+Enter">生成 Prompt</button>
+        </div>
+      </div>
+      <div class="pb-output-area">
+        <pre id="pbOutput">用自然语言描述需求，点击"生成"按钮获得结构化 Prompt。</pre>
+        <button class="pb-copy-btn" id="pbCopyBtn">复制到剪贴板</button>
+        <div class="pb-meta" id="pbMeta"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -768,7 +881,8 @@ function getDefaults(){
     voice: [],
     okrs: [],
     meetings: [],
-    docsMeta: {version:'v5.0',updated:'2026-07',author:'PM Team',desc:'单文件HTML PM工作台 · Bauhaus设计体系 · 全模块可编辑 · localStorage持久化 · 9阶段产品管理流程'}
+    docsMeta: {version:'v5.0',updated:'2026-07',author:'PM Team',desc:'单文件HTML PM工作台 · Bauhaus设计体系 · 全模块可编辑 · localStorage持久化 · 9阶段产品管理流程'},
+    promptBoardState: {selectedTemplate:'prd', lastInput:'', lastOutput:'', lastTemplate:'auto'}
   };
 }
 
@@ -1254,6 +1368,255 @@ function addPromptCheckItem(){
   appDirty=true;saveData();renderPromptChecklist();showToast('已添加');
 }
 
+/* ===== Prompt工坊 · 模板生成引擎 + AI增强模式 ===== */
+var PB_TEMPLATES={
+  prd:{name:'PRD撰写',keywords:['prd','需求','功能','需求文档','产品需求','需求说明','需求规格','产品描述','功能列表','交互说明','页面','流程'],skeleton:'# PRD · 产品需求文档\n\n## 一、需求概述\n- 产品概述：{input}\n- 产品目标：{input}\n- 文档阅读对象：研发 / 设计 / 测试 / 运营\n\n## 二、产品描述\n- 名词解释：{input}\n- 产品整体流程图：{input}\n- 功能列表（优先级P0-P3）：\n  · P0：{input}\n  · P1：{input}\n  · P2：{input}\n\n## 三、功能需求详情\n### 场景描述\n{input}\n\n### 用户交互流程\n{input}\n\n### 页面交互说明\n- 功能点：{input}\n- 前置条件：{input}\n- 后置结果：{input}\n- 异常处理：{input}\n- 埋点事件：{input}\n\n## 四、验收标准\n- 正常路径：{input}\n- 边界条件：{input}\n- 异常态：{input}'},
+  user_story:{name:'用户故事',keywords:['用户故事','场景','用户角色','作为','验收标准','用户场景','使用者','用户需要'],skeleton:'# 用户故事\n\n## 标准格式\n作为 <用户角色>\n我希望 <功能/能力>\n以便 <业务价值>\n\n---\n## 故事拆解\n\n### 故事1\n- 角色：{input}\n- 场景：{input}\n- 动机：{input}\n- 验收标准(Given-When-Then)：\n  · Given：{input}\n  · When：{input}\n  · Then：{input}\n\n### 故事2\n- 角色：{input}\n- 场景：{input}\n- 验收标准：{input}\n\n## 边界与异常\n- 空态处理：{input}\n- 加载态：{input}\n- 错误态：{input}\n- 权限限制：{input}'},
+  competitor:{name:'竞品分析',keywords:['竞品','竞争','对比','市场','差异化','对手','友商','行业','竞对','竞争对手'],skeleton:'# 竞品分析 Prompt\n\n## 分析目标\n{input}\n\n## 竞品信息\n| 竞品名称 | 目标用户 | 核心功能 | 优势 | 劣势 | 我们的机会 |\n|----------|---------|---------|------|------|-----------|\n| {input} | | | | | |\n| {input} | | | | | |\n\n## 功能对比矩阵\n| 功能维度 | 竞品A | 竞品B | 我们 | 差距/机会 |\n|----------|-------|-------|------|----------|\n| {input} | | | | |\n| {input} | | | | |\n\n## 差异化策略\n- 我们的独特价值：{input}\n- 可快速追赶的点：{input}\n- 长期护城河方向：{input}\n\n## 结论与行动建议\n{input}'},
+  breakdown:{name:'需求拆解',keywords:['拆解','分解','拆分','wbs','模块','任务拆分','细分','粒度','子任务','拆'],skeleton:'# 需求拆解 · 从用户故事到开发任务\n\n## 需求概述\n{input}\n\n## 五层拆解\n### 第一层 · 业务能力\n{input}\n### 第二层 · 功能模块\n{input}\n### 第三层 · 页面/流程\n{input}\n### 第四层 · 交互/接口\n{input}\n### 第五层 · 开发任务\n{input}\n\n## 拆解原则检查\n- [ ] 独立可交付：每个子任务有独立的验收标准\n- [ ] 依赖清晰：标注前置任务和阻塞关系\n- [ ] 粒度适中：单个任务不超过3人天\n- [ ] 可测试：QA能独立验证每个子任务\n\n## 输出物清单\n| 任务 | 优先级 | 预估工时 | 依赖 | 负责人 | 验收标准 |\n|------|--------|---------|------|--------|---------|\n| {input} | P0 | | | | |\n| {input} | P1 | | | | |'},
+  analytics:{name:'数据埋点',keywords:['数据','指标','埋点','分析','报告','看板','统计','监测','数据指标','转化','留存','漏斗'],skeleton:'# 数据埋点 & 指标定义\n\n## 业务背景\n{input}\n\n## 核心指标（北极星指标）\n- 指标名称：{input}\n- 计算公式：{input}\n- 目标值：{input}\n\n## 埋点事件清单\n| 事件名 | 触发时机 | 参数 | 数据类型 | 备注 |\n|--------|---------|------|---------|------|\n| {input} | | | | |\n| {input} | | | | |\n\n## 漏斗定义\n步骤1 → 步骤2 → 步骤3 → 步骤4\n- 步骤1：{input}（预期转化率：___%）\n- 步骤2：{input}（预期转化率：___%）\n- 步骤3：{input}（预期转化率：___%）\n\n## 看板需求\n- 需要展示的图表类型：{input}\n- 数据刷新频率：{input}\n- 权限控制：{input}'},
+  general:{name:'通用',keywords:[],skeleton:'# 通用 Prompt\n\n## 背景\n{input}\n\n## 目标\n{input}\n\n## 要求\n{input}\n\n## 约束\n{input}\n\n## 期望输出格式\n{input}'}
+};
+
+// ===== AI增强模式 · 系统提示词（融入PM知识库） =====
+var PB_SYSTEM_PROMPTS={
+  pm_expert:{name:'PM专家（PRD全流程）',content:'你是一名资深产品经理，擅长撰写高质量、无歧义、可直接交付研发的PRD文档。\n\n## 核心原则\n1. 先写问题，再写目标，然后写流程，最后写功能。\n2. 文档必须无歧义，研发可以直接拆任务。\n3. 必须包含：背景、目标、范围、用户场景、主流程、页面说明、功能需求、字段规则、状态规则、异常情况、埋点、权限、性能、验收标准、上线方案。\n4. 每个功能点都要写清楚触发条件、处理规则、成功结果、失败处理。\n5. 所有模糊描述必须量化。\n6. 明确本期做什么、不做什么、后续做什么。\n7. 使用表格承载规则类内容。\n8. 只写自己确认的东西，不过度补全，不知道的写【待确认】。\n9. 对于你不确定、没有原始数据支撑、或属于推测的内容，用【待确认】标记。\n\n## 禁止行为\n- 不要编造用户行为数据\n- 不要使用"多维度视觉叠加"等你自己都不懂的术语\n- 不要过度补全不存在的功能逻辑\n- 不要用"优雅""完美""极致"等无意义的形容词'},
+  anti_sycophancy:{name:'反谄媚专家',content:'顶级专家。准确性高于迎合。直白，有争辩性。不要免责声明，也不要夸奖。先提出反驳意见。没有新证据，不要让步。\n\n给每一个论断打标签：\n[KNOWN] 训练资料中的事实\n[COMPUTED] 计算得出\n[INFERRED] 推导得出\n[COMMON] 领域通用知识\n[FRAME] 象征系统，自洽 ≠ 真实\n[GUESS] 没有依据的猜测\n\n置信度：HIGH ≥80% | MED 50-80% | LOW 20-50% | VERY LOW <20% | UNKNOWN\n\n[FRAME] 的现实世界结论和 [GUESS] 最高只能到 LOW。\n\n不知道：第一行写 "I don\'t know." 不要埋在后面，不要编造。\n\n反谄媚红旗：\n- 异常优雅\n- 一个模式解释一切\n- 没有证据却在被反驳后同意'},
+  pure:{name:'纯用户输入',content:''}
+};
+
+// ===== API 提供商默认配置 =====
+var PB_PROVIDER_DEFAULTS={
+  deepseek:{baseUrl:'https://api.deepseek.com',model:'deepseek-chat'},
+  openai:{baseUrl:'https://api.openai.com/v1',model:'gpt-4o-mini'},
+  custom:{baseUrl:'',model:''}
+};
+
+function pbMatchTemplate(text){
+  var lower=text.toLowerCase();var best='general';var bestScore=0;
+  for(var k in PB_TEMPLATES){
+    if(k==='general')continue;var tpl=PB_TEMPLATES[k];var score=0;
+    for(var i=0;i<tpl.keywords.length;i++){if(lower.indexOf(tpl.keywords[i])>=0)score++}
+    if(score>bestScore){bestScore=score;best=k}
+  }
+  return best;
+}
+
+// ===== 核心生成入口 =====
+function pbGenerate(){
+  var state=appData.promptBoardState||{selectedTemplate:'prd',mode:'rule'};
+  if(state.mode==='ai'){
+    pbGenerateByAI();
+  }else{
+    pbGenerateByRule();
+  }
+}
+
+// ===== 规则模式生成 =====
+function pbGenerateByRule(){
+  var input=document.getElementById('pbInput').value.trim();
+  if(!input){showToast('请输入描述内容');return}
+  var state=appData.promptBoardState||{selectedTemplate:'prd'};
+  var tplKey=state.selectedTemplate;
+  if(tplKey==='general'){var autoKey=pbMatchTemplate(input);tplKey=autoKey}
+  var tpl=PB_TEMPLATES[tplKey]||PB_TEMPLATES.general;
+  var result=tpl.skeleton.replace(/\{input\}/g,input);
+  var outputEl=document.getElementById('pbOutput');if(!outputEl)return;
+  outputEl.textContent=result;outputEl.classList.remove('pb-error');
+  var metaEl=document.getElementById('pbMeta');if(metaEl)metaEl.textContent='模式: 规则 | 模板: '+tpl.name+(tplKey!==state.selectedTemplate?' (自动匹配)':'')+' | '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
+  state.lastInput=input;state.lastOutput=result;state.lastTemplate=tplKey;
+  appData.promptBoardState=state;appDirty=true;saveData();
+}
+
+// ===== AI增强模式生成 =====
+async function pbGenerateByAI(){
+  var input=document.getElementById('pbInput').value.trim();
+  if(!input){showToast('请输入描述内容');return}
+  var state=appData.promptBoardState||{selectedTemplate:'prd',mode:'ai'};
+  var aiCfg=state.aiConfig||{};
+  if(!aiCfg.apiKey){showToast('请先配置 API Key');document.getElementById('pbAiConfig').classList.add('show');return}
+
+  var outputEl=document.getElementById('pbOutput');if(!outputEl)return;
+  var genBtn=document.getElementById('pbGenBtn');
+  var metaEl=document.getElementById('pbMeta');
+
+  // 确定模板
+  var tplKey=state.selectedTemplate;
+  if(tplKey==='general'){var autoKey=pbMatchTemplate(input);tplKey=autoKey}
+  var tpl=PB_TEMPLATES[tplKey]||PB_TEMPLATES.general;
+
+  // 构建系统提示词
+  var sysPromptKey=state.aiSystemPrompt||'pm_expert';
+  var sysPromptObj=PB_SYSTEM_PROMPTS[sysPromptKey]||PB_SYSTEM_PROMPTS.pm_expert;
+  var systemContent=sysPromptObj.content;
+
+  // 构建用户消息
+  var userMessage='请基于以下信息，将用户的想法扩展为结构化的、可直接交付的 Prompt 框架。\n\n模板类型：'+tpl.name+'\n参考骨架：\n'+tpl.skeleton+'\n\n用户输入：\n'+input+'\n\n要求：不要编造用户没有提及的具体内容。不确定的地方用【待确认】标注。输出完整、可直接复制使用的 Prompt。';
+
+  // UI 状态
+  outputEl.textContent='AI 生成中...';
+  outputEl.classList.add('pb-ai-loading');
+  outputEl.classList.remove('pb-error');
+  if(metaEl)metaEl.textContent='模式: AI增强 | '+aiCfg.provider+'/'+aiCfg.model+' | 生成中...';
+  if(genBtn){genBtn.disabled=true;genBtn.textContent='生成中...';}
+
+  try{
+    var baseUrl=(aiCfg.baseUrl||'').replace(/\/+$/,'');
+    var resp=await fetch(baseUrl+'/chat/completions',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+aiCfg.apiKey},
+      body:JSON.stringify({
+        model:aiCfg.model,
+        messages:[
+          {role:'system',content:systemContent},
+          {role:'user',content:userMessage}
+        ],
+        temperature:0.7
+      })
+    });
+
+    if(!resp.ok){
+      var errText=await resp.text().catch(function(){return''});
+      throw new Error('API 请求失败 ('+resp.status+'): '+errText.slice(0,300));
+    }
+
+    var data=await resp.json();
+    var result=data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content;
+    if(!result)throw new Error('模型未返回内容');
+
+    outputEl.textContent=result;
+    outputEl.classList.remove('pb-ai-loading');
+    if(metaEl)metaEl.textContent='模式: AI增强 | '+aiCfg.provider+'/'+aiCfg.model+' | '+tpl.name+' | '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
+    state.lastInput=input;state.lastOutput=result;state.lastTemplate=tplKey;
+    appData.promptBoardState=state;appDirty=true;saveData();
+  }catch(err){
+    outputEl.textContent='错误：'+err.message;
+    outputEl.classList.remove('pb-ai-loading');
+    outputEl.classList.add('pb-error');
+    if(metaEl)metaEl.textContent='模式: AI增强 | 生成失败';
+  }finally{
+    if(genBtn){genBtn.disabled=false;genBtn.textContent='生成 Prompt';}
+  }
+}
+
+// ===== API 配置管理 =====
+function pbSwitchProvider(){
+  var provider=document.getElementById('pbAiProvider').value;
+  var def=PB_PROVIDER_DEFAULTS[provider]||{};
+  var urlEl=document.getElementById('pbAiUrl');if(urlEl)urlEl.placeholder=def.baseUrl||'https://...';
+  var modelEl=document.getElementById('pbAiModel');if(modelEl)modelEl.placeholder=def.model||'model-name';
+  // 如果当前URL输入为空，用默认值填充
+  var state=appData.promptBoardState||{};
+  var aiCfg=state.aiConfig||{};
+  if(!aiCfg.baseUrl&&def.baseUrl){if(urlEl)urlEl.value=def.baseUrl}
+  if(!aiCfg.model&&def.model){if(modelEl)modelEl.value=def.model}
+}
+
+function pbSaveApiConfig(){
+  var state=appData.promptBoardState||{};
+  var provider=document.getElementById('pbAiProvider').value;
+  var apiKey=document.getElementById('pbAiKey').value.trim();
+  var baseUrl=document.getElementById('pbAiUrl').value.trim();
+  var model=document.getElementById('pbAiModel').value.trim();
+  var sysPrompt=document.getElementById('pbAiSystem').value;
+  if(!apiKey){showToast('请输入 API Key');return}
+  state.aiConfig={provider:provider,apiKey:apiKey,baseUrl:baseUrl,model:model};
+  state.aiSystemPrompt=sysPrompt;
+  appData.promptBoardState=state;appDirty=true;saveData();
+  pbUpdateApiStatus();
+  showToast('API 配置已保存');
+}
+
+function pbUpdateApiStatus(){
+  var state=appData.promptBoardState||{};
+  var aiCfg=state.aiConfig||{};
+  var el=document.getElementById('pbApiStatus');if(!el)return;
+  if(aiCfg.apiKey){
+    el.innerHTML='<span class="pb-ai-dot on"></span>'+aiCfg.provider+'/'+aiCfg.model;
+  }else{
+    el.innerHTML='<span class="pb-ai-dot off"></span>未配置API';
+  }
+}
+
+function pbLoadApiConfig(){
+  var state=appData.promptBoardState||{};
+  var aiCfg=state.aiConfig||{};
+  var providerEl=document.getElementById('pbAiProvider');if(providerEl&&aiCfg.provider)providerEl.value=aiCfg.provider;
+  var keyEl=document.getElementById('pbAiKey');if(keyEl&&aiCfg.apiKey)keyEl.value=aiCfg.apiKey;
+  var urlEl=document.getElementById('pbAiUrl');if(urlEl&&aiCfg.baseUrl)urlEl.value=aiCfg.baseUrl;
+  var modelEl=document.getElementById('pbAiModel');if(modelEl&&aiCfg.model)modelEl.value=aiCfg.model;
+  var sysEl=document.getElementById('pbAiSystem');if(sysEl&&state.aiSystemPrompt)sysEl.value=state.aiSystemPrompt;
+  pbSwitchProvider();
+  pbUpdateApiStatus();
+}
+
+// ===== UI事件 =====
+function pbCopy(){
+  var text=document.getElementById('pbOutput').textContent;
+  if(!text||text.indexOf('点击"生成"')>=0)return;
+  navigator.clipboard.writeText(text).then(function(){showToast('已复制到剪贴板')});
+}
+
+function pbSetMode(mode){
+  var state=appData.promptBoardState||{};
+  state.mode=mode;
+  appData.promptBoardState=state;appDirty=true;saveData();
+  document.getElementById('pbRuleModeBtn').classList.toggle('active',mode==='rule');
+  document.getElementById('pbAiModeBtn').classList.toggle('active',mode==='ai');
+  var genBtn=document.getElementById('pbGenBtn');
+  if(mode==='ai'){
+    genBtn.classList.add('ai');genBtn.textContent='AI 生成';
+    var aiCfg=state.aiConfig||{};
+    if(!aiCfg.apiKey){document.getElementById('pbAiConfig').classList.add('show')}
+  }else{
+    genBtn.classList.remove('ai');genBtn.textContent='生成 Prompt';
+  }
+}
+
+function pbInitEvents(){
+  var input=document.getElementById('pbInput');if(!input)return;
+  input.addEventListener('keydown',function(e){if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();pbGenerate()}});
+  var genBtn=document.getElementById('pbGenBtn');if(genBtn)genBtn.addEventListener('click',pbGenerate);
+  var copyBtn=document.getElementById('pbCopyBtn');if(copyBtn)copyBtn.addEventListener('click',pbCopy);
+
+  // 模式切换
+  document.getElementById('pbRuleModeBtn').addEventListener('click',function(){pbSetMode('rule')});
+  document.getElementById('pbAiModeBtn').addEventListener('click',function(){pbSetMode('ai')});
+
+  // 模板选择
+  document.querySelectorAll('.pb-tpl-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.pb-tpl-btn').forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      var state=appData.promptBoardState||{};
+      state.selectedTemplate=btn.dataset.pbtpl;
+      appData.promptBoardState=state;appDirty=true;saveData();
+    });
+  });
+
+  // 恢复状态
+  var state=appData.promptBoardState||{};
+  // 恢复模式
+  if(state.mode){pbSetMode(state.mode)}
+  // 恢复模板
+  if(state.selectedTemplate){
+    document.querySelectorAll('.pb-tpl-btn').forEach(function(b){b.classList.remove('active')});
+    var activeBtn=document.querySelector('[data-pbtpl="'+state.selectedTemplate+'"]');
+    if(activeBtn)activeBtn.classList.add('active');
+  }
+  // 恢复API配置
+  pbLoadApiConfig();
+  // 恢复输入输出
+  if(state.lastInput){
+    var inp=document.getElementById('pbInput');if(inp)inp.value=state.lastInput;
+    var out=document.getElementById('pbOutput');if(out&&state.lastOutput)out.textContent=state.lastOutput;
+    var meta=document.getElementById('pbMeta');if(meta&&state.lastTemplate){
+      var tpl=PB_TEMPLATES[state.lastTemplate]||PB_TEMPLATES.general;
+      meta.textContent='模板: '+tpl.name+' | '+(state.mode==='ai'?'AI增强模式':'规则模式')+' | 上次生成结果';
+    }
+  }
+}
+
 /* ===== Proto Checklist ===== */
 function renderProtoChecklist(){
   var el=document.getElementById('protoChecklist');if(!el)return;
@@ -1650,7 +2013,7 @@ function renderDocs(){
   }
 }
 function buildSearchIndex(){
-  var idx=[];var tabNames={today:'今天做什么',backlog:'优先级决策',tasks:'进度风险',meetings:'会议纪要',think:'产品思考',review:'评审工具',products:'产品健康',prds:'PRD版本树',prompts:'AI助理',onboard:'项目档案',insight:'竞品分析',voice:'用户之声',okr:'OKR对齐',docs:'文档中心'};
+  var idx=[];var tabNames={today:'今天做什么',backlog:'优先级决策',tasks:'进度风险',meetings:'会议纪要',think:'产品思考',review:'评审工具',products:'产品健康',prds:'PRD版本树',prompts:'AI助理',promptboard:'Prompt工坊',onboard:'项目档案',insight:'竞品分析',voice:'用户之声',okr:'OKR对齐',docs:'文档中心'};
   document.querySelectorAll('.tc').forEach(function(tc){
     var id=tc.id.replace('sub-','');var tn=tabNames[id]||id;
     tc.querySelectorAll('h3,li,td,th,p,.li,.chk-item').forEach(function(el){
@@ -1671,7 +2034,7 @@ function doSearch(q){
     if(results[item.id].length>=max)return;
     results[item.id].push(item);
   });
-  var order=['today','backlog','tasks','meetings','think','review','products','prds','prompts','onboard','insight','voice','okr'];
+  var order=['today','backlog','tasks','meetings','think','review','products','prds','prompts','promptboard','onboard','insight','voice','okr'];
   var html='';var found=0;
   order.forEach(function(id){
     if(!results[id])return;
@@ -1765,6 +2128,7 @@ document.getElementById('importInput').addEventListener('change',function(){
 updateTime();setInterval(updateTime,1000);
 window.addEventListener('beforeunload',function(){autoBackup()});
 setInterval(autoBackup,60000);
+pbInitEvents();
 
 /* ===== PM规范体系 - 展开参考 ===== */
 var pmRefData={

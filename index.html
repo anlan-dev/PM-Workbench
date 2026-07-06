@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -248,6 +248,14 @@ h3 .ed-btn{vertical-align:middle;margin-left:6px}
 .pb-output-area pre.pb-error{color:var(--bh-r);border-color:var(--bh-r)}
 .pb-gen-btn.ai{background:var(--bh-b);color:#FAFAFA;border-color:var(--bh-b)}
 .pb-gen-btn.ai:hover{background:var(--bh-k);color:#FAFAFA}
+.pb-ai-guard{display:flex;align-items:center;gap:6px;margin-top:6px;padding:6px 8px;border:2px solid var(--bh-gl);background:rgba(0,0,0,.01)}
+.pb-ai-guard-label{font-size:8px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--bh-g)}
+.pb-ai-toggle{position:relative;width:36px;height:20px;background:var(--bh-gl);cursor:pointer;transition:background .2s;flex-shrink:0}
+.pb-ai-toggle.on{background:#5DD68E}
+.pb-ai-toggle::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;background:#FAFAFA;transition:left .2s}
+.pb-ai-toggle.on::after{left:19px}
+.pb-ai-guard-hint{font-size:7px;color:var(--bh-g);opacity:.7}
+.pb-mode-btn:disabled,.pb-mode-btn.disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
 @media(max-width:700px){.pb-wrap{grid-template-columns:1fr}}
 </style>
 </head>
@@ -560,8 +568,14 @@ h3 .ed-btn{vertical-align:middle;margin-left:6px}
     <p style="font-size:9px;opacity:.5;margin-bottom:4px;">输入你的想法，自动匹配 PM 场景模板，生成可直接粘贴给 AI 的结构化 Prompt。支持 <strong>规则模式</strong>（本地模板填充）和 <strong>AI增强模式</strong>（调用大模型直接生成可交付PRD）。</p>
     <div class="pb-mode-bar">
       <button class="pb-mode-btn active" data-pbmode="rule" id="pbRuleModeBtn">规则模式</button>
-      <button class="pb-mode-btn" data-pbmode="ai" id="pbAiModeBtn">AI增强模式</button>
+      <button class="pb-mode-btn" data-pbmode="ai" id="pbAiModeBtn" disabled>AI增强模式</button>
       <span style="margin-left:auto;font-size:8px;color:var(--bh-g);" id="pbApiStatus">未配置API</span>
+    </div>
+    <!-- AI 安全开关 -->
+    <div class="pb-ai-guard" id="pbAiGuard">
+      <span class="pb-ai-guard-label">AI功能</span>
+      <div class="pb-ai-toggle" id="pbAiToggle" onclick="pbToggleAi()" title="启用后将允许调用外部大模型API"></div>
+      <span class="pb-ai-guard-hint" id="pbAiGuardHint">默认关闭 · 开启后AI增强模式可用</span>
     </div>
     <!-- API配置面板 -->
     <div class="pb-ai-config" id="pbAiConfig">
@@ -1405,9 +1419,10 @@ function pbMatchTemplate(text){
 // ===== 核心生成入口 =====
 function pbGenerate(){
   var state=appData.promptBoardState||{selectedTemplate:'prd',mode:'rule'};
-  if(state.mode==='ai'){
+  if(state.mode==='ai'&&state.aiEnabled){
     pbGenerateByAI();
   }else{
+    if(state.mode==='ai'&&!state.aiEnabled){showToast('AI功能已关闭，使用规则模式生成')}
     pbGenerateByRule();
   }
 }
@@ -1531,7 +1546,9 @@ function pbUpdateApiStatus(){
   var state=appData.promptBoardState||{};
   var aiCfg=state.aiConfig||{};
   var el=document.getElementById('pbApiStatus');if(!el)return;
-  if(aiCfg.apiKey){
+  if(!state.aiEnabled){
+    el.innerHTML='<span class="pb-ai-dot off"></span>AI已关闭';
+  }else if(aiCfg.apiKey){
     el.innerHTML='<span class="pb-ai-dot on"></span>'+aiCfg.provider+'/'+aiCfg.model;
   }else{
     el.innerHTML='<span class="pb-ai-dot off"></span>未配置API';
@@ -1559,6 +1576,11 @@ function pbCopy(){
 
 function pbSetMode(mode){
   var state=appData.promptBoardState||{};
+  // AI增强模式需要先启用AI功能
+  if(mode==='ai'&&!state.aiEnabled){
+    showToast('请先开启 AI 功能开关');
+    return;
+  }
   state.mode=mode;
   appData.promptBoardState=state;appDirty=true;saveData();
   document.getElementById('pbRuleModeBtn').classList.toggle('active',mode==='rule');
@@ -1573,6 +1595,27 @@ function pbSetMode(mode){
   }
 }
 
+// ===== AI 功能安全开关 =====
+function pbToggleAi(){
+  var state=appData.promptBoardState||{};
+  state.aiEnabled=!state.aiEnabled;
+  appData.promptBoardState=state;appDirty=true;saveData();
+  pbUpdateAiGuard();
+  if(!state.aiEnabled){
+    // 关闭AI时强制切回规则模式
+    if(state.mode==='ai'){pbSetMode('rule')}
+    document.getElementById('pbAiConfig').classList.remove('show');
+  }
+}
+
+function pbUpdateAiGuard(){
+  var state=appData.promptBoardState||{};
+  var enabled=state.aiEnabled||false;
+  var toggle=document.getElementById('pbAiToggle');if(toggle)toggle.classList.toggle('on',enabled);
+  var hint=document.getElementById('pbAiGuardHint');if(hint)hint.textContent=enabled?'AI增强模式已启用 · 数据仅经你配置的API' : '默认关闭 · 开启后AI增强模式可用';
+  var btn=document.getElementById('pbAiModeBtn');if(btn){btn.disabled=!enabled}
+}
+
 function pbInitEvents(){
   var input=document.getElementById('pbInput');if(!input)return;
   input.addEventListener('keydown',function(e){if(e.ctrlKey&&e.key==='Enter'){e.preventDefault();pbGenerate()}});
@@ -1581,7 +1624,11 @@ function pbInitEvents(){
 
   // 模式切换
   document.getElementById('pbRuleModeBtn').addEventListener('click',function(){pbSetMode('rule')});
-  document.getElementById('pbAiModeBtn').addEventListener('click',function(){pbSetMode('ai')});
+  document.getElementById('pbAiModeBtn').addEventListener('click',function(){
+    var state=appData.promptBoardState||{};
+    if(!state.aiEnabled){showToast('请先开启 AI 功能开关');return}
+    pbSetMode('ai');
+  });
 
   // 模板选择
   document.querySelectorAll('.pb-tpl-btn').forEach(function(btn){
@@ -1596,7 +1643,9 @@ function pbInitEvents(){
 
   // 恢复状态
   var state=appData.promptBoardState||{};
-  // 恢复模式
+  // 恢复AI开关状态
+  pbUpdateAiGuard();
+  // 恢复模式（需在aiGuard之后，因为aiGuard会禁用按钮）
   if(state.mode){pbSetMode(state.mode)}
   // 恢复模板
   if(state.selectedTemplate){
